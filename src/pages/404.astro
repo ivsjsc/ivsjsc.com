@@ -1,0 +1,37 @@
+---
+import CorporateLayout from '../layouts/CorporateLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import { getLocalizedPath } from '../i18n/utils';
+
+const lang = 'vi';
+---
+
+<CorporateLayout
+  title="404 — Không tìm thấy trang | IVS JSC"
+  description="Trang bạn đang tìm kiếm không tồn tại hoặc đã được chuyển sang địa chỉ mới."
+  lang={lang}
+>
+  <Section variant="white" className="py-20 sm:py-32">
+    <Container className="text-center max-w-xl mx-auto space-y-6">
+      <span class="text-xs font-mono px-3 py-1 rounded bg-ivs-gray-100 text-ivs-gray-600 uppercase font-semibold">
+        MÃ LỖI: 404
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ivs-gray-900">
+        Không tìm thấy trang
+      </h1>
+      <p class="text-base text-ivs-gray-600 leading-relaxed">
+        Trang bạn đang yêu cầu không tồn tại, đã bị gỡ bỏ hoặc tạm thời không khả dụng. Vui lòng quay lại trang chủ hoặc kiểm tra lại đường dẫn.
+      </p>
+      <div class="pt-4 flex items-center justify-center gap-3">
+        <Button href={getLocalizedPath('/', lang)} variant="primary" size="md">
+          Quay lại Trang chủ
+        </Button>
+        <Button href={getLocalizedPath('/contact', lang)} variant="secondary" size="md">
+          Liên hệ Hỗ trợ
+        </Button>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

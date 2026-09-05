@@ -1,0 +1,226 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import EcosystemCard from '../../components/cards/EcosystemCard.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { ecosystemData } from '../../data/ecosystem';
+import { getLocalizedPath } from '../../i18n/utils';
+import type { EcosystemEntity } from '../../types/content';
+
+export function getStaticPaths() {
+  const entities = ecosystemData['vi'];
+  return entities.map((entity) => ({
+    params: { slug: entity.slug },
+    props: { entity },
+  }));
+}
+
+interface Props {
+  entity: EcosystemEntity;
+}
+
+const lang = 'vi';
+const { entity } = Astro.props;
+
+const allEntities = ecosystemData[lang];
+const relatedEntities = allEntities
+  .filter((e) => e.slug !== entity.slug && e.relatedBusinessUnit === entity.relatedBusinessUnit)
+  .slice(0, 3);
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Hệ sinh thái', href: getLocalizedPath('/ecosystem', lang) },
+  { label: entity.name },
+];
+
+const relationshipLabels: Record<string, string> = {
+  owned: 'Sở hữu tập đoàn',
+  operated: 'Vận hành trực tiếp',
+  'client-project': 'Dự án khách hàng',
+  collaboration: 'Hợp tác phát triển',
+  partner: 'Đối tác chiến lược',
+  external: 'Liên kết ngoài',
+};
+
+const entityTypeLabels: Record<string, string> = {
+  'business-unit': 'Khối kinh doanh',
+  product: 'Sản phẩm số',
+  platform: 'Nền tảng vận hành',
+  project: 'Dự án công nghệ',
+  venture: 'Sáng kiến phát triển',
+  partner: 'Đối tác liên kết',
+};
+---
+
+<CorporateLayout
+  title={`${entity.name} — Hệ sinh thái IVS JSC`}
+  description={entity.shortDescription}
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Detail Hero & Provenance Header -->
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="flex items-center gap-2 flex-wrap">
+            <Badge variant="blue" size="md">
+              {entityTypeLabels[entity.entityType] || entity.entityType}
+            </Badge>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-ivs-gray-100 text-ivs-gray-700 font-semibold border border-ivs-gray-200">
+              {relationshipLabels[entity.relationshipStatus] || entity.relationshipStatus}
+            </span>
+            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+              Trạng thái: {entity.status}
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            {entity.name}
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-ivs-blue-600 leading-relaxed">
+            {entity.shortDescription}
+          </p>
+
+          <div class="prose prose-slate max-w-none text-base text-ivs-gray-600 leading-relaxed space-y-4">
+            <p>{entity.overview}</p>
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Button href={getLocalizedPath('/contact', lang)} variant="primary" size="md">
+              Trao đổi về giải pháp này &rarr;
+            </Button>
+            {entity.websiteUrl && (
+              <Button href={entity.websiteUrl} target="_blank" variant="external" size="md">
+                Truy cập hệ thống trực tuyến
+              </Button>
+            )}
+          </div>
+        </div>
+
+        <!-- Provenance & Governance Matrix Box -->
+        <div class="lg:col-span-4 bg-ivs-gray-50 p-6 sm:p-8 rounded-xl border border-ivs-gray-200 space-y-5 shadow-subtle">
+          <h3 class="text-base font-bold text-ivs-gray-900 border-b border-ivs-gray-200 pb-3">
+            Hồ sơ pháp lý & nguồn gốc
+          </h3>
+
+          <div class="space-y-3 text-xs sm:text-sm">
+            <div class="flex justify-between py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-500">Phân loại:</span>
+              <span class="font-semibold text-ivs-gray-900">{entityTypeLabels[entity.entityType]}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-500">Quan hệ quản trị:</span>
+              <span class="font-semibold text-ivs-gray-900">{relationshipLabels[entity.relationshipStatus]}</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-500">Đơn vị chủ trì:</span>
+              <span class="font-semibold text-ivs-navy-950">{entity.relatedBusinessUnit}</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-ivs-gray-500">Trạng thái vận hành:</span>
+              <span class="font-mono font-semibold text-emerald-700">{entity.status}</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-ivs-gray-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ivs-gray-400 block mb-2">
+              Sức mạnh tương hỗ
+            </span>
+            <p class="text-xs text-ivs-gray-600 leading-relaxed">
+              {entity.synergyDescription}
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Capabilities & Features List -->
+  <Section variant="slate">
+    <Container>
+      <SectionHeader
+        eyebrow="TÍNH NĂNG CỐT LÕI"
+        title="Khung năng lực kỹ thuật và nghiệp vụ"
+        description="Chi tiết các chức năng đã được xây dựng và triển khai trên thực tế."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {entity.capabilities.map((cap, idx) => (
+          <div class="p-6 rounded-lg bg-white border border-ivs-gray-200 flex items-start gap-4 shadow-subtle">
+            <div class="w-8 h-8 rounded bg-ivs-blue-50 text-ivs-blue-600 font-bold font-mono text-xs flex items-center justify-center flex-shrink-0">
+              0{idx + 1}
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-ivs-gray-900 mb-1">{cap}</h4>
+              <p class="text-xs text-ivs-gray-500">
+                Thiết kế hướng tới tính sẵn sàng cao và dễ dàng kết nối dữ liệu liên thông.
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {entity.technicalSpecifications && (
+        <div class="mt-10 p-6 rounded-lg bg-white border border-ivs-gray-200">
+          <h4 class="text-xs font-semibold font-mono uppercase tracking-wider text-ivs-gray-400 mb-3">
+            Thông số kỹ thuật kiến trúc
+          </h4>
+          <ul class="space-y-2 text-xs text-ivs-gray-700">
+            {entity.technicalSpecifications.map((spec) => (
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-ivs-blue-500"></span>
+                <span>{spec}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Container>
+  </Section>
+
+  <!-- Related Entities Section -->
+  {relatedEntities.length > 0 && (
+    <Section variant="white">
+      <Container>
+        <SectionHeader
+          eyebrow="GIẢI PHÁP LIÊN QUAN"
+          title={`Các giải pháp khác cùng thuộc ${entity.relatedBusinessUnit}`}
+          description="Khám phá các nền tảng và sản phẩm phối hợp trong cùng khối chuyên trách."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedEntities.map((rel) => (
+            <EcosystemCard entity={rel} lang={lang} />
+          ))}
+        </div>
+      </Container>
+    </Section>
+  )}
+
+  <!-- CTA -->
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA
+        lang={lang}
+        title={`Tìm hiểu thêm về ${entity.name}`}
+        description="Kết nối với đội ngũ phát triển và chuyên gia của IVS để trao đổi về phương án triển khai hoặc thử nghiệm giải pháp."
+        primaryActionText="Liên hệ trao đổi kỹ thuật"
+      />
+    </Container>
+  </Section>
+</CorporateLayout>

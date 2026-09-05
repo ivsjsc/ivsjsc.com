@@ -1,0 +1,191 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import BusinessUnitCard from '../../components/cards/BusinessUnitCard.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { businessesData } from '../../data/businesses';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'vi';
+const businesses = businessesData[lang];
+const academy = businesses.find((b) => b.id === 'ivs-academy')!;
+const tech = businesses.find((b) => b.id === 'ivs-tech')!;
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Khối kinh doanh' },
+];
+---
+
+<CorporateLayout
+  title="Khối kinh doanh — IVS Academy & IVS Tech"
+  description="Khám phá hai khối kinh doanh chủ lực của IVS JSC: IVS Academy (Giáo dục thực chiến) và IVS Tech (Giải pháp công nghệ số)."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Header Section -->
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl">
+        <Badge variant="blue" size="md">02 // CẤU TRÚC KINH DOANH</Badge>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-6 leading-tight">
+          Hai khối kinh doanh chủ lực vận hành với vị thế bình đẳng
+        </h1>
+        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          IVS JSC thiết lập mô hình trục kép phân tách rõ ràng trách nhiệm nhưng kết nối chặt chẽ về giá trị. IVS Academy tập trung vào đào tạo nguồn nhân lực thực tiễn, trong khi IVS Tech phụ trách kiến trúc hạ tầng và các sản phẩm phần mềm chuyên dụng.
+        </p>
+      </div>
+
+      <!-- Quick Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+        <BusinessUnitCard business={academy} lang={lang} />
+        <BusinessUnitCard business={tech} lang={lang} />
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Detailed Section: IVS Academy -->
+  <Section id="academy-detail" variant="slate">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="flex items-center gap-2">
+            <Badge variant="teal">ĐƠN VỊ 01 • GIÁO DỤC</Badge>
+            <span class="text-xs font-mono text-academy-600">ivsacademy.edu.vn</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 tracking-tight">
+            IVS Academy — Đào tạo kỹ năng thực chiến & phát triển nguồn nhân lực công nghệ
+          </h2>
+
+          <p class="text-sm sm:text-base text-ivs-gray-600 leading-relaxed">
+            {academy.detailedDescription}
+          </p>
+
+          <div class="bg-white p-6 rounded-lg border border-ivs-gray-200 shadow-subtle space-y-3">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-ivs-gray-400">
+              Nhóm đối tượng phục vụ
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              {academy.stakeholdersServed.map((s) => (
+                <span class="px-3 py-1 bg-academy-50 text-academy-700 rounded text-xs font-medium border border-academy-100">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Button href={getLocalizedPath('/businesses/ivs-academy', lang)} variant="primary" size="md">
+              Xem chi tiết hồ sơ đơn vị &rarr;
+            </Button>
+            <Button href={academy.officialDomain} target="_blank" variant="external" size="md">
+              Cổng đào tạo IVS Academy
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white p-8 rounded-xl border border-ivs-gray-200 shadow-card space-y-6">
+          <h3 class="text-lg font-bold text-ivs-gray-900 border-b border-ivs-gray-100 pb-3">
+            Khung năng lực triển khai
+          </h3>
+          <ul class="space-y-4 text-sm text-ivs-gray-700">
+            {academy.coreCapabilities.map((cap, idx) => (
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded bg-academy-100 text-academy-700 font-bold font-mono text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                  0{idx + 1}
+                </div>
+                <div>
+                  <span class="font-semibold text-ivs-gray-900 block">{cap}</span>
+                  <span class="text-xs text-ivs-gray-500">Chuẩn hóa theo yêu cầu tuyển dụng thực tế của doanh nghiệp.</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Detailed Section: IVS Tech -->
+  <Section id="tech-detail" variant="white">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 bg-ivs-gray-50 p-8 rounded-xl border border-ivs-gray-200 shadow-card space-y-6 order-2 lg:order-1">
+          <h3 class="text-lg font-bold text-ivs-gray-900 border-b border-ivs-gray-200 pb-3">
+            Nền tảng & giải pháp kỹ thuật
+          </h3>
+          <ul class="space-y-4 text-sm text-ivs-gray-700">
+            {tech.coreCapabilities.map((cap, idx) => (
+              <li class="flex items-start gap-3">
+                <div class="w-6 h-6 rounded bg-tech-100 text-tech-700 font-bold font-mono text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                  0{idx + 1}
+                </div>
+                <div>
+                  <span class="font-semibold text-ivs-gray-900 block">{cap}</span>
+                  <span class="text-xs text-ivs-gray-500">Nghiên cứu và kiểm thử nghiêm ngặt trong môi trường sản xuất.</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6 order-1 lg:order-2">
+          <div class="flex items-center gap-2">
+            <Badge variant="blue">ĐƠN VỊ 02 • CÔNG NGHỆ</Badge>
+            <span class="text-xs font-mono text-tech-600">ivstech.store</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 tracking-tight">
+            IVS Tech — Nghiên cứu, phát triển phần mềm & giải pháp số chuyên ngành
+          </h2>
+
+          <p class="text-sm sm:text-base text-ivs-gray-600 leading-relaxed">
+            {tech.detailedDescription}
+          </p>
+
+          <div class="bg-ivs-gray-50 p-6 rounded-lg border border-ivs-gray-200 shadow-subtle space-y-3">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-ivs-gray-400">
+              Nhóm đối tác & khách hàng
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              {tech.stakeholdersServed.map((s) => (
+                <span class="px-3 py-1 bg-tech-50 text-tech-700 rounded text-xs font-medium border border-tech-100">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Button href={getLocalizedPath('/businesses/ivs-tech', lang)} variant="primary" size="md">
+              Xem chi tiết hồ sơ đơn vị &rarr;
+            </Button>
+            <Button href={tech.officialDomain} target="_blank" variant="external" size="md">
+              Cổng giải pháp IVS Tech
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- CTA -->
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

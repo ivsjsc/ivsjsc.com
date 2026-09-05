@@ -1,0 +1,43 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { getAlternateLocalePath } from '../../i18n/utils';
+
+interface Props {
+  currentLang: Locale;
+  pathname?: string;
+  className?: string;
+}
+
+const { currentLang, pathname = Astro.url.pathname, className = '' } = Astro.props;
+
+const viPath = getAlternateLocalePath(pathname, 'vi');
+const enPath = getAlternateLocalePath(pathname, 'en');
+---
+
+<div class={`inline-flex items-center rounded border border-ivs-gray-200 bg-ivs-gray-50 p-0.5 text-xs font-mono font-medium ${className}`}>
+  <a
+    href={viPath}
+    class={`px-2 py-1 rounded transition-colors ${
+      currentLang === 'vi'
+        ? 'bg-white text-ivs-navy-950 font-bold shadow-xs'
+        : 'text-ivs-gray-500 hover:text-ivs-gray-900'
+    }`}
+    aria-label="Tiếng Việt"
+    aria-current={currentLang === 'vi' ? 'true' : undefined}
+  >
+    VI
+  </a>
+  <span class="text-ivs-gray-300 select-none">|</span>
+  <a
+    href={enPath}
+    class={`px-2 py-1 rounded transition-colors ${
+      currentLang === 'en'
+        ? 'bg-white text-ivs-navy-950 font-bold shadow-xs'
+        : 'text-ivs-gray-500 hover:text-ivs-gray-900'
+    }`}
+    aria-label="English"
+    aria-current={currentLang === 'en' ? 'true' : undefined}
+  >
+    EN
+  </a>
+</div>

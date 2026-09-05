@@ -1,0 +1,189 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import EcosystemCard from '../../components/cards/EcosystemCard.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { ecosystemData } from '../../data/ecosystem';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'vi';
+const entities = ecosystemData[lang];
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Hệ sinh thái' },
+];
+
+const filterCategories = [
+  { id: 'all', label: 'Tất cả', count: entities.length },
+  { id: 'platform', label: 'Nền tảng (Platform)', count: entities.filter((e) => e.entityType === 'platform').length },
+  { id: 'product', label: 'Sản phẩm (Product)', count: entities.filter((e) => e.entityType === 'product').length },
+  { id: 'business-unit', label: 'Khối kinh doanh', count: entities.filter((e) => e.entityType === 'business-unit').length },
+  { id: 'venture', label: 'Sáng kiến (Venture)', count: entities.filter((e) => e.entityType === 'venture').length },
+  { id: 'partner', label: 'Đối tác (Partner)', count: entities.filter((e) => e.entityType === 'partner').length },
+];
+---
+
+<CorporateLayout
+  title="Hệ sinh thái IVS — Nền tảng & Giải pháp Số"
+  description="Khám phá danh mục các nền tảng công nghệ, sản phẩm số hóa và giải pháp ứng dụng trong hệ sinh thái IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Header & Taxonomy Overview -->
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl">
+        <Badge variant="blue" size="md">06 // HỆ THỐNG GIẢI PHÁP</Badge>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-6 leading-tight">
+          Danh mục hệ sinh thái nền tảng & sản phẩm số hóa
+        </h1>
+        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          Hệ thống các sản phẩm phần mềm, nền tảng vận hành và công cụ số hóa được phân loại minh bạch theo 6 nhóm cấu trúc chức năng và quan hệ quản trị chính thức.
+        </p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="mt-10 pt-6 border-t border-ivs-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Classification Filter Buttons -->
+        <div class="flex items-center flex-wrap gap-2" id="ecosystem-filters">
+          {filterCategories.map((cat) => (
+            <button
+              type="button"
+              data-filter-type={cat.id}
+              class={`filter-tab px-4 py-2 rounded-full text-xs font-medium transition-all duration-150 border select-none ${
+                cat.id === 'all'
+                  ? 'active-filter bg-ivs-navy-950 text-white border-ivs-navy-950 shadow-subtle'
+                  : 'bg-white text-ivs-gray-600 border-ivs-gray-200 hover:border-ivs-gray-300 hover:bg-ivs-gray-50'
+              }`}
+            >
+              <span>{cat.label}</span>
+              <span class="ml-1.5 opacity-70 font-mono text-[10px]">({cat.count})</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Real-time search box -->
+        <div class="w-full md:w-64">
+          <input
+            type="text"
+            id="ecosystem-search"
+            placeholder="Tìm theo tên hoặc tính năng..."
+            class="w-full px-3.5 py-2 text-xs rounded-md bg-ivs-gray-50 border border-ivs-gray-300 placeholder:text-ivs-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivs-blue-600"
+          />
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div
+        id="ecosystem-grid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"
+      >
+        {entities.map((entity) => (
+          <div
+            class="ecosystem-item"
+            data-type={entity.entityType}
+            data-search={`${entity.name} ${entity.shortDescription} ${entity.relatedBusinessUnit} ${entity.capabilities.join(' ')}`.toLowerCase()}
+          >
+            <EcosystemCard entity={entity} lang={lang} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty state when search or filter has zero matches -->
+      <div id="ecosystem-empty" class="hidden mt-8 text-center p-12 bg-ivs-gray-50 rounded-lg border border-dashed border-ivs-gray-300">
+        <p class="text-sm text-ivs-gray-600 font-medium">Không tìm thấy giải pháp nào phù hợp với bộ lọc hiện tại.</p>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Governance Advisory -->
+  <Section variant="slate" className="py-12">
+    <Container>
+      <div class="max-w-3xl mx-auto text-center space-y-3">
+        <span class="text-xs font-mono uppercase tracking-widest text-ivs-gray-500">
+          NGUYÊN TẮC QUẢN TRỊ QUAN HỆ HỆ SINH THÁI
+        </span>
+        <p class="text-xs text-ivs-gray-600 leading-relaxed">
+          Mỗi thực thể trong danh mục hệ sinh thái đều được xác định rõ trạng thái quan hệ pháp lý và vận hành (Sở hữu, Vận hành, Hợp tác, hoặc Dự án chuyển giao). IVS JSC không công bố hoặc suy diễn quan hệ hợp tác hoặc quyền sở hữu khi chưa có chứng cứ xác thực.
+        </p>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- CTA -->
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>
+
+<script>
+  function setupEcosystemFiltering() {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('#ecosystem-filters .filter-tab');
+    const searchInput = document.getElementById('ecosystem-search') as HTMLInputElement | null;
+    const items = document.querySelectorAll<HTMLElement>('.ecosystem-item');
+    const emptyState = document.getElementById('ecosystem-empty');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function applyFilters() {
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const itemType = item.dataset.type || '';
+        const itemSearch = item.dataset.search || '';
+
+        const matchesType = currentFilter === 'all' || itemType === currentFilter;
+        const matchesQuery = !searchQuery || itemSearch.includes(searchQuery);
+
+        if (matchesType && matchesQuery) {
+          item.style.display = '';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active-filter', 'bg-ivs-navy-950', 'text-white', 'border-ivs-navy-950', 'shadow-subtle');
+          b.classList.add('bg-white', 'text-ivs-gray-600', 'border-ivs-gray-200');
+        });
+
+        btn.classList.add('active-filter', 'bg-ivs-navy-950', 'text-white', 'border-ivs-navy-950', 'shadow-subtle');
+        btn.classList.remove('bg-white', 'text-ivs-gray-600', 'border-ivs-gray-200');
+
+        currentFilter = btn.dataset.filterType || 'all';
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', (e) => {
+      searchQuery = (e.target as HTMLInputElement).value.trim().toLowerCase();
+      applyFilters();
+    });
+  }
+
+  setupEcosystemFiltering();
+  document.addEventListener('astro:page-load', setupEcosystemFiltering);
+</script>

@@ -1,0 +1,316 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Button from '../../components/ui/Button.astro';
+import BusinessUnitCard from '../../components/cards/BusinessUnitCard.astro';
+import CapabilityCard from '../../components/cards/CapabilityCard.astro';
+import EcosystemCard from '../../components/cards/EcosystemCard.astro';
+import CaseStudyCard from '../../components/cards/CaseStudyCard.astro';
+import ArticleCard from '../../components/cards/ArticleCard.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { businessesData } from '../../data/businesses';
+import { ecosystemData } from '../../data/ecosystem';
+import { caseStudiesData } from '../../data/caseStudies';
+import { articlesData } from '../../data/articles';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const businesses = businessesData[lang];
+const featuredEcosystem = ecosystemData[lang].filter((e) => e.featuredOnHome);
+const featuredImpact = caseStudiesData[lang].filter((c) => c.featuredOnHome);
+const featuredArticles = articlesData[lang].slice(0, 3);
+---
+
+<CorporateLayout
+  title="IVS JSC — Education. Technology. Digital Innovation."
+  description="Building practical systems that connect education, technology and modern operations. Official corporate master portal of IVS JSC."
+  lang={lang}
+>
+  <!-- 1. CORPORATE HERO -->
+  <section class="relative bg-ivs-navy-950 text-white overflow-hidden py-20 sm:py-28 lg:py-32 border-b border-white/10">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-ivs-blue-600/15 via-transparent to-transparent pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-academy-600/10 blur-3xl pointer-events-none"></div>
+
+    <Container className="relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-ivs-blue-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>OFFICIAL CORPORATE MASTER PORTAL</span>
+          </div>
+
+          <div class="space-y-2">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
+              IVS JSC
+            </h1>
+            <p class="text-xl sm:text-2xl lg:text-3xl font-semibold text-ivs-blue-400 tracking-tight">
+              Education. Technology. Digital Innovation.
+            </p>
+          </div>
+
+          <p class="text-base sm:text-lg text-ivs-gray-300 max-w-2xl leading-relaxed">
+            Building practical systems that connect education, technology and modern operations. Sustaining long-term workforce development and specialized digital engineering solutions.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <Button
+              href={getLocalizedPath('/businesses', lang)}
+              variant="primary"
+              size="lg"
+              className="bg-ivs-blue-600 hover:bg-ivs-blue-500 text-white"
+            >
+              Explore Our Businesses
+            </Button>
+            <Button
+              href={getLocalizedPath('/contact', lang)}
+              variant="dark-outline"
+              size="lg"
+            >
+              Partner with IVS
+            </Button>
+          </div>
+        </div>
+
+        <!-- Master Hierarchy Architectural Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl bg-white/5 border border-white/10 p-6 sm:p-8 backdrop-blur-md space-y-6 shadow-lift">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-ivs-gray-400">
+                Corporate Architecture
+              </span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-white/10 text-ivs-blue-200">
+                BILATERAL ECOSYSTEM
+              </span>
+            </div>
+
+            <div class="p-4 rounded-lg bg-white/5 border border-white/10 text-center">
+              <span class="text-xs font-mono uppercase text-ivs-blue-400 block mb-1">Corporate Authority</span>
+              <span class="text-lg font-bold text-white tracking-wide">IVS JSC (Master Brand)</span>
+              <span class="text-xs text-ivs-gray-400 block mt-1 font-mono">ivsjsc.com</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Academy Card -->
+              <div class="p-4 rounded-lg bg-academy-600/10 border border-academy-500/20 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono uppercase font-bold text-academy-400">EDUCATION</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-academy-400"></span>
+                </div>
+                <h4 class="text-sm font-bold text-white">IVS Academy</h4>
+                <p class="text-[11px] text-ivs-gray-300 mt-1 line-clamp-2">Practical workforce training</p>
+                <span class="text-[10px] font-mono text-academy-400 block mt-2">ivsacademy.edu.vn</span>
+              </div>
+
+              <!-- Tech Card -->
+              <div class="p-4 rounded-lg bg-tech-600/10 border border-tech-500/20 text-left">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] font-mono uppercase font-bold text-tech-400">TECHNOLOGY</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-tech-400"></span>
+                </div>
+                <h4 class="text-sm font-bold text-white">IVS Tech</h4>
+                <p class="text-[11px] text-ivs-gray-300 mt-1 line-clamp-2">Software engineering & solutions</p>
+                <span class="text-[10px] font-mono text-tech-400 block mt-2">ivstech.store</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-ivs-gray-400 text-center italic">
+              Both divisions operate with equal organizational status under unified corporate strategy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- 2. WHO WE ARE -->
+  <Section id="about" variant="slate">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <SectionHeader
+            eyebrow="01 // WHO WE ARE"
+            title="Connecting Academic Standards with Practical Engineering"
+            description="IVS JSC operates as an integrated holding and technology development organization. We bridge modern pedagogical administration and enterprise-scale software engineering."
+          />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-5 rounded-lg bg-white border border-ivs-gray-200">
+              <span class="text-xs font-mono uppercase text-ivs-gray-400 block mb-1">Operational Model</span>
+              <h4 class="text-base font-bold text-ivs-gray-900">Bifurcated Core</h4>
+              <p class="text-xs text-ivs-gray-600 mt-1">Applied workforce training combined with software platforms.</p>
+            </div>
+            <div class="p-5 rounded-lg bg-white border border-ivs-gray-200">
+              <span class="text-xs font-mono uppercase text-ivs-gray-400 block mb-1">Core Principle</span>
+              <h4 class="text-base font-bold text-ivs-gray-900">Verified Outcomes</h4>
+              <p class="text-xs text-ivs-gray-600 mt-1">Focusing on dependable systems that solve real operational demands.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <Button href={getLocalizedPath('/about', lang)} variant="secondary" size="md">
+              Learn more about IVS JSC &rarr;
+            </Button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div class="p-6 rounded-lg bg-white border border-ivs-gray-200 shadow-subtle space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-ivs-navy-950 text-white flex items-center justify-center font-bold text-xs">
+                01
+              </div>
+              <h4 class="text-base font-bold text-ivs-gray-900">Workforce Training Linked to Production</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed pl-11">
+              IVS Academy designs training curricula based on live engineering workflows from enterprise environments, ensuring graduates contribute directly to engineering teams.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-lg bg-white border border-ivs-gray-200 shadow-subtle space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-ivs-blue-600 text-white flex items-center justify-center font-bold text-xs">
+                02
+              </div>
+              <h4 class="text-base font-bold text-ivs-gray-900">Dedicated Operational Software Platforms</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed pl-11">
+              IVS Tech develops campus coordination platforms, cryptographic credential verification, and administrative automation with robust availability and reliability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 3. OUR BUSINESSES -->
+  <Section id="businesses" variant="white">
+    <Container>
+      <SectionHeader
+        eyebrow="02 // OUR BUSINESSES"
+        title="Two Strategic Units Operating with Equal Stature"
+        description="IVS Academy and IVS Tech operate under the corporate guidance of IVS JSC, creating mutual operational value."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {businesses.map((b) => (
+          <BusinessUnitCard business={b} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 4. CAPABILITIES -->
+  <Section id="capabilities" variant="slate">
+    <Container>
+      <SectionHeader
+        eyebrow="03 // CAPABILITIES"
+        title="Engineering Disciplines & Educational Practice"
+        description="Integrating modern pedagogical science with rigorous software architecture."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <CapabilityCard
+          division="Technology"
+          iconType="code"
+          title="Distributed Software Architecture"
+          description="Engineering resilient systems ensuring operational continuity across instructional platforms and enterprise workflows."
+        />
+        <CapabilityCard
+          division="Education"
+          iconType="academic"
+          title="Competency-Based Pedagogy"
+          description="Structured curricula designed around verifiable skill outcomes and hands-on lab environments."
+        />
+        <CapabilityCard
+          division="Technology"
+          iconType="shield"
+          title="Cryptographic Verification"
+          description="Tamper-evident verification guaranteeing academic credential validity and institutional integrity."
+        />
+        <CapabilityCard
+          division="Corporate"
+          iconType="network"
+          title="Operational Automation"
+          description="Digitizing classroom attendance, institutional scheduling, and cross-campus coordination."
+        />
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 5. ECOSYSTEM PREVIEW -->
+  <Section id="ecosystem" variant="white">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <SectionHeader
+          eyebrow="04 // IVS ECOSYSTEM"
+          title="Active Platforms & Operational Products"
+          description="Directory of digital tools and initiatives deployed across educational and administrative workflows."
+          className="mb-0"
+        />
+        <div class="mt-4 md:mt-0">
+          <Button href={getLocalizedPath('/ecosystem', lang)} variant="secondary" size="md">
+            View full directory ({ecosystemData[lang].length}) &rarr;
+          </Button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featuredEcosystem.map((entity) => (
+          <EcosystemCard entity={entity} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 6. SELECTED IMPACT -->
+  <Section id="impact" variant="slate">
+    <Container>
+      <SectionHeader
+        eyebrow="05 // SELECTED IMPACT"
+        title="Demonstrated Operational Outcomes"
+        description="Documented qualitative outcomes from real-world platform deployments and instructional initiatives."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredImpact.map((cs) => (
+          <CaseStudyCard caseStudy={cs} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 7. NEWS & INSIGHTS -->
+  <Section id="news" variant="white">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <SectionHeader
+          eyebrow="06 // NEWS & INSIGHTS"
+          title="Corporate Dispatches & Technical Analysis"
+          description="Recent organizational milestones, pedagogical perspectives, and software engineering insights."
+          className="mb-0"
+        />
+        <div class="mt-4 md:mt-0">
+          <Button href={getLocalizedPath('/news', lang)} variant="secondary" size="md">
+            View all dispatches &rarr;
+          </Button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {featuredArticles.map((article) => (
+          <ArticleCard article={article} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- 8. PARTNER WITH IVS (CTA) -->
+  <Section id="contact-cta" variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

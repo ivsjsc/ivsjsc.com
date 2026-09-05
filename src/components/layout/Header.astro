@@ -1,0 +1,59 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { getLocalizedPath, useTranslations } from '../../i18n/utils';
+import DesktopNav from '../navigation/DesktopNav.astro';
+import MobileHeader from '../navigation/MobileHeader.astro';
+import MobileNavDrawer from '../navigation/MobileNavDrawer.astro';
+import LanguageSwitcher from '../navigation/LanguageSwitcher.astro';
+import SearchTrigger from '../navigation/SearchTrigger.astro';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  lang: Locale;
+  currentPath?: string;
+}
+
+const { lang, currentPath = Astro.url.pathname } = Astro.props;
+const t = useTranslations(lang);
+const homeUrl = getLocalizedPath('/', lang);
+const contactUrl = getLocalizedPath('/contact', lang);
+---
+
+<header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-ivs-gray-200 transition-all">
+  <!-- Desktop Header (>= 1200px) -->
+  <div class="hidden xl:flex items-center justify-between h-20 max-w-container mx-auto px-6 lg:px-8">
+    <!-- Brand Logo -->
+    <a
+      href={homeUrl}
+      class="flex items-center gap-3 text-ivs-navy-950 font-bold text-xl tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-ivs-blue-600 rounded"
+    >
+      <div class="w-9 h-9 rounded bg-ivs-navy-950 text-white flex items-center justify-center font-bold text-sm tracking-wider shadow-sm">
+        IVS
+      </div>
+      <div class="flex flex-col">
+        <span class="leading-none text-lg">IVS JSC</span>
+        <span class="text-[10px] font-mono text-ivs-gray-500 tracking-wider uppercase mt-1">
+          {lang === 'vi' ? 'Tập đoàn Giáo dục & Công nghệ' : 'Corporate Master Portal'}
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav items -->
+    <DesktopNav lang={lang} currentPath={currentPath} />
+
+    <!-- Right Utilities -->
+    <div class="flex items-center gap-3">
+      <SearchTrigger lang={lang} />
+      <LanguageSwitcher currentLang={lang} pathname={currentPath} />
+      <Button href={contactUrl} variant="primary" size="sm" className="font-semibold">
+        {t('nav.contactIvs')}
+      </Button>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Header (< 1200px) -->
+  <MobileHeader lang={lang} currentPath={currentPath} />
+
+  <!-- Mobile Nav Drawer Component -->
+  <MobileNavDrawer lang={lang} currentPath={currentPath} />
+</header>

@@ -1,0 +1,63 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  baseUrl: string;
+  className?: string;
+}
+
+const { currentPage, totalPages, baseUrl, className = '' } = Astro.props;
+
+const prevUrl = currentPage > 1 ? `${baseUrl}?page=${currentPage - 1}` : undefined;
+const nextUrl = currentPage < totalPages ? `${baseUrl}?page=${currentPage + 1}` : undefined;
+
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+{totalPages > 1 && (
+  <nav aria-label="Pagination" class={`flex items-center justify-between border-t border-ivs-gray-200 px-4 py-3 sm:px-6 ${className}`}>
+    <div class="flex flex-1 justify-between sm:justify-end gap-2">
+      {prevUrl ? (
+        <a
+          href={prevUrl}
+          class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md text-ivs-gray-700 bg-white border border-ivs-gray-200 hover:bg-ivs-gray-50"
+        >
+          &larr; Trang trước
+        </a>
+      ) : (
+        <span class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md text-ivs-gray-400 bg-ivs-gray-50 border border-ivs-gray-200 cursor-not-allowed">
+          &larr; Trang trước
+        </span>
+      )}
+
+      <div class="hidden sm:flex gap-1">
+        {pages.map((p) => (
+          <a
+            href={`${baseUrl}?page=${p}`}
+            class={`inline-flex items-center justify-center w-8 h-8 text-xs font-medium rounded-md ${
+              p === currentPage
+                ? 'bg-ivs-navy-950 text-white'
+                : 'text-ivs-gray-700 hover:bg-ivs-gray-100'
+            }`}
+            aria-current={p === currentPage ? 'page' : undefined}
+          >
+            {p}
+          </a>
+        ))}
+      </div>
+
+      {nextUrl ? (
+        <a
+          href={nextUrl}
+          class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md text-ivs-gray-700 bg-white border border-ivs-gray-200 hover:bg-ivs-gray-50"
+        >
+          Trang sau &rarr;
+        </a>
+      ) : (
+        <span class="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-md text-ivs-gray-400 bg-ivs-gray-50 border border-ivs-gray-200 cursor-not-allowed">
+          Trang sau &rarr;
+        </span>
+      )}
+    </div>
+  </nav>
+)}

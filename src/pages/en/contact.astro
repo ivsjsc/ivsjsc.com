@@ -1,0 +1,142 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import FormField from '../../components/forms/FormField.astro';
+import Input from '../../components/forms/Input.astro';
+import Select from '../../components/forms/Select.astro';
+import Textarea from '../../components/forms/Textarea.astro';
+import Checkbox from '../../components/forms/Checkbox.astro';
+import Button from '../../components/ui/Button.astro';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Contact' },
+];
+
+const categoryOptions = [
+  { label: 'Corporate & Holding Partnership (IVS JSC)', value: 'corporate' },
+  { label: 'Education & Training Inquiries (IVS Academy)', value: 'education' },
+  { label: 'Software Platforms & Technology (IVS Tech)', value: 'technology' },
+  { label: 'Careers & Talent Acquisition', value: 'careers' },
+  { label: 'Media & Communications', value: 'media' },
+];
+---
+
+<CorporateLayout
+  title="Contact — IVS JSC Corporate Inquiries"
+  description="Official communication channels for IVS JSC and dedicated inquiry routing to IVS Academy and IVS Tech."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Column: Inquiry Routing Architecture -->
+        <div class="lg:col-span-5 space-y-6">
+          <Badge variant="blue" size="md">14 // CORPORATE INQUIRIES</Badge>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Connect with IVS JSC & Operating Divisions
+          </h1>
+          <p class="text-base text-ivs-gray-600 leading-relaxed">
+            To ensure your inquiry is routed to the appropriate executive or technical team, please select the relevant operating area.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- IVS Academy routing block -->
+            <div class="p-5 rounded-lg bg-academy-50 border border-academy-200/60 space-y-2">
+              <span class="text-xs font-mono font-bold uppercase text-academy-700 block">Education Division</span>
+              <h4 class="text-base font-bold text-academy-950">IVS Academy</h4>
+              <p class="text-xs text-academy-900">Direct inquiries regarding academic programs, corporate training, and admissions.</p>
+              <a href="https://ivsacademy.edu.vn/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-academy-800 hover:underline pt-1">
+                <span>Visit ivsacademy.edu.vn</span> &rarr;
+              </a>
+            </div>
+
+            <!-- IVS Tech routing block -->
+            <div class="p-5 rounded-lg bg-tech-50 border border-tech-200/60 space-y-2">
+              <span class="text-xs font-mono font-bold uppercase text-tech-700 block">Technology Division</span>
+              <h4 class="text-base font-bold text-tech-950">IVS Tech</h4>
+              <p class="text-xs text-tech-900">Inquiries regarding CenterCare, QRVerified, and enterprise software partnerships.</p>
+              <a href="https://ivstech.store/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-tech-800 hover:underline pt-1">
+                <span>Visit ivstech.store</span> &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Form Component UI -->
+        <div class="lg:col-span-7 bg-white p-8 rounded-xl border border-ivs-gray-200 shadow-card space-y-6">
+          <div class="border-b border-ivs-gray-100 pb-4">
+            <h2 class="text-xl font-bold text-ivs-gray-900">Corporate Inquiry Form</h2>
+            <p class="text-xs sm:text-sm text-ivs-gray-500 mt-1">
+              Provide necessary parameters to facilitate prompt routing to executive teams.
+            </p>
+          </div>
+
+          <!-- Phase 1 Policy Compliance Notice -->
+          <div class="p-4 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1.5" role="note">
+            <span class="font-bold font-mono uppercase block text-amber-800">
+              Phase 1 Interface Preview (Submission Inactive)
+            </span>
+            <p class="leading-relaxed">
+              In accordance with Phase 1 security and zero-unvalidated-persistence guidelines, form submission remains disabled pending verified backend destination configuration.
+            </p>
+          </div>
+
+          <form class="space-y-4" onsubmit="return false;">
+            <FormField label="Full Name" id="contact-name" required={true}>
+              <Input id="contact-name" name="name" placeholder="Alex Morgan" required={true} />
+            </FormField>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField label="Business Email" id="contact-email" required={true}>
+                <Input type="email" id="contact-email" name="email" placeholder="alex@organization.com" required={true} />
+              </FormField>
+
+              <FormField label="Telephone Number" id="contact-phone">
+                <Input type="tel" id="contact-phone" name="phone" placeholder="+84 90 123 4567" />
+              </FormField>
+            </div>
+
+            <FormField label="Inquiry Nature" id="contact-category" required={true}>
+              <Select id="contact-category" name="category" options={categoryOptions} placeholder="Select inquiry category..." required={true} />
+            </FormField>
+
+            <FormField label="Organization / Institution" id="contact-organization">
+              <Input id="contact-organization" name="organization" placeholder="Enterprise or Educational Entity" />
+            </FormField>
+
+            <FormField label="Inquiry Details" id="contact-message" required={true}>
+              <Textarea id="contact-message" name="message" rows={4} placeholder="Summary of your inquiry or operational context..." required={true} />
+            </FormField>
+
+            <Checkbox
+              id="contact-consent"
+              name="consent"
+              label="I consent to IVS JSC processing this inquiry under our Privacy Charter."
+              required={true}
+            />
+
+            <div class="pt-2">
+              <Button type="button" variant="primary" size="lg" disabled={true} className="w-full">
+                Submit Inquiry (Interface Preview Mode)
+              </Button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

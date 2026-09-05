@@ -1,0 +1,63 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import CareerCard from '../../components/cards/CareerCard.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { careersData } from '../../data/careers';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'vi';
+const careers = careersData[lang];
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Tuyển dụng' },
+];
+---
+
+<CorporateLayout
+  title="Cơ hội nghề nghiệp — IVS JSC"
+  description="Khám phá các vị trí tuyển dụng chuyên môn tại IVS JSC, IVS Academy và IVS Tech. Môi trường kỹ thuật thực nghiệm và phát triển bền vững."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl mb-12">
+        <Badge variant="blue" size="md">12 // CƠ HỘI NGHỀ NGHIỆP</Badge>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
+          Cùng IVS xây dựng các hệ thống giáo dục & công nghệ thực tiễn
+        </h1>
+        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          Chúng tôi tìm kiếm những chuyên gia có tinh thần trách nhiệm cao, đam mê giải quyết các thách thức kỹ thuật và sư phạm phức tạp.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {careers.map((career) => (
+          <CareerCard career={career} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA
+        lang={lang}
+        title="Quan tâm đến các cơ hội hợp tác khác?"
+        description="Gửi hồ sơ năng lực của bạn tới ban nhân sự để được kết nối khi có vị trí phù hợp."
+        primaryActionText="Liên hệ tuyển dụng"
+      />
+    </Container>
+  </Section>
+</CorporateLayout>

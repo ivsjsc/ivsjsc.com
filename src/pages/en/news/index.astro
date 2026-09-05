@@ -1,0 +1,58 @@
+---
+import CorporateLayout from '../../../layouts/CorporateLayout.astro';
+import Container from '../../../components/ui/Container.astro';
+import Section from '../../../components/ui/Section.astro';
+import Breadcrumb from '../../../components/ui/Breadcrumb.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import ArticleCard from '../../../components/cards/ArticleCard.astro';
+import CTA from '../../../components/ui/CTA.astro';
+
+import { articlesData } from '../../../data/articles';
+import { getLocalizedPath } from '../../../i18n/utils';
+
+const lang = 'en';
+const articles = articlesData[lang];
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'News' },
+];
+---
+
+<CorporateLayout
+  title="Newsroom & Insights — IVS JSC"
+  description="Corporate announcements, technical analyses, and educational pedagogy perspectives from IVS JSC leadership and engineering teams."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl mb-12">
+        <Badge variant="blue" size="md">10 // NEWSROOM & INSIGHTS</Badge>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
+          Corporate Dispatches & Technical Analysis
+        </h1>
+        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          Organizational milestones, engineering research notes, and pedagogical developments across the IVS ecosystem.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {articles.map((article) => (
+          <ArticleCard article={article} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

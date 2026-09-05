@@ -1,0 +1,53 @@
+---
+import CorporateLayout from '../layouts/CorporateLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Section from '../components/ui/Section.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import { getLocalizedPath } from '../i18n/utils';
+
+const lang = 'vi';
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Chính sách bảo mật' },
+];
+---
+
+<CorporateLayout
+  title="Chính sách bảo mật thông tin — IVS JSC"
+  description="Quy định bảo vệ dữ liệu, quyền riêng tư và xử lý thông tin người dùng tại cổng thông tin IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container className="max-w-3xl space-y-6">
+      <Badge variant="blue" size="md">18 // PHÁP LÝ & BẢO MẬT</Badge>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+        Chính sách Bảo mật Thông tin
+      </h1>
+      <div class="prose prose-slate text-sm sm:text-base text-ivs-gray-600 leading-relaxed space-y-4">
+        <p>
+          Công ty Cổ phần IVS (IVS JSC) cam kết bảo vệ thông tin và quyền riêng tư của mọi đối tác, học viên và khách hàng khi truy cập cổng thông tin doanh nghiệp.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">1. Thu thập và xử lý dữ liệu</h3>
+        <p>
+          Cổng thông tin ivsjsc.com là cổng tĩnh phục vụ giới thiệu doanh nghiệp và định hướng kết nối. Chúng tôi không sử dụng các tập lệnh theo dõi bên thứ ba hoặc lưu trữ dữ liệu trái phép của người dùng.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">2. Phạm vi điều hướng</h3>
+        <p>
+          Các liên kết điều hướng tới cổng đào tạo IVS Academy (ivsacademy.edu.vn) và cổng giải pháp IVS Tech (ivstech.store) chịu sự điều chỉnh của chính sách riêng tại từng nền tảng tương ứng.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">3. Quyền của chủ thể dữ liệu</h3>
+        <p>
+          Người dùng có quyền yêu cầu tra cứu hoặc đề nghị giải đáp các thắc mắc về quyền riêng tư thông qua kênh liên hệ chính thức của IVS JSC.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

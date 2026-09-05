@@ -1,0 +1,31 @@
+---
+interface Props {
+  variant?: 'default' | 'blue' | 'teal' | 'gray' | 'outline' | 'mono';
+  size?: 'sm' | 'md';
+  className?: string;
+}
+
+const {
+  variant = 'default',
+  size = 'md',
+  className = '',
+} = Astro.props;
+
+const sizeStyles = {
+  sm: 'text-[11px] px-2 py-0.5 font-medium',
+  md: 'text-xs px-2.5 py-1 font-semibold tracking-wide',
+};
+
+const variantStyles = {
+  default: 'bg-ivs-gray-100 text-ivs-gray-700 border border-ivs-gray-200',
+  blue: 'bg-ivs-blue-100 text-ivs-blue-800 border border-ivs-blue-200',
+  teal: 'bg-academy-100 text-academy-700 border border-academy-500/20',
+  gray: 'bg-ivs-gray-100 text-ivs-gray-600 border border-ivs-gray-200',
+  outline: 'bg-transparent text-ivs-gray-600 border border-ivs-gray-300',
+  mono: 'font-mono text-[11px] tracking-wider uppercase bg-ivs-gray-100 text-ivs-gray-700 border border-ivs-gray-200',
+};
+---
+
+<span class={`inline-flex items-center justify-center rounded-sm uppercase tracking-wider select-none ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}>
+  <slot />
+</span>

@@ -1,0 +1,127 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { ecosystemData } from '../../data/ecosystem';
+import { businessesData } from '../../data/businesses';
+import { articlesData } from '../../data/articles';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Search' },
+];
+
+const searchIndex = [
+  ...businessesData[lang].map((b) => ({
+    title: b.name,
+    category: 'Business Unit',
+    url: getLocalizedPath(`/businesses/${b.id}`, lang),
+    description: b.shortDescription,
+  })),
+  ...ecosystemData[lang].map((e) => ({
+    title: e.name,
+    category: `Ecosystem • ${e.entityType}`,
+    url: getLocalizedPath(`/ecosystem/${e.slug}`, lang),
+    description: e.shortDescription,
+  })),
+  ...articlesData[lang].map((a) => ({
+    title: a.title,
+    category: `News • ${a.category}`,
+    url: getLocalizedPath(`/news`, lang),
+    description: a.summary,
+  })),
+];
+---
+
+<CorporateLayout
+  title="Search — IVS JSC Corporate Portal"
+  description="Search across business units, ecosystem software platforms, and corporate news dispatches."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container className="max-w-3xl">
+      <Badge variant="blue" size="md">16 // CORPORATE SEARCH</Badge>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-6">
+        Search the IVS JSC Portal
+      </h1>
+
+      <div class="relative mb-8">
+        <input
+          type="search"
+          id="main-search-input"
+          placeholder="Search platforms, units, topics (e.g. CenterCare, IVS Academy...)"
+          class="w-full px-4 py-3.5 pl-11 text-sm rounded-lg bg-white border border-ivs-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivs-blue-600 shadow-subtle"
+        />
+        <svg class="w-5 h-5 text-ivs-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+
+      <div id="search-results" class="space-y-4">
+        {searchIndex.map((item) => (
+          <div
+            class="search-item p-5 rounded-lg border border-ivs-gray-200 hover:border-ivs-blue-400 hover:shadow-card transition-all bg-white"
+            data-search={`${item.title} ${item.category} ${item.description}`.toLowerCase()}
+          >
+            <div class="flex items-center justify-between text-xs font-mono text-ivs-gray-400 mb-1">
+              <span>{item.category}</span>
+            </div>
+            <h3 class="text-base font-bold text-ivs-gray-900 hover:text-ivs-blue-600 mb-1">
+              <a href={item.url}>{item.title}</a>
+            </h3>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div id="no-search-results" class="hidden text-center p-12 bg-ivs-gray-50 rounded-lg border border-dashed border-ivs-gray-300">
+        <p class="text-sm text-ivs-gray-600">No results found matching your search query.</p>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>
+
+<script>
+  function setupSearch() {
+    const input = document.getElementById('main-search-input') as HTMLInputElement | null;
+    const items = document.querySelectorAll<HTMLElement>('.search-item');
+    const noResults = document.getElementById('no-search-results');
+
+    if (!input) return;
+
+    input.addEventListener('input', (e) => {
+      const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+      let matched = 0;
+
+      items.forEach((item) => {
+        const text = item.dataset.search || '';
+        if (!q || text.includes(q)) {
+          item.style.display = '';
+          matched++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      if (noResults) {
+        noResults.classList.toggle('hidden', matched > 0);
+      }
+    });
+  }
+
+  setupSearch();
+  document.addEventListener('astro:page-load', setupSearch);
+</script>

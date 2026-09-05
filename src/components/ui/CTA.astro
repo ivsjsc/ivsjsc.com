@@ -1,0 +1,56 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { getLocalizedPath } from '../../i18n/utils';
+import Button from './Button.astro';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  primaryActionText?: string;
+  primaryActionHref?: string;
+  secondaryActionText?: string;
+  secondaryActionHref?: string;
+  className?: string;
+}
+
+const {
+  lang,
+  title = lang === 'vi' ? 'Hợp tác cùng IVS JSC' : 'Partner with IVS JSC',
+  description = lang === 'vi'
+    ? 'Kết nối với Hội đồng quản trị và các khối chức năng để cùng phát triển giải pháp giáo dục và công nghệ thực tiễn.'
+    : 'Connect with our leadership and business divisions to collaborate on practical educational and technological systems.',
+  primaryActionText = lang === 'vi' ? 'Liên hệ Hội đồng quản trị' : 'Corporate Contact',
+  primaryActionHref = getLocalizedPath('/contact', lang),
+  secondaryActionText = lang === 'vi' ? 'Hồ sơ doanh nghiệp' : 'Corporate Profile',
+  secondaryActionHref = getLocalizedPath('/company-information', lang),
+  className = '',
+} = Astro.props;
+---
+
+<div class={`rounded-xl bg-ivs-navy-900 border border-white/10 p-8 sm:p-12 lg:p-14 text-white relative overflow-hidden shadow-lift ${className}`}>
+  <!-- Subtle geometric background accent -->
+  <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-ivs-blue-600/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-academy-600/10 blur-3xl pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-2xl">
+    <span class="text-xs font-semibold tracking-widest uppercase text-ivs-blue-400 mb-3 block">
+      {lang === 'vi' ? 'HỢP TÁC CHIẾN LƯỢC' : 'STRATEGIC COLLABORATION'}
+    </span>
+    <h3 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight mb-4 leading-tight">
+      {title}
+    </h3>
+    <p class="text-sm sm:text-base text-ivs-gray-300 mb-8 leading-relaxed">
+      {description}
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+      <Button href={primaryActionHref} variant="primary" className="bg-ivs-blue-600 hover:bg-ivs-blue-500 text-white">
+        {primaryActionText}
+      </Button>
+      <Button href={secondaryActionHref} variant="dark-outline">
+        {secondaryActionText}
+      </Button>
+    </div>
+  </div>
+</div>

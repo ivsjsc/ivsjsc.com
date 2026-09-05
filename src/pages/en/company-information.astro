@@ -1,0 +1,88 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { corporateInfoData } from '../../data/corporateInfo';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const info = corporateInfoData[lang];
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Corporate Information' },
+];
+---
+
+<CorporateLayout
+  title="Corporate Information & Registry Disclosures — IVS JSC"
+  description="Statutory registry disclosures, institutional governance framework, and official business unit portals of IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl mb-12">
+        <Badge variant="blue" size="md">15 // STATUTORY DISCLOSURES</Badge>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
+          Corporate Information & Regulatory Disclosures
+        </h1>
+        <p class="text-base text-ivs-gray-600 leading-relaxed">
+          Statutory operational parameters and institutional holding governance of IVS Joint Stock Company.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Matrix Table -->
+        <div class="lg:col-span-8 bg-white rounded-xl border border-ivs-gray-200 shadow-subtle overflow-hidden">
+          <div class="px-6 py-4 bg-ivs-gray-50 border-b border-ivs-gray-200 font-bold text-sm text-ivs-gray-900">
+            Legal Entity Profile
+          </div>
+          <div class="divide-y divide-ivs-gray-200 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
+              <span class="text-ivs-gray-500 font-medium">Vietnamese Legal Name:</span>
+              <span class="sm:col-span-2 font-semibold text-ivs-gray-900">{info.legalCompanyNameVi}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
+              <span class="text-ivs-gray-500 font-medium">English Corporate Name:</span>
+              <span class="sm:col-span-2 text-ivs-gray-800">{info.legalCompanyNameEn}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
+              <span class="text-ivs-gray-500 font-medium">Corporate Structure:</span>
+              <span class="sm:col-span-2 text-ivs-gray-800">Joint Stock Company (JSC)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
+              <span class="text-ivs-gray-500 font-medium">Corporate Master Portal:</span>
+              <span class="sm:col-span-2 font-mono text-ivs-blue-600">{info.officialWebsites.corporate}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
+              <span class="text-ivs-gray-500 font-medium">Education Division Portal:</span>
+              <span class="sm:col-span-2 font-mono text-academy-600">{info.officialWebsites.academy}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
+              <span class="text-ivs-gray-500 font-medium">Technology Division Portal:</span>
+              <span class="sm:col-span-2 font-mono text-tech-600">{info.officialWebsites.tech}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statutory Notices -->
+        <div class="lg:col-span-4 space-y-4">
+          {info.statutoryNotices.map((notice) => (
+            <div class="p-5 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-2">
+              <h4 class="text-sm font-bold text-ivs-gray-900">{notice.title}</h4>
+              <p class="text-xs text-ivs-gray-600 leading-relaxed">{notice.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

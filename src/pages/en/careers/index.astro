@@ -1,0 +1,63 @@
+---
+import CorporateLayout from '../../../layouts/CorporateLayout.astro';
+import Container from '../../../components/ui/Container.astro';
+import Section from '../../../components/ui/Section.astro';
+import Breadcrumb from '../../../components/ui/Breadcrumb.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import CareerCard from '../../../components/cards/CareerCard.astro';
+import CTA from '../../../components/ui/CTA.astro';
+
+import { careersData } from '../../../data/careers';
+import { getLocalizedPath } from '../../../i18n/utils';
+
+const lang = 'en';
+const careers = careersData[lang];
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Careers' },
+];
+---
+
+<CorporateLayout
+  title="Careers & Opportunities — IVS JSC"
+  description="Explore technical and pedagogical career openings at IVS JSC, IVS Academy, and IVS Tech. An engineering environment anchored in practical execution."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl mb-12">
+        <Badge variant="blue" size="md">12 // CAREER OPPORTUNITIES</Badge>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
+          Build Practical Education & Technology Systems with IVS
+        </h1>
+        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          We welcome disciplined engineers, curriculum developers, and operations specialists dedicated to solving complex educational and software challenges.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {careers.map((career) => (
+          <CareerCard career={career} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA
+        lang={lang}
+        title="Interested in Future Opportunities?"
+        description="Submit your professional portfolio to our recruitment secretariat for consideration in upcoming roles."
+        primaryActionText="Connect with Talent Team"
+      />
+    </Container>
+  </Section>
+</CorporateLayout>

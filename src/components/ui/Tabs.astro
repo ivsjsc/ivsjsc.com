@@ -1,0 +1,33 @@
+---
+interface TabItem {
+  id: string;
+  label: string;
+  href?: string;
+  active?: boolean;
+}
+
+interface Props {
+  tabs: TabItem[];
+  className?: string;
+}
+
+const { tabs, className = '' } = Astro.props;
+---
+
+<div class={`border-b border-ivs-gray-200 ${className}`}>
+  <nav class="-mb-px flex space-x-6 overflow-x-auto no-scrollbar" aria-label="Tabs">
+    {tabs.map((tab) => (
+      <a
+        href={tab.href || `#${tab.id}`}
+        class={`whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors ${
+          tab.active
+            ? 'border-ivs-navy-950 text-ivs-navy-950 font-semibold'
+            : 'border-transparent text-ivs-gray-500 hover:text-ivs-gray-700 hover:border-ivs-gray-300'
+        }`}
+        aria-current={tab.active ? 'page' : undefined}
+      >
+        {tab.label}
+      </a>
+    ))}
+  </nav>
+</div>

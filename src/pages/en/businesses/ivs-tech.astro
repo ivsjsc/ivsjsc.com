@@ -1,0 +1,175 @@
+---
+import CorporateLayout from '../../../layouts/CorporateLayout.astro';
+import Container from '../../../components/ui/Container.astro';
+import Section from '../../../components/ui/Section.astro';
+import SectionHeader from '../../../components/ui/SectionHeader.astro';
+import Breadcrumb from '../../../components/ui/Breadcrumb.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import Button from '../../../components/ui/Button.astro';
+import EcosystemCard from '../../../components/cards/EcosystemCard.astro';
+import CTA from '../../../components/ui/CTA.astro';
+
+import { businessesData } from '../../../data/businesses';
+import { ecosystemData } from '../../../data/ecosystem';
+import { getLocalizedPath } from '../../../i18n/utils';
+
+const lang = 'en';
+const tech = businessesData[lang].find((b) => b.id === 'ivs-tech')!;
+const relatedEntities = ecosystemData[lang].filter((e) => e.relatedBusinessUnit === 'IVS Tech');
+
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Businesses', href: getLocalizedPath('/businesses', lang) },
+  { label: 'IVS Tech' },
+];
+---
+
+<CorporateLayout
+  title="IVS Tech — Technology & Software Engineering Division | IVS JSC"
+  description="Corporate summary of IVS Tech: Distributed systems architecture, campus operations software, and cryptographic credential verification platforms."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Hero Summary Section -->
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex items-center gap-2">
+            <Badge variant="blue">TECHNOLOGY DIVISION • IVS TECH</Badge>
+            <span class="text-xs font-mono text-ivs-gray-400">OPERATING UNIT</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            IVS Tech
+          </h1>
+
+          <p class="text-lg sm:text-xl font-medium text-tech-600 leading-relaxed">
+            {tech.tagline}
+          </p>
+
+          <p class="text-base text-ivs-gray-600 leading-relaxed">
+            {tech.detailedDescription}
+          </p>
+
+          <!-- Institutional Notice -->
+          <div class="p-5 rounded-lg bg-tech-50 border border-tech-200/60 text-tech-950 space-y-2">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-tech-800 block">
+              STORE & PORTAL DIRECTORY NOTICE
+            </span>
+            <p class="text-xs sm:text-sm text-tech-900 leading-relaxed">
+              This page provides an institutional holding summary. Commercial software products, API specifications, and service subscriptions are hosted on the standalone technology portal.
+            </p>
+            <div class="pt-2">
+              <Button href={tech.officialDomain} target="_blank" variant="external" size="sm">
+                Visit Official Technology Portal (ivstech.store) &rarr;
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-ivs-gray-50 p-6 sm:p-8 rounded-xl border border-ivs-gray-200 space-y-6">
+          <h3 class="text-base font-bold text-ivs-gray-900 border-b border-ivs-gray-200 pb-3">
+            Operating Unit Profile
+          </h3>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-500">Unit Name:</span>
+              <span class="font-semibold text-ivs-gray-900">IVS Tech</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-500">Primary Mandate:</span>
+              <span class="font-semibold text-ivs-gray-900">Software R&D & Systems Architecture</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-500">Parent Authority:</span>
+              <span class="font-semibold text-ivs-gray-900">IVS JSC (ivsjsc.com)</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="text-ivs-gray-500">Official Portal:</span>
+              <a href={tech.officialDomain} target="_blank" class="font-mono text-tech-600 hover:underline font-semibold">
+                ivstech.store
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-ivs-gray-200">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ivs-gray-400 block mb-2">
+              Ecosystem Integration
+            </span>
+            <p class="text-xs text-ivs-gray-600 leading-relaxed">
+              {tech.synergyStatement}
+            </p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Core Capabilities -->
+  <Section variant="slate">
+    <Container>
+      <SectionHeader
+        eyebrow="TECHNICAL COMPETENCIES"
+        title="Core Engineering Pillars"
+        description="Engineering software architectures to support high availability and dependable daily operations."
+      />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {tech.coreCapabilities.map((cap, idx) => (
+          <div class="p-6 rounded-lg bg-white border border-ivs-gray-200 flex items-start gap-4">
+            <div class="w-8 h-8 rounded bg-tech-100 text-tech-700 font-bold font-mono text-sm flex items-center justify-center flex-shrink-0">
+              0{idx + 1}
+            </div>
+            <div>
+              <h4 class="text-base font-bold text-ivs-gray-900 mb-1">{cap}</h4>
+              <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+                Optimized for low latency, fault tolerance, and secure data isolation across distributed systems.
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Connected Ecosystem Entities -->
+  {relatedEntities.length > 0 && (
+    <Section variant="white">
+      <Container>
+        <SectionHeader
+          eyebrow="ENGINEERED PLATFORMS"
+          title="Platforms & Software Engineered by IVS Tech"
+          description="Operational platforms actively serving institutions and technical workflows."
+        />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {relatedEntities.map((entity) => (
+            <EcosystemCard entity={entity} lang={lang} />
+          ))}
+        </div>
+      </Container>
+    </Section>
+  )}
+
+  <!-- Bottom CTA -->
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA
+        lang={lang}
+        title="Technology Inquiries with IVS Tech"
+        description="Explore systems integration, campus operations coordination, or cryptographic verification solutions."
+        primaryActionText="Visit IVS Tech Solutions"
+        primaryActionHref={tech.officialDomain}
+      />
+    </Container>
+  </Section>
+</CorporateLayout>

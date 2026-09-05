@@ -1,0 +1,49 @@
+---
+import CorporateLayout from '../layouts/CorporateLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Section from '../components/ui/Section.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import { getLocalizedPath } from '../i18n/utils';
+
+const lang = 'vi';
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Điều khoản sử dụng' },
+];
+---
+
+<CorporateLayout
+  title="Điều khoản sử dụng — IVS JSC"
+  description="Quy định sử dụng cổng thông tin doanh nghiệp và bản quyền thương hiệu thuộc sở hữu của IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container className="max-w-3xl space-y-6">
+      <Badge variant="blue" size="md">18 // ĐIỀU KHOẢN & PHÁP LÝ</Badge>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+        Điều khoản Sử dụng Cổng Thông tin
+      </h1>
+      <div class="prose prose-slate text-sm sm:text-base text-ivs-gray-600 leading-relaxed space-y-4">
+        <p>
+          Chào mừng quý đối tác và người dùng đến với cổng thông tin chính thức của Công ty Cổ phần IVS (ivsjsc.com).
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">1. Quyền sở hữu trí tuệ</h3>
+        <p>
+          Mọi biểu tượng thương hiệu IVS JSC, IVS Academy, IVS Tech cùng các nội dung công bố trên trang web này đều thuộc quyền sở hữu hợp pháp hoặc quyền quản lý của Công ty Cổ phần IVS. Nghiêm cấm sao chép, trích dẫn sai lệch vì mục đích thương mại khi chưa được chấp thuận.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">2. Tính chính xác của thông tin</h3>
+        <p>
+          Nội dung công bố trên website tuân thủ chính sách kiểm chứng thông tin nghiêm ngặt. IVS JSC không chịu trách nhiệm đối với các thông tin bị sửa đổi hoặc trích dẫn phi ngữ cảnh từ các nguồn không chính thức.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

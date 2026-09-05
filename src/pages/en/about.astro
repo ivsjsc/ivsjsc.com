@@ -1,0 +1,240 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import CTA from '../../components/ui/CTA.astro';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'About' },
+];
+---
+
+<CorporateLayout
+  title="About IVS JSC — Vision, Mission & Architecture"
+  description="Learn about the corporate architecture, operational philosophy, and dual-axis model connecting applied technology education and software engineering at IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Page Header & Breadcrumbs -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Editorial Institutional Narrative -->
+  <Section variant="white" className="py-12 sm:py-16 lg:py-20">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <Badge variant="blue" size="md">01 // CORPORATE PROFILE</Badge>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Connecting Academic Depth with Applied Computational Systems
+          </h1>
+          <div class="h-1 w-20 bg-ivs-blue-600 rounded-full"></div>
+          
+          <div class="bg-ivs-gray-50 p-6 rounded-lg border border-ivs-gray-200 space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-500 font-semibold block">OPERATIONAL PROFILE</span>
+            <div class="flex items-center justify-between text-sm py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-600">Legal Entity:</span>
+              <span class="font-semibold text-ivs-gray-900">IVS Joint Stock Company</span>
+            </div>
+            <div class="flex items-center justify-between text-sm py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-600">Operating Model:</span>
+              <span class="font-semibold text-ivs-gray-900">Bifurcated Practical Core</span>
+            </div>
+            <div class="flex items-center justify-between text-sm py-1">
+              <span class="text-ivs-gray-600">Primary Divisions:</span>
+              <span class="font-semibold text-ivs-gray-900">Education & Technology</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          <p class="font-medium text-ivs-gray-900 text-lg sm:text-xl leading-snug">
+            IVS Joint Stock Company (IVS JSC) was founded on an essential premise: digital platform engineering and applied technical education must not remain isolated disciplines.
+          </p>
+          <p>
+            Traditional academic environments frequently encounter friction when keeping pace with modern software engineering cycles, while isolated software tools often fail to account for the pedagogical realities of structured training and competency tracking.
+          </p>
+          <p>
+            Through our unified organizational model, IVS JSC closes this gap. We combine curriculum discipline with modern software development practices. Our teams focus strictly on dependable platforms that support campus operations, credential verification, and practical talent development.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Vision, Mission & Core Values -->
+  <Section variant="navy">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <SectionHeader
+          eyebrow="STRATEGIC DIRECTION"
+          title="Vision, Mission & Operating Principles"
+          description="The institutional directives guiding research, instruction, and software architecture across IVS JSC."
+          dark={true}
+          className="mb-0"
+        />
+        <span class="mt-4 md:mt-0 font-mono text-xs text-ivs-blue-300">
+          LONG-TERM STRATEGY
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="p-8 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-ivs-blue-600 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-widest text-ivs-blue-400">VISION</span>
+          <h3 class="text-2xl font-bold text-white">A Verifiable Institutional Bridge</h3>
+          <p class="text-sm sm:text-base text-ivs-gray-300 leading-relaxed">
+            To stand as the leading organization in Vietnam uniting industry-aligned technical education with proprietary, resilient software solutions.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-academy-600 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-widest text-academy-400">MISSION</span>
+          <h3 class="text-2xl font-bold text-white">Measurable Human & Systems Value</h3>
+          <p class="text-sm sm:text-base text-ivs-gray-300 leading-relaxed">
+            To prepare software engineering professionals with verified competencies; while providing academic institutions with dependable operational tooling.
+          </p>
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-ivs-blue-400">01 // PRINCIPLE</span>
+          <h4 class="text-lg font-bold text-white">Pragmatic Grounding</h4>
+          <p class="text-xs text-ivs-gray-400 leading-relaxed">Curricula and digital tools derive directly from actual engineering production challenges.</p>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-ivs-blue-400">02 // STANDARD</span>
+          <h4 class="text-lg font-bold text-white">Systems Reliability</h4>
+          <p class="text-xs text-ivs-gray-400 leading-relaxed">Infrastructure choices prioritize sustained operational uptime and proven durability.</p>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-ivs-blue-400">03 // GOVERNANCE</span>
+          <h4 class="text-lg font-bold text-white">Transparency</h4>
+          <p class="text-xs text-ivs-gray-400 leading-relaxed">Standardized learning metrics, cryptographic credential verification, and verified reporting.</p>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Organization Architecture (Bifurcated Structure) -->
+  <Section variant="slate">
+    <Container>
+      <SectionHeader
+        eyebrow="ORGANIZATION STRUCTURE"
+        title="Dual Operating Divisions with Mutual Synergy"
+        description="Two equal business units collaborating to advance educational delivery and digital technology."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- IVS Academy Box -->
+        <div class="p-8 rounded-lg bg-white border border-ivs-gray-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <Badge variant="teal">EDUCATION UNIT</Badge>
+            <span class="text-xs font-mono text-academy-600">ivsacademy.edu.vn</span>
+          </div>
+          <h3 class="text-2xl font-bold text-ivs-gray-900">IVS Academy</h3>
+          <p class="text-sm text-ivs-gray-600 leading-relaxed">
+            Governs applied training curricula, mentor qualification, and outcome-oriented professional technical instruction.
+          </p>
+          <ul class="space-y-2 text-xs text-ivs-gray-700 pt-2 border-t border-ivs-gray-100">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-academy-500"></span>
+              <span>Applied software engineering training</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-academy-500"></span>
+              <span>Industry practitioner instructor network</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-academy-500"></span>
+              <span>Competency-based outcome assessment</span>
+            </li>
+          </ul>
+          <div class="pt-4">
+            <Button href={getLocalizedPath('/businesses/ivs-academy', lang)} variant="secondary" size="sm">
+              View IVS Academy Profile &rarr;
+            </Button>
+          </div>
+        </div>
+
+        <!-- IVS Tech Box -->
+        <div class="p-8 rounded-lg bg-white border border-ivs-gray-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <Badge variant="blue">TECHNOLOGY UNIT</Badge>
+            <span class="text-xs font-mono text-tech-600">ivstech.store</span>
+          </div>
+          <h3 class="text-2xl font-bold text-ivs-gray-900">IVS Tech</h3>
+          <p class="text-sm text-ivs-gray-600 leading-relaxed">
+            Leads software architecture, operational platform development, and cryptographic credential verification systems.
+          </p>
+          <ul class="space-y-2 text-xs text-ivs-gray-700 pt-2 border-t border-ivs-gray-100">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-tech-500"></span>
+              <span>CenterCare campus coordination platform</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-tech-500"></span>
+              <span>QRVerified cryptographic verification</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-tech-500"></span>
+              <span>Distributed cloud architecture and data systems</span>
+            </li>
+          </ul>
+          <div class="pt-4">
+            <Button href={getLocalizedPath('/businesses/ivs-tech', lang)} variant="secondary" size="sm">
+              View IVS Tech Profile &rarr;
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Governance Advisory -->
+  <Section variant="white">
+    <Container>
+      <div class="p-8 rounded-xl bg-ivs-gray-50 border border-ivs-gray-200 max-w-4xl mx-auto space-y-4 text-center">
+        <span class="text-xs font-mono uppercase tracking-widest text-ivs-gray-500">CORPORATE GOVERNANCE</span>
+        <h3 class="text-xl font-bold text-ivs-gray-900">Transparency & Regulatory Accountability</h3>
+        <p class="text-sm text-ivs-gray-600 leading-relaxed max-w-2xl mx-auto">
+          IVS JSC is committed to disciplined corporate governance in accordance with Vietnamese enterprise law. Resource allocation and strategic development are directed by the Board of Directors.
+        </p>
+        <div class="pt-2">
+          <Button href={getLocalizedPath('/company-information', lang)} variant="secondary" size="sm">
+            View Corporate Information & Disclosures &rarr;
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- CTA -->
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

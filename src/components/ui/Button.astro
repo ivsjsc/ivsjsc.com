@@ -1,0 +1,82 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'external' | 'dark-outline';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  target?: string;
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  loading?: boolean;
+  className?: string;
+  id?: string;
+  ariaLabel?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  target,
+  rel,
+  type = 'button',
+  disabled = false,
+  loading = false,
+  className = '',
+  id,
+  ariaLabel,
+} = Astro.props;
+
+const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivs-blue-600 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
+
+const sizeStyles = {
+  sm: 'text-xs px-3.5 py-2 min-h-[38px] rounded-md gap-1.5',
+  md: 'text-sm px-5 py-2.5 min-h-[44px] sm:min-h-[48px] rounded-md gap-2',
+  lg: 'text-base px-6 py-3.5 min-h-[48px] sm:min-h-[52px] rounded-lg gap-2.5 font-semibold',
+};
+
+const variantStyles = {
+  primary: 'bg-ivs-navy-950 text-white hover:bg-ivs-navy-800 shadow-subtle hover:shadow-card',
+  secondary: 'bg-white text-ivs-gray-900 border border-ivs-gray-200 hover:bg-ivs-gray-50 hover:border-ivs-gray-300 shadow-subtle',
+  ghost: 'bg-transparent text-ivs-gray-700 hover:bg-ivs-gray-100 hover:text-ivs-gray-900',
+  external: 'bg-white text-ivs-blue-600 border border-ivs-blue-100 hover:bg-ivs-blue-50 hover:border-ivs-blue-200 shadow-subtle',
+  'dark-outline': 'bg-transparent text-white border border-white/20 hover:bg-white/10 hover:border-white/40',
+};
+
+const computedRel = target === '_blank' ? (rel || 'noopener noreferrer') : rel;
+---
+
+{href && !disabled ? (
+  <a
+    id={id}
+    href={href}
+    target={target}
+    rel={computedRel}
+    aria-label={ariaLabel}
+    class={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+  >
+    <slot />
+    {variant === 'external' && (
+      <svg class="w-4 h-4 ml-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+      </svg>
+    )}
+  </a>
+) : (
+  <button
+    id={id}
+    type={type}
+    disabled={disabled || loading}
+    aria-label={ariaLabel}
+    aria-busy={loading}
+    class={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+  >
+    {loading && (
+      <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-current" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+    )}
+    <slot />
+  </button>
+)}

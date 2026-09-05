@@ -1,0 +1,96 @@
+---
+import { getHreflangs } from '../../i18n/utils';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  pathname?: string;
+  type?: 'website' | 'article';
+  breadcrumbs?: Array<{ label: string; href?: string }>;
+}
+
+const {
+  title,
+  description,
+  lang,
+  pathname = Astro.url.pathname,
+  type = 'website',
+  breadcrumbs,
+} = Astro.props;
+
+const siteUrl = (Astro.site ? Astro.site.toString() : 'https://ivsjsc.com').replace(/\/$/, '');
+const canonicalUrl = `${siteUrl}${pathname}`;
+const hreflangs = getHreflangs(siteUrl, pathname);
+
+const defaultTitle = lang === 'vi'
+  ? 'IVS JSC — Giáo dục. Công nghệ. Đổi mới số.'
+  : 'IVS JSC — Education. Technology. Digital Innovation.';
+
+const formattedTitle = title === defaultTitle ? title : `${title} | IVS JSC`;
+
+// Schema.org Organization (Strictly verified facts only: name, url, operating entities)
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'IVS JSC',
+  alternateName: 'Công ty Cổ phần IVS',
+  url: 'https://ivsjsc.com',
+  logo: 'https://ivsjsc.com/logos/ivs-logo.svg',
+  slogan: lang === 'vi' ? 'Giáo dục. Công nghệ. Đổi mới số.' : 'Education. Technology. Digital Innovation.',
+  department: [
+    {
+      '@type': 'Organization',
+      name: 'IVS Academy',
+      url: 'https://ivsacademy.edu.vn/',
+    },
+    {
+      '@type': 'Organization',
+      name: 'IVS Tech',
+      url: 'https://ivstech.store/',
+    },
+  ],
+};
+
+const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.label,
+    item: item.href ? `${siteUrl}${item.href}` : canonicalUrl,
+  })),
+} : null;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{formattedTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Multilingual hreflang alternates -->
+{hreflangs.map((entry) => (
+  <link rel="alternate" hreflang={entry.lang} href={entry.href} />
+))}
+
+<!-- OpenGraph metadata -->
+<meta property="og:site_name" content="IVS JSC" />
+<meta property="og:title" content={formattedTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+
+<!-- Twitter card metadata -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={formattedTitle} />
+<meta name="twitter:description" content={description} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" is:inline set:html={JSON.stringify(organizationSchema)} />
+{breadcrumbSchema && (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+)}

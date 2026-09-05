@@ -1,0 +1,142 @@
+---
+import CorporateLayout from '../layouts/CorporateLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Section from '../components/ui/Section.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import FormField from '../components/forms/FormField.astro';
+import Input from '../components/forms/Input.astro';
+import Select from '../components/forms/Select.astro';
+import Textarea from '../components/forms/Textarea.astro';
+import Checkbox from '../components/forms/Checkbox.astro';
+import Button from '../components/ui/Button.astro';
+import { getLocalizedPath } from '../i18n/utils';
+
+const lang = 'vi';
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Liên hệ' },
+];
+
+const categoryOptions = [
+  { label: 'Liên hệ Hợp tác Doanh nghiệp (IVS JSC)', value: 'corporate' },
+  { label: 'Tư vấn Đào tạo & Khóa học (IVS Academy)', value: 'education' },
+  { label: 'Tư vấn Giải pháp Phần mềm (IVS Tech)', value: 'technology' },
+  { label: 'Cơ hội Nghề nghiệp & Tuyển dụng', value: 'careers' },
+  { label: 'Truyền thông & Báo chí', value: 'media' },
+];
+---
+
+<CorporateLayout
+  title="Liên hệ — IVS JSC Corporate Inquiries"
+  description="Kênh tiếp nhận liên hệ chính thức của IVS JSC và điều hướng đến các đơn vị thành viên IVS Academy và IVS Tech."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Column: Inquiry Routing Architecture -->
+        <div class="lg:col-span-5 space-y-6">
+          <Badge variant="blue" size="md">14 // TIẾP NHẬN THÔNG TIN</Badge>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Kết nối với IVS JSC và các khối thành viên
+          </h1>
+          <p class="text-base text-ivs-gray-600 leading-relaxed">
+            Để đảm bảo yêu cầu của bạn được chuyển đến đúng bộ phận chuyên môn, vui lòng chọn phân hệ tiếp nhận phù hợp.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <!-- IVS Academy routing block -->
+            <div class="p-5 rounded-lg bg-academy-50 border border-academy-200/60 space-y-2">
+              <span class="text-xs font-mono font-bold uppercase text-academy-700 block">Khối Giáo dục</span>
+              <h4 class="text-base font-bold text-academy-950">IVS Academy</h4>
+              <p class="text-xs text-academy-900">Tiếp nhận yêu cầu tư vấn khóa học, hợp tác đào tạo và thông tin tuyển sinh.</p>
+              <a href="https://ivsacademy.edu.vn/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-academy-800 hover:underline pt-1">
+                <span>Truy cập ivsacademy.edu.vn</span> &rarr;
+              </a>
+            </div>
+
+            <!-- IVS Tech routing block -->
+            <div class="p-5 rounded-lg bg-tech-50 border border-tech-200/60 space-y-2">
+              <span class="text-xs font-mono font-bold uppercase text-tech-700 block">Khối Công nghệ</span>
+              <h4 class="text-base font-bold text-tech-950">IVS Tech</h4>
+              <p class="text-xs text-tech-900">Tiếp nhận yêu cầu thử nghiệm giải pháp CenterCare, QRVerified và hợp tác phần mềm.</p>
+              <a href="https://ivstech.store/" target="_blank" class="inline-flex items-center gap-1 text-xs font-semibold text-tech-800 hover:underline pt-1">
+                <span>Truy cập ivstech.store</span> &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Form Component UI -->
+        <div class="lg:col-span-7 bg-white p-8 rounded-xl border border-ivs-gray-200 shadow-card space-y-6">
+          <div class="border-b border-ivs-gray-100 pb-4">
+            <h2 class="text-xl font-bold text-ivs-gray-900">Biểu mẫu gửi yêu cầu liên hệ</h2>
+            <p class="text-xs sm:text-sm text-ivs-gray-500 mt-1">
+              Điền các thông tin cần thiết để chúng tôi chuyển tiếp tới ban điều hành hoặc đơn vị trực thuộc.
+            </p>
+          </div>
+
+          <!-- Phase 1 Policy Compliance Notice -->
+          <div class="p-4 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-1.5" role="note">
+            <span class="font-bold font-mono uppercase block text-amber-800">
+              Giao diện thử nghiệm giai đoạn 1 (Form UI Preview)
+            </span>
+            <p class="leading-relaxed">
+              Theo chính sách bảo mật và kiến trúc hệ thống Phase 1, cổng gửi biểu mẫu trực tuyến đang được hiển thị ở chế độ mẫu và chưa kích hoạt xử lý dữ liệu để bảo vệ thông tin người dùng. Khi cổng nhận dữ liệu được cấu hình chính thức, tính năng gửi sẽ được kích hoạt.
+            </p>
+          </div>
+
+          <form class="space-y-4" onsubmit="return false;">
+            <FormField label="Họ và tên" id="contact-name" required={true}>
+              <Input id="contact-name" name="name" placeholder="Nguyễn Văn A" required={true} />
+            </FormField>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField label="Địa chỉ Email" id="contact-email" required={true}>
+                <Input type="email" id="contact-email" name="email" placeholder="example@domain.com" required={true} />
+              </FormField>
+
+              <FormField label="Số điện thoại" id="contact-phone">
+                <Input type="tel" id="contact-phone" name="phone" placeholder="090 123 4567" />
+              </FormField>
+            </div>
+
+            <FormField label="Phân loại nhu cầu liên hệ" id="contact-category" required={true}>
+              <Select id="contact-category" name="category" options={categoryOptions} placeholder="Chọn nội dung liên hệ..." required={true} />
+            </FormField>
+
+            <FormField label="Tổ chức / Doanh nghiệp" id="contact-organization">
+              <Input id="contact-organization" name="organization" placeholder="Tên công ty hoặc trường học" />
+            </FormField>
+
+            <FormField label="Nội dung chi tiết" id="contact-message" required={true}>
+              <Textarea id="contact-message" name="message" rows={4} placeholder="Mô tả tóm tắt nội dung cần trao đổi..." required={true} />
+            </FormField>
+
+            <Checkbox
+              id="contact-consent"
+              name="consent"
+              label="Tôi đồng ý cho IVS JSC sử dụng thông tin để phản hồi yêu cầu theo Chính sách bảo mật."
+              required={true}
+            />
+
+            <div class="pt-2">
+              <Button type="button" variant="primary" size="lg" disabled={true} className="w-full">
+                Gửi yêu cầu (Chế độ xem trước giao diện)
+              </Button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

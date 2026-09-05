@@ -1,0 +1,42 @@
+---
+interface Props {
+  type?: 'text' | 'email' | 'tel' | 'number' | 'url' | 'search';
+  id: string;
+  name: string;
+  value?: string;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  error?: boolean;
+  className?: string;
+}
+
+const {
+  type = 'text',
+  id,
+  name,
+  value,
+  placeholder,
+  required = false,
+  disabled = false,
+  error = false,
+  className = '',
+} = Astro.props;
+---
+
+<input
+  type={type}
+  id={id}
+  name={name}
+  value={value}
+  placeholder={placeholder}
+  required={required}
+  disabled={disabled}
+  aria-invalid={error ? 'true' : 'false'}
+  aria-describedby={error ? `${id}-error` : undefined}
+  class={`w-full min-h-[44px] px-3.5 py-2.5 text-sm rounded-md bg-white border transition-colors duration-150 placeholder:text-ivs-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivs-blue-600 focus-visible:border-ivs-blue-600 disabled:bg-ivs-gray-50 disabled:text-ivs-gray-400 disabled:cursor-not-allowed ${
+    error
+      ? 'border-red-500 focus-visible:ring-red-500 focus-visible:border-red-500 text-red-900'
+      : 'border-ivs-gray-300 hover:border-ivs-gray-400 text-ivs-gray-900'
+  } ${className}`}
+/>

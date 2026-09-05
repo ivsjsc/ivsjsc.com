@@ -1,0 +1,240 @@
+---
+import CorporateLayout from '../layouts/CorporateLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import Breadcrumb from '../components/ui/Breadcrumb.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import CTA from '../components/ui/CTA.astro';
+import { getLocalizedPath } from '../i18n/utils';
+
+const lang = 'vi';
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Giới thiệu' },
+];
+---
+
+<CorporateLayout
+  title="Giới thiệu về IVS JSC — Sứ mệnh & Tầm nhìn"
+  description="Tìm hiểu về mô hình tổ chức, triết lý vận hành và kiến trúc trục kép kết nối giáo dục thực chiến và nghiên cứu công nghệ của IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <!-- Page Header & Breadcrumbs -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Editorial Institutional Narrative -->
+  <Section variant="white" className="py-12 sm:py-16 lg:py-20">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <Badge variant="blue" size="md">01 // HỒ SƠ TẬP ĐOÀN</Badge>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Kết nối chuẩn mực giáo dục với năng lực kỹ thuật số thực nghiệm
+          </h1>
+          <div class="h-1 w-20 bg-ivs-blue-600 rounded-full"></div>
+          
+          <div class="bg-ivs-gray-50 p-6 rounded-lg border border-ivs-gray-200 space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-500 font-semibold block">ĐẶC TÍNH VẬN HÀNH</span>
+            <div class="flex items-center justify-between text-sm py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-600">Pháp nhân:</span>
+              <span class="font-semibold text-ivs-gray-900">Công ty Cổ phần IVS</span>
+            </div>
+            <div class="flex items-center justify-between text-sm py-1 border-b border-ivs-gray-200/60">
+              <span class="text-ivs-gray-600">Cấu trúc:</span>
+              <span class="font-semibold text-ivs-gray-900">Trục kép thực chiến (Bifurcated)</span>
+            </div>
+            <div class="flex items-center justify-between text-sm py-1">
+              <span class="text-ivs-gray-600">Khối chức năng:</span>
+              <span class="font-semibold text-ivs-gray-900">Giáo dục & Công nghệ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          <p class="font-medium text-ivs-gray-900 text-lg sm:text-xl leading-snug">
+            Công ty Cổ phần IVS (IVS JSC) được xây dựng trên một nguyên tắc kiên định: nền tảng công nghệ số và công tác đào tạo nhân lực không thể tiếp tục hoạt động như hai thực thể tách rời.
+          </p>
+          <p>
+            Trước sự chuyển dịch nhanh chóng của nền kinh tế số, nhiều mô hình đào tạo truyền thống gặp khó khăn khi cố gắng thích ứng với chu kỳ phát triển phần mềm hiện đại; đồng thời, các giải pháp công nghệ đơn thuần lại thường thiếu đi sự thấu hiểu sâu sắc đối với thực tế vận hành học vụ và phương pháp sư phạm.
+          </p>
+          <p>
+            Với mô hình tổ chức liên kết chặt chẽ, IVS JSC xóa bỏ ranh giới này bằng cách tích hợp hài hòa giữa chiều sâu học thuật và năng lực phát triển kỹ thuật phần mềm thực chiến. Chúng tôi chỉ tập trung vào các giải pháp đã được chứng minh hiệu quả qua thực tiễn, phục vụ trực tiếp cho hoạt động đào tạo nhân lực và quản trị vận hành trường học hiện đại.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Vision, Mission & Core Values -->
+  <Section variant="navy">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <SectionHeader
+          eyebrow="ĐỊNH HƯỚNG CHIẾN LƯỢC"
+          title="Tầm nhìn, Sứ mệnh & Giá trị cốt lõi"
+          description="Định hướng nhất quán chi phối mọi hoạt động nghiên cứu, giảng dạy và phát triển sản phẩm của IVS JSC."
+          dark={true}
+          className="mb-0"
+        />
+        <span class="mt-4 md:mt-0 font-mono text-xs text-ivs-blue-300">
+          CHIẾN LƯỢC PHÁT TRIỂN DÀI HẠN
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div class="p-8 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-ivs-blue-600 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-widest text-ivs-blue-400">TẦM NHÌN</span>
+          <h3 class="text-2xl font-bold text-white">Cầu nối thực tiễn bền vững</h3>
+          <p class="text-sm sm:text-base text-ivs-gray-300 leading-relaxed">
+            Trở thành tổ chức tiên phong tại Việt Nam trong việc hợp nhất quy chuẩn đào tạo kỹ năng thực chiến với năng lực tự chủ công nghệ phần mềm ứng dụng.
+          </p>
+        </div>
+
+        <div class="p-8 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md space-y-4">
+          <div class="w-10 h-10 rounded-lg bg-academy-600 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-widest text-academy-400">SỨ MỆNH</span>
+          <h3 class="text-2xl font-bold text-white">Kiến tạo giá trị đo lường được</h3>
+          <p class="text-sm sm:text-base text-ivs-gray-300 leading-relaxed">
+            Trang bị cho thế hệ chuyên gia công nghệ tư duy thực chiến và năng lực sản xuất chuẩn mực; đồng thời cung cấp cho các đơn vị giáo dục các nền tảng vận hành tin cậy và minh bạch.
+          </p>
+        </div>
+      </div>
+
+      <!-- Core Values -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10">
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-ivs-blue-400">01 // NGUYÊN TẮC</span>
+          <h4 class="text-lg font-bold text-white">Tính thực nghiệm</h4>
+          <p class="text-xs text-ivs-gray-400 leading-relaxed">Mọi giáo trình và giải pháp đều xuất phát từ những bài toán sản xuất thực tế tại doanh nghiệp.</p>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-ivs-blue-400">02 // CHUẨN MỰC</span>
+          <h4 class="text-lg font-bold text-white">Độ tin cậy cao</h4>
+          <p class="text-xs text-ivs-gray-400 leading-relaxed">Hạ tầng công nghệ và quy trình kiểm soát chất lượng hướng tới tính ổn định lâu dài.</p>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-mono text-ivs-blue-400">03 // VẬN HÀNH</span>
+          <h4 class="text-lg font-bold text-white">Minh bạch chuẩn hóa</h4>
+          <p class="text-xs text-ivs-gray-400 leading-relaxed">Chuẩn hóa dữ liệu học vụ, xác thực chứng chỉ số công khai và loại bỏ hoàn toàn các thông tin mơ hồ.</p>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Organization Architecture (Bifurcated Structure) -->
+  <Section variant="slate">
+    <Container>
+      <SectionHeader
+        eyebrow="CƠ CẤU TỔ CHỨC"
+        title="Mô hình trục kép vận hành độc lập & tương hỗ"
+        description="Hai khối chức năng hoạt động bình đẳng, cùng phục vụ mục tiêu chung của hệ sinh thái IVS JSC."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- IVS Academy Box -->
+        <div class="p-8 rounded-lg bg-white border border-ivs-gray-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <Badge variant="teal">KHỐI GIÁO DỤC</Badge>
+            <span class="text-xs font-mono text-academy-600">ivsacademy.edu.vn</span>
+          </div>
+          <h3 class="text-2xl font-bold text-ivs-gray-900">IVS Academy</h3>
+          <p class="text-sm text-ivs-gray-600 leading-relaxed">
+            Đảm nhiệm toàn bộ việc xây dựng chương trình giảng dạy thực chiến, tuyển chọn đội ngũ giảng viên chuyên gia và tổ chức các lộ trình đào tạo chuyên sâu.
+          </p>
+          <ul class="space-y-2 text-xs text-ivs-gray-700 pt-2 border-t border-ivs-gray-100">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-academy-500"></span>
+              <span>Đào tạo kỹ sư phần mềm thực chiến</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-academy-500"></span>
+              <span>Mạng lưới cố vấn chuyên gia từ doanh nghiệp</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-academy-500"></span>
+              <span>Đánh giá năng lực theo chuẩn đầu ra công việc</span>
+            </li>
+          </ul>
+          <div class="pt-4">
+            <Button href={getLocalizedPath('/businesses/ivs-academy', lang)} variant="secondary" size="sm">
+              Xem hồ sơ IVS Academy &rarr;
+            </Button>
+          </div>
+        </div>
+
+        <!-- IVS Tech Box -->
+        <div class="p-8 rounded-lg bg-white border border-ivs-gray-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <Badge variant="blue">KHỐI CÔNG NGHỆ</Badge>
+            <span class="text-xs font-mono text-tech-600">ivstech.store</span>
+          </div>
+          <h3 class="text-2xl font-bold text-ivs-gray-900">IVS Tech</h3>
+          <p class="text-sm text-ivs-gray-600 leading-relaxed">
+            Phụ trách nghiên cứu, thiết kế kiến trúc phần mềm và vận hành các giải pháp số hóa phục vụ công tác quản lý điều hành cơ sở đào tạo và chứng chỉ số.
+          </p>
+          <ul class="space-y-2 text-xs text-ivs-gray-700 pt-2 border-t border-ivs-gray-100">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-tech-500"></span>
+              <span>Hệ thống quản lý cơ sở CenterCare</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-tech-500"></span>
+              <span>Xác thực chứng chỉ mật mã QRVerified</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-tech-500"></span>
+              <span>Hạ tầng điện toán đám mây và tối ưu dữ liệu</span>
+            </li>
+          </ul>
+          <div class="pt-4">
+            <Button href={getLocalizedPath('/businesses/ivs-tech', lang)} variant="secondary" size="sm">
+              Xem hồ sơ IVS Tech &rarr;
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Governance Advisory -->
+  <Section variant="white">
+    <Container>
+      <div class="p-8 rounded-xl bg-ivs-gray-50 border border-ivs-gray-200 max-w-4xl mx-auto space-y-4 text-center">
+        <span class="text-xs font-mono uppercase tracking-widest text-ivs-gray-500">QUẢN TRỊ DOANH NGHIỆP</span>
+        <h3 class="text-xl font-bold text-ivs-gray-900">Chuẩn mực minh bạch & trách nhiệm giải trình</h3>
+        <p class="text-sm text-ivs-gray-600 leading-relaxed max-w-2xl mx-auto">
+          IVS JSC cam kết tuân thủ các quy định quản trị doanh nghiệp minh bạch theo pháp luật Việt Nam. Mọi quyết sách chiến lược và phân bổ nguồn lực đều được thông qua Hội đồng Quản trị và các hội đồng chuyên môn liên quan.
+        </p>
+        <div class="pt-2">
+          <Button href={getLocalizedPath('/company-information', lang)} variant="secondary" size="sm">
+            Xem hồ sơ pháp lý & công bố thông tin &rarr;
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- CTA -->
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

@@ -1,0 +1,47 @@
+---
+interface FilterOption {
+  label: string;
+  value: string;
+  count?: number;
+}
+
+interface Props {
+  options: FilterOption[];
+  activeValue?: string;
+  paramName?: string;
+  className?: string;
+}
+
+const {
+  options,
+  activeValue = 'all',
+  paramName = 'category',
+  className = '',
+} = Astro.props;
+---
+
+<div class={`flex items-center flex-wrap gap-2 py-2 ${className}`} data-filter-group={paramName}>
+  {options.map((option) => {
+    const isActive = option.value === activeValue;
+    return (
+      <button
+        type="button"
+        data-filter-value={option.value}
+        class={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-150 border select-none ${
+          isActive
+            ? 'bg-ivs-navy-950 text-white border-ivs-navy-950 shadow-subtle'
+            : 'bg-white text-ivs-gray-600 border-ivs-gray-200 hover:border-ivs-gray-300 hover:bg-ivs-gray-50'
+        }`}
+      >
+        <span>{option.label}</span>
+        {typeof option.count === 'number' && (
+          <span class={`ml-1.5 px-1.5 py-0.2 rounded-full text-[10px] ${
+            isActive ? 'bg-white/20 text-white' : 'bg-ivs-gray-100 text-ivs-gray-500'
+          }`}>
+            {option.count}
+          </span>
+        )}
+      </button>
+    );
+  })}
+</div>

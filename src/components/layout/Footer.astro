@@ -1,0 +1,150 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import Container from '../ui/Container.astro';
+import LanguageSwitcher from '../navigation/LanguageSwitcher.astro';
+
+interface Props {
+  lang: Locale;
+  currentPath?: string;
+}
+
+const { lang, currentPath = Astro.url.pathname } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<footer class="bg-ivs-navy-950 text-white border-t border-white/10 mt-auto">
+  <Container className="py-14 sm:py-16 lg:py-20">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+      <!-- Column 1: Brand & Positioning -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded bg-white text-ivs-navy-950 flex items-center justify-center font-bold text-sm">
+            IVS
+          </div>
+          <span class="text-xl font-bold tracking-tight text-white">IVS JSC</span>
+        </div>
+
+        <p class="text-xs font-semibold uppercase tracking-widest text-ivs-blue-400">
+          {t('brand.tagline')}
+        </p>
+
+        <p class="text-sm text-ivs-gray-300 max-w-md leading-relaxed">
+          {t('brand.statement')}
+        </p>
+
+        <div class="pt-2">
+          <LanguageSwitcher currentLang={lang} pathname={currentPath} className="bg-white/10 border-white/10 text-white" />
+        </div>
+      </div>
+
+      <!-- Column 2: Corporate Links -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-semibold font-mono uppercase tracking-wider text-ivs-gray-400">
+          {t('footer.corporate')}
+        </h4>
+        <ul class="space-y-2 text-sm text-ivs-gray-300">
+          <li>
+            <a href={getLocalizedPath('/about', lang)} class="hover:text-white transition-colors">
+              {t('nav.about')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/businesses', lang)} class="hover:text-white transition-colors">
+              {t('nav.businesses')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/ecosystem', lang)} class="hover:text-white transition-colors">
+              {t('nav.ecosystem')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/impact', lang)} class="hover:text-white transition-colors">
+              {t('nav.impact')}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Businesses -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-semibold font-mono uppercase tracking-wider text-ivs-gray-400">
+          {t('footer.businesses')}
+        </h4>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="https://ivsacademy.edu.vn/" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between text-ivs-gray-300 hover:text-white transition-colors">
+              <div>
+                <span class="block text-white font-medium">IVS Academy</span>
+                <span class="text-xs text-academy-400 font-mono">ivsacademy.edu.vn</span>
+              </div>
+              <svg class="w-3.5 h-3.5 text-ivs-gray-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </li>
+          <li class="pt-2 border-t border-white/5">
+            <a href="https://ivstech.store/" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between text-ivs-gray-300 hover:text-white transition-colors">
+              <div>
+                <span class="block text-white font-medium">IVS Tech</span>
+                <span class="text-xs text-tech-400 font-mono">ivstech.store</span>
+              </div>
+              <svg class="w-3.5 h-3.5 text-ivs-gray-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Resources & Legal -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-semibold font-mono uppercase tracking-wider text-ivs-gray-400">
+          {t('footer.legal')}
+        </h4>
+        <ul class="space-y-2 text-sm text-ivs-gray-300">
+          <li>
+            <a href={getLocalizedPath('/company-information', lang)} class="hover:text-white transition-colors">
+              {t('nav.companyInfo')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/news', lang)} class="hover:text-white transition-colors">
+              {t('nav.news')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/careers', lang)} class="hover:text-white transition-colors">
+              {t('nav.careers')}
+            </a>
+          </li>
+          <li>
+            <a href={getLocalizedPath('/contact', lang)} class="hover:text-white transition-colors">
+              {t('nav.contact')}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivs-gray-400">
+      <div class="flex items-center gap-4">
+        <span>{t('brand.copyright')}</span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href={getLocalizedPath('/privacy', lang)} class="hover:text-white transition-colors">
+          {t('footer.privacy')}
+        </a>
+        <a href={getLocalizedPath('/terms', lang)} class="hover:text-white transition-colors">
+          {t('footer.terms')}
+        </a>
+        <a href={getLocalizedPath('/company-information', lang)} class="hover:text-white transition-colors">
+          {t('nav.companyInfo')}
+        </a>
+      </div>
+    </div>
+  </Container>
+</footer>

@@ -1,0 +1,49 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Terms of Service' },
+];
+---
+
+<CorporateLayout
+  title="Terms of Service & Usage Codex — IVS JSC"
+  description="Corporate terms of service, trademark policies, and portal usage regulations for IVS JSC."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container className="max-w-3xl space-y-6">
+      <Badge variant="blue" size="md">18 // TERMS OF SERVICE</Badge>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+        Corporate Terms of Service
+      </h1>
+      <div class="prose prose-slate text-sm sm:text-base text-ivs-gray-600 leading-relaxed space-y-4">
+        <p>
+          Welcome to the official master portal of IVS Joint Stock Company (ivsjsc.com).
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">1. Proprietary Rights</h3>
+        <p>
+          Trademarks, identities, and documentation relating to IVS JSC, IVS Academy, and IVS Tech are governed by relevant intellectual property laws. Unauthorized reproduction or misleading extraction is strictly prohibited.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">2. Factual Integrity</h3>
+        <p>
+          All corporate statements published on this portal are governed by verified disclosures. The holding company assumes no liability for external misrepresentations.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

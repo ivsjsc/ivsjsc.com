@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../i18n/ui';
+import SEO from '../components/layout/SEO.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Locale;
+  type?: 'website' | 'article';
+  breadcrumbs?: Array<{ label: string; href?: string }>;
+}
+
+const {
+  title,
+  description,
+  lang = 'vi',
+  type = 'website',
+  breadcrumbs,
+} = Astro.props;
+
+const skipText = lang === 'vi' ? 'Bỏ qua chuyển đến nội dung chính' : 'Skip to main content';
+---
+
+<!doctype html>
+<html lang={lang} class="h-full scroll-smooth">
+  <head>
+    <SEO
+      title={title}
+      description={description}
+      lang={lang}
+      type={type}
+      breadcrumbs={breadcrumbs}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="flex flex-col min-h-screen bg-white text-ivs-gray-900 antialiased selection:bg-ivs-blue-100 selection:text-ivs-navy-950">
+    <!-- Accessible skip to content link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ivs-navy-950 focus:text-white focus:rounded focus:outline-none focus:ring-2 focus:ring-ivs-blue-500"
+    >
+      {skipText}
+    </a>
+
+    <Header lang={lang} currentPath={Astro.url.pathname} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer lang={lang} currentPath={Astro.url.pathname} />
+  </body>
+</html>

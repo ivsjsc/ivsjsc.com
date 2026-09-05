@@ -1,0 +1,14 @@
+---
+interface Props {
+  className?: string;
+  class?: string;
+  as?: any;
+}
+
+const { className = '', class: klass = '', as: Tag = 'div' }: Props = Astro.props;
+const classes = `${className} ${klass}`.trim();
+---
+
+<Tag class={`max-w-container mx-auto px-4 sm:px-6 lg:px-8 w-full ${classes}`}>
+  <slot />
+</Tag>

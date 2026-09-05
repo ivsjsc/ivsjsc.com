@@ -1,0 +1,51 @@
+---
+type Variant = 'white' | 'slate' | 'navy' | 'bordered';
+type Padding = 'none' | 'sm' | 'md' | 'lg';
+
+interface Props {
+  as?: any;
+  className?: string;
+  class?: string;
+  hoverEffect?: boolean;
+  padding?: Padding;
+  variant?: Variant;
+  id?: string;
+}
+
+const {
+  as: Tag = 'div',
+  className = '',
+  class: klass = '',
+  hoverEffect = true,
+  padding = 'md',
+  variant = 'white',
+  id,
+}: Props = Astro.props;
+
+const paddingStyles: Record<Padding, string> = {
+  none: '',
+  sm: 'p-4 sm:p-5',
+  md: 'p-6 sm:p-8',
+  lg: 'p-8 sm:p-10',
+};
+
+const variantStyles: Record<Variant, string> = {
+  white: 'bg-white border border-ivs-gray-200 shadow-subtle',
+  slate: 'bg-ivs-gray-50 border border-ivs-gray-200',
+  navy: 'bg-ivs-navy-900 border border-white/10 text-white shadow-card',
+  bordered: 'bg-transparent border border-ivs-gray-200',
+};
+
+const hoverClass = hoverEffect
+  ? 'transition-all duration-200 hover:shadow-card hover:-translate-y-0.5 hover:border-ivs-gray-300'
+  : '';
+
+const classes = `${className} ${klass}`.trim();
+---
+
+<Tag
+  id={id}
+  class={`rounded-lg ${variantStyles[variant]} ${paddingStyles[padding]} ${hoverClass} ${classes}`}
+>
+  <slot />
+</Tag>

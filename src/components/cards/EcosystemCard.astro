@@ -1,0 +1,106 @@
+---
+import type { EcosystemEntity } from '../../types/content';
+import type { Locale } from '../../i18n/ui';
+import { getLocalizedPath } from '../../i18n/utils';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  entity: EcosystemEntity;
+  lang: Locale;
+  className?: string;
+}
+
+const { entity, lang, className = '' } = Astro.props;
+
+const detailUrl = getLocalizedPath(`/ecosystem/${entity.slug}`, lang);
+
+const relationshipLabels: Record<string, { vi: string; en: string }> = {
+  owned: { vi: 'Sở hữu', en: 'Owned' },
+  operated: { vi: 'Vận hành', en: 'Operated' },
+  'client-project': { vi: 'Dự án khách hàng', en: 'Client Project' },
+  collaboration: { vi: 'Hợp tác phát triển', en: 'Collaboration' },
+  partner: { vi: 'Đối tác', en: 'Partner' },
+  external: { vi: 'Liên kết ngoài', en: 'External' },
+};
+
+const entityTypeLabels: Record<string, { vi: string; en: string }> = {
+  'business-unit': { vi: 'Khối kinh doanh', en: 'Business Unit' },
+  product: { vi: 'Sản phẩm', en: 'Product' },
+  platform: { vi: 'Nền tảng', en: 'Platform' },
+  project: { vi: 'Dự án', en: 'Project' },
+  venture: { vi: 'Sáng kiến', en: 'Venture' },
+  partner: { vi: 'Đối tác', en: 'Partner' },
+};
+---
+
+<div class={`flex flex-col justify-between bg-white rounded-lg border border-ivs-gray-200 p-6 transition-all duration-200 hover:shadow-card hover:-translate-y-0.5 group ${className}`}>
+  <div>
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <Badge variant="blue" size="sm">
+          {entityTypeLabels[entity.entityType]?.[lang] || entity.entityType}
+        </Badge>
+        <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-ivs-gray-100 text-ivs-gray-600">
+          {relationshipLabels[entity.relationshipStatus]?.[lang] || entity.relationshipStatus}
+        </span>
+      </div>
+      <span class="text-[11px] font-mono text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+        {entity.status}
+      </span>
+    </div>
+
+    <div class="mb-3">
+      <h3 class="text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors">
+        <a href={detailUrl} class="focus-visible:outline-none">
+          {entity.name}
+        </a>
+      </h3>
+      <span class="text-xs font-medium text-ivs-gray-400">
+        {lang === 'vi' ? 'Trực thuộc:' : 'Associated Unit:'} {entity.relatedBusinessUnit}
+      </span>
+    </div>
+
+    <p class="text-xs sm:text-sm text-ivs-gray-600 line-clamp-3 mb-4 leading-relaxed">
+      {entity.shortDescription}
+    </p>
+
+    {entity.capabilities && entity.capabilities.length > 0 && (
+      <div class="space-y-1 mb-4 pt-3 border-t border-ivs-gray-100">
+        {entity.capabilities.slice(0, 2).map((cap) => (
+          <div class="flex items-center gap-1.5 text-xs text-ivs-gray-500">
+            <svg class="w-3.5 h-3.5 text-ivs-blue-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <span class="truncate">{cap}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="pt-4 border-t border-ivs-gray-100 flex items-center justify-between">
+    <a
+      href={detailUrl}
+      class="text-xs font-semibold text-ivs-navy-950 group-hover:text-ivs-blue-600 inline-flex items-center gap-1 transition-colors"
+    >
+      <span>{lang === 'vi' ? 'Xem hồ sơ giải pháp' : 'View Profile'}</span>
+      <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+
+    {entity.websiteUrl && (
+      <a
+        href={entity.websiteUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Truy cập website ${entity.name}`}
+        class="text-ivs-gray-400 hover:text-ivs-blue-600 transition-colors p-1"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    )}
+  </div>
+</div>

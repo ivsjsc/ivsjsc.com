@@ -1,0 +1,40 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  value?: string;
+  rows?: number;
+  placeholder?: string;
+  required?: boolean;
+  disabled?: boolean;
+  error?: boolean;
+  className?: string;
+}
+
+const {
+  id,
+  name,
+  value = '',
+  rows = 4,
+  placeholder,
+  required = false,
+  disabled = false,
+  error = false,
+  className = '',
+} = Astro.props;
+---
+
+<textarea
+  id={id}
+  name={name}
+  rows={rows}
+  placeholder={placeholder}
+  required={required}
+  disabled={disabled}
+  aria-invalid={error ? 'true' : 'false'}
+  class={`w-full p-3.5 text-sm rounded-md bg-white border transition-colors duration-150 placeholder:text-ivs-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivs-blue-600 focus-visible:border-ivs-blue-600 disabled:bg-ivs-gray-50 disabled:text-ivs-gray-400 disabled:cursor-not-allowed ${
+    error
+      ? 'border-red-500 focus-visible:ring-red-500 text-red-900'
+      : 'border-ivs-gray-300 hover:border-ivs-gray-400 text-ivs-gray-900'
+  } ${className}`}
+>{value}</textarea>

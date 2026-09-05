@@ -1,0 +1,26 @@
+---
+interface Props {
+  title?: string;
+  message?: string;
+  className?: string;
+}
+
+const {
+  title = 'Thao tác thành công',
+  message = 'Thông tin của bạn đã được ghi nhận thành công.',
+  className = '',
+} = Astro.props;
+---
+
+<div class={`p-6 rounded-lg bg-emerald-50 border border-emerald-200 text-center ${className}`} role="status">
+  <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+  </div>
+  <h4 class="text-base font-semibold text-emerald-950 mb-1">{title}</h4>
+  <p class="text-xs sm:text-sm text-emerald-800">{message}</p>
+  <div class="mt-4">
+    <slot />
+  </div>
+</div>

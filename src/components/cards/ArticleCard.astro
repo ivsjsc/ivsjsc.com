@@ -1,0 +1,48 @@
+---
+import type { Article } from '../../types/content';
+import type { Locale } from '../../i18n/ui';
+import { getLocalizedPath } from '../../i18n/utils';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  article: Article;
+  lang: Locale;
+  className?: string;
+}
+
+const { article, lang, className = '' } = Astro.props;
+
+const articleUrl = getLocalizedPath(`/news/${article.slug}`, lang);
+---
+
+<article class={`flex flex-col justify-between bg-white rounded-lg border border-ivs-gray-200 p-6 transition-all duration-200 hover:shadow-card hover:-translate-y-0.5 group ${className}`}>
+  <div>
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <Badge variant="blue" size="sm">
+        {article.category}
+      </Badge>
+      <span class="text-xs font-mono text-ivs-gray-400">
+        {article.publishedDate}
+      </span>
+    </div>
+
+    <h3 class="text-base sm:text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors mb-3 leading-snug">
+      <a href={articleUrl} class="focus-visible:outline-none">
+        {article.title}
+      </a>
+    </h3>
+
+    <p class="text-xs sm:text-sm text-ivs-gray-600 line-clamp-3 mb-5 leading-relaxed">
+      {article.summary}
+    </p>
+  </div>
+
+  <div class="pt-4 border-t border-ivs-gray-100 flex items-center justify-between text-xs text-ivs-gray-500">
+    <span class="font-medium text-ivs-gray-700 truncate max-w-[200px]">
+      {article.author}
+    </span>
+    <span class="font-mono text-[11px] text-ivs-gray-400 flex-shrink-0">
+      {article.readingTimeMinutes} {lang === 'vi' ? 'phút đọc' : 'min read'}
+    </span>
+  </div>
+</article>

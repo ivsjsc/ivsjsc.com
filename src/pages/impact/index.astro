@@ -1,0 +1,58 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import CaseStudyCard from '../../components/cards/CaseStudyCard.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { caseStudiesData } from '../../data/caseStudies';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'vi';
+const caseStudies = caseStudiesData[lang];
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Tác động thực tiễn' },
+];
+---
+
+<CorporateLayout
+  title="Tác động thực tiễn & Dự án tiêu biểu — IVS JSC"
+  description="Các dự án và giải pháp ứng dụng công nghệ đã được triển khai thực tế, ghi nhận kết quả và cải tiến quy trình vận hành rõ ràng."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container>
+      <div class="max-w-3xl mb-12">
+        <Badge variant="blue" size="md">08 // KẾT QUẢ VẬN HÀNH</Badge>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
+          Tác động thực tiễn từ các giải pháp và dự án triển khai
+        </h1>
+        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          Tập hợp các trường hợp nghiên cứu điển hình phản ánh năng lực giải quyết bài toán vận hành cơ sở và đào tạo nhân lực công nghệ với kết quả thực chứng.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {caseStudies.map((cs) => (
+          <CaseStudyCard caseStudy={cs} lang={lang} />
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <Section variant="white" className="pt-0">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

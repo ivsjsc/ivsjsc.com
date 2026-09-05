@@ -1,0 +1,49 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import { getLocalizedPath } from '../../i18n/utils';
+
+const lang = 'en';
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Privacy Policy' },
+];
+---
+
+<CorporateLayout
+  title="Privacy Charter & Data Governance — IVS JSC"
+  description="Data governance guidelines, privacy principles, and user rights at the IVS JSC corporate portal."
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+>
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-4">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <Section variant="white" className="py-12 sm:py-16">
+    <Container className="max-w-3xl space-y-6">
+      <Badge variant="blue" size="md">18 // PRIVACY & GOVERNANCE</Badge>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+        Corporate Privacy Charter
+      </h1>
+      <div class="prose prose-slate text-sm sm:text-base text-ivs-gray-600 leading-relaxed space-y-4">
+        <p>
+          IVS Joint Stock Company (IVS JSC) maintains strict data governance principles designed to protect the privacy of partners, learners, and visitors.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">1. Data Minimization & Processing</h3>
+        <p>
+          The ivsjsc.com portal operates as a static corporate portal. We do not inject unauthorized tracking cookies or third-party behavioral trackers.
+        </p>
+        <h3 class="text-lg font-bold text-ivs-gray-900 pt-4">2. Dedicated Division Portals</h3>
+        <p>
+          External navigation to IVS Academy (ivsacademy.edu.vn) and IVS Tech (ivstech.store) are subject to the specific privacy charters of their respective operational platforms.
+        </p>
+      </div>
+    </Container>
+  </Section>
+</CorporateLayout>

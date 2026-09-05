@@ -1,0 +1,121 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+  currentPath?: string;
+}
+
+const { lang, currentPath = Astro.url.pathname } = Astro.props;
+const t = useTranslations(lang);
+
+const navItems = [
+  { key: 'nav.about', href: getLocalizedPath('/about', lang) },
+  {
+    key: 'nav.businesses',
+    href: getLocalizedPath('/businesses', lang),
+    children: [
+      {
+        name: 'IVS Academy',
+        desc: lang === 'vi' ? 'Khối giáo dục thực chiến' : 'Practical Education Unit',
+        href: getLocalizedPath('/businesses/ivs-academy', lang),
+        tag: 'EDU',
+        tagColor: 'text-academy-600 bg-academy-50',
+      },
+      {
+        name: 'IVS Tech',
+        desc: lang === 'vi' ? 'Khối giải pháp công nghệ' : 'Technology Solutions Unit',
+        href: getLocalizedPath('/businesses/ivs-tech', lang),
+        tag: 'TECH',
+        tagColor: 'text-tech-600 bg-tech-50',
+      },
+    ],
+  },
+  { key: 'nav.ecosystem', href: getLocalizedPath('/ecosystem', lang) },
+  { key: 'nav.impact', href: getLocalizedPath('/impact', lang) },
+  { key: 'nav.news', href: getLocalizedPath('/news', lang) },
+  { key: 'nav.careers', href: getLocalizedPath('/careers', lang) },
+];
+
+function isActive(itemHref: string) {
+  if (itemHref === '/' || itemHref === '/en' || itemHref === '/en/') {
+    return currentPath === itemHref;
+  }
+  return currentPath.startsWith(itemHref);
+}
+---
+
+<nav class="hidden xl:flex items-center space-x-1" aria-label="Main Navigation">
+  {navItems.map((item) => {
+    const active = isActive(item.href);
+    if (item.children) {
+      return (
+        <div class="relative group">
+          <a
+            href={item.href}
+            class={`inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+              active
+                ? 'text-ivs-navy-950 font-semibold bg-ivs-gray-100'
+                : 'text-ivs-gray-700 hover:text-ivs-navy-950 hover:bg-ivs-gray-50'
+            }`}
+            aria-expanded="false"
+          >
+            <span>{t(item.key as any)}</span>
+            <svg class="w-4 h-4 text-ivs-gray-400 group-hover:text-ivs-gray-600 transition-transform group-hover:rotate-180 duration-150" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+
+          <!-- Dropdown menu -->
+          <div class="absolute left-0 top-full pt-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-150 z-50">
+            <div class="w-72 bg-white rounded-lg shadow-lift border border-ivs-gray-200 p-2 space-y-1">
+              {item.children.map((child) => (
+                <a
+                  href={child.href}
+                  class="flex items-start gap-3 p-2.5 rounded-md hover:bg-ivs-gray-50 transition-colors group/item"
+                >
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold text-ivs-gray-900 group-hover/item:text-ivs-blue-600 transition-colors">
+                        {child.name}
+                      </span>
+                      <span class={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${child.tagColor}`}>
+                        {child.tag}
+                      </span>
+                    </div>
+                    <p class="text-xs text-ivs-gray-500 mt-0.5 truncate">
+                      {child.desc}
+                    </p>
+                  </div>
+                </a>
+              ))}
+              <div class="border-t border-ivs-gray-100 pt-1.5 mt-1">
+                <a
+                  href={item.href}
+                  class="block text-center text-xs font-semibold text-ivs-navy-950 hover:text-ivs-blue-600 p-1.5"
+                >
+                  {lang === 'vi' ? 'Xem tổng quan tất cả đơn vị &rarr;' : 'View all businesses &rarr;'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <a
+        href={item.href}
+        class={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+          active
+            ? 'text-ivs-navy-950 font-semibold bg-ivs-gray-100'
+            : 'text-ivs-gray-700 hover:text-ivs-navy-950 hover:bg-ivs-gray-50'
+        }`}
+        aria-current={active ? 'page' : undefined}
+      >
+        {t(item.key as any)}
+      </a>
+    );
+  })}
+</nav>

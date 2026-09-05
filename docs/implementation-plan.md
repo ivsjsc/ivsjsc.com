@@ -67,19 +67,26 @@ Implementation follows a strict multi-phase methodology designed to ensure desig
 - [x] Stop and report Phase 0 acceptance summary before code implementation.
 
 ### Phase 1 — Scaffolding & Design System Foundation
-- [ ] Initialize Git repository with robust `.gitignore`.
-- [ ] Scaffold Astro project in current workspace with TypeScript strict mode.
-- [ ] Install and configure Tailwind CSS mapped directly to tokens from `DESIGN.md`.
-- [ ] Configure React integration (`@astrojs/react`) strictly reserved for complex stateful islands.
-- [ ] Establish global layout (`src/layouts/CorporateLayout.astro`) with metadata and SEO head slots.
-- [ ] Implement global navigation components adhering to static-first hierarchy:
+- [x] Initialize Git repository with robust `.gitignore`.
+- [x] Scaffold Astro project in current workspace with TypeScript strict mode.
+- [x] Install and configure Tailwind CSS mapped directly to tokens from `DESIGN.md`.
+- [x] Establish global layout (`src/layouts/CorporateLayout.astro`) with metadata and SEO head slots.
+- [x] Implement global navigation components adhering to static-first hierarchy:
   - `Header.astro` (Desktop >= 1200px semantic navigation)
   - `MobileHeader.astro` (< 1200px compact bar)
   - `MobileNavDrawer.astro` (Off-canvas navigation using semantic HTML and lightweight Vanilla JS; no unnecessary React hydration)
   - `Footer.astro` (Institutional master footer with division links and legal notice)
-- [ ] Implement reusable component primitives in `src/components/ui/`:
-  - `Button.astro`, `Badge.astro`, `Card.astro`, `SectionHeader.astro`, `Breadcrumb.astro`
-- [ ] Implement simulated sandbox page (`/design-system`) for visual component regression testing.
+- [x] Implement reusable component primitives:
+  - `Button.astro`, `Badge.astro`, `Card.astro`, `SectionHeader.astro`, `Breadcrumb.astro`, `Tabs.astro`, `Filters.astro`, `Pagination.astro`, form controls, feedback states
+- [x] Implement Core Phase 1 Routes with bilingual `/en/` parity:
+  - Route 01: `/` & `/en/` (Homepage — 8 canonical sections)
+  - Route 02: `/about` & `/en/about` (Institutional narrative, philosophy, bifurcated structure)
+  - Route 03: `/businesses` & `/en/businesses` (Equal-weight Academy and Tech showcase, portal redirects)
+  - Route 04: `/businesses/ivs-academy` & `/en/businesses/ivs-academy` (Education division summary & portal link)
+  - Route 05: `/businesses/ivs-tech` & `/en/businesses/ivs-tech` (Technology division summary & portal link)
+  - Route 06: `/ecosystem` & `/en/ecosystem` (Directory organized by 6 approved entity types and relationship governance)
+  - Route 07: `/ecosystem/[slug]` & `/en/ecosystem/[slug]` (Deep-dive detail pages for all 6 active entities)
+- [x] Multi-viewport testing (390px, 768px, 1440px) verified via browser subagent.
 
 ### Phase 2 — Core Routes & Structured Content Collections
 - [ ] Implement Zod content collections in `src/content/config.ts`:

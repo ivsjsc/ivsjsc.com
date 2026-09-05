@@ -1,0 +1,20 @@
+---
+interface Props {
+  id?: string;
+  className?: string;
+  variant?: 'white' | 'slate' | 'navy' | 'dark';
+}
+
+const { id, className = '', variant = 'white' } = Astro.props;
+
+const variantStyles = {
+  white: 'bg-white text-ivs-gray-900',
+  slate: 'bg-ivs-gray-50 text-ivs-gray-900 border-y border-ivs-gray-200',
+  navy: 'bg-ivs-navy-900 text-white',
+  dark: 'bg-ivs-navy-950 text-white',
+};
+---
+
+<section id={id} class={`py-14 sm:py-20 lg:py-24 ${variantStyles[variant]} ${className}`}>
+  <slot />
+</section>
