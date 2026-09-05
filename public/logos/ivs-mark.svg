@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" fill="none" role="img" aria-labelledby="title">
+  <title id="title">IVS</title>
+  <rect x="2" y="6" width="36" height="36" rx="4" fill="#0B132B"/>
+  <path d="M12 14H16V34H12V14Z" fill="#FFFFFF"/>
+  <path d="M18 20L22 34H26L30 20H26L24 28L22 20H18Z" fill="#2563EB"/>
+  <circle cx="28" cy="14" r="2.5" fill="#0D9488"/>
+</svg>
