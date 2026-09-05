@@ -1,0 +1,189 @@
+[
+  {
+    "section": "about",
+    "name": "mission-vision",
+    "source": "images/pages/ivscelestech/ivs.jpg",
+    "srcDimensions": "1233x1080",
+    "srcSizeBytes": 114819,
+    "outDimensions": "1200x800",
+    "webpSizeBytes": 36238,
+    "avifSizeBytes": 35378,
+    "relPath": "/media/about/mission-vision.webp"
+  },
+  {
+    "section": "home",
+    "name": "solutions-overview",
+    "source": "images/pages/ivs_solutions.jpg",
+    "srcDimensions": "1280x741",
+    "srcSizeBytes": 103825,
+    "outDimensions": "1200x675",
+    "webpSizeBytes": 52378,
+    "avifSizeBytes": 56191,
+    "relPath": "/media/home/solutions-overview.webp"
+  },
+  {
+    "section": "businesses/academy",
+    "name": "training-overview",
+    "source": "images/pages/daotao-nn-kn.jpg",
+    "srcDimensions": "1037x727",
+    "srcSizeBytes": 147358,
+    "outDimensions": "1037x727",
+    "webpSizeBytes": 103510,
+    "avifSizeBytes": 117061,
+    "relPath": "/media/businesses/academy/training-overview.webp"
+  },
+  {
+    "section": "businesses/academy",
+    "name": "faculty-training",
+    "source": "images/pages/daotao-gv.jpg",
+    "srcDimensions": "698x652",
+    "srcSizeBytes": 32572,
+    "outDimensions": "698x652",
+    "webpSizeBytes": 16202,
+    "avifSizeBytes": 16208,
+    "relPath": "/media/businesses/academy/faculty-training.webp"
+  },
+  {
+    "section": "businesses/academy",
+    "name": "talktask",
+    "source": "images/pages/talktask.jpg",
+    "srcDimensions": "1412x583",
+    "srcSizeBytes": 108599,
+    "outDimensions": "1200x500",
+    "webpSizeBytes": 55192,
+    "avifSizeBytes": 67922,
+    "relPath": "/media/businesses/academy/talktask.webp"
+  },
+  {
+    "section": "businesses/tech",
+    "name": "digital-solutions",
+    "source": "images/pages/aiphoto.jpg",
+    "srcDimensions": "1194x1080",
+    "srcSizeBytes": 184445,
+    "outDimensions": "1194x800",
+    "webpSizeBytes": 95792,
+    "avifSizeBytes": 110550,
+    "relPath": "/media/businesses/tech/digital-solutions.webp"
+  },
+  {
+    "section": "businesses/tech",
+    "name": "platform-analytics",
+    "source": "images/pages/englishlearners/2.jpg",
+    "srcDimensions": "1303x973",
+    "srcSizeBytes": 151143,
+    "outDimensions": "1200x800",
+    "webpSizeBytes": 48180,
+    "avifSizeBytes": 58351,
+    "relPath": "/media/businesses/tech/platform-analytics.webp"
+  },
+  {
+    "section": "careers",
+    "name": "career-hero",
+    "source": "images/pages/careers/career.jpg",
+    "srcDimensions": "1024x624",
+    "srcSizeBytes": 110949,
+    "outDimensions": "1024x624",
+    "webpSizeBytes": 44886,
+    "avifSizeBytes": 53679,
+    "relPath": "/media/careers/career-hero.webp"
+  },
+  {
+    "section": "contact",
+    "name": "contact-banner",
+    "source": "images/pages/ivs-contact-banner.jpg",
+    "srcDimensions": "1280x296",
+    "srcSizeBytes": 31059,
+    "outDimensions": "1280x296",
+    "webpSizeBytes": 13578,
+    "avifSizeBytes": 16003,
+    "relPath": "/media/contact/contact-banner.webp"
+  },
+  {
+    "section": "ecosystem",
+    "name": "ivs-learning-portal",
+    "source": "images/pages/englishlearners/1.jpg",
+    "srcDimensions": "1862x941",
+    "srcSizeBytes": 160512,
+    "outDimensions": "1200x675",
+    "webpSizeBytes": 31788,
+    "avifSizeBytes": 36683,
+    "relPath": "/media/ecosystem/ivs-learning-portal.webp"
+  },
+  {
+    "section": "news",
+    "name": "eov-award",
+    "source": "images/pages/eov2025/eov2025award.jpg",
+    "srcDimensions": "1024x576",
+    "srcSizeBytes": 116466,
+    "outDimensions": "1024x576",
+    "webpSizeBytes": 88898,
+    "avifSizeBytes": 109120,
+    "relPath": "/media/news/eov-award.webp"
+  },
+  {
+    "section": "news",
+    "name": "corporate-strategy",
+    "source": "images/pages/ivs_solutions.jpg",
+    "srcDimensions": "1280x741",
+    "srcSizeBytes": 103825,
+    "outDimensions": "1200x675",
+    "webpSizeBytes": 52378,
+    "avifSizeBytes": 56191,
+    "relPath": "/media/news/corporate-strategy.webp"
+  },
+  {
+    "section": "news",
+    "name": "tech-education",
+    "source": "images/pages/daotao-nn-kn.jpg",
+    "srcDimensions": "1037x727",
+    "srcSizeBytes": 147358,
+    "outDimensions": "1037x675",
+    "webpSizeBytes": 96942,
+    "avifSizeBytes": 114099,
+    "relPath": "/media/news/tech-education.webp"
+  },
+  {
+    "section": "news",
+    "name": "digital-operations",
+    "source": "images/pages/englishlearners/2.jpg",
+    "srcDimensions": "1303x973",
+    "srcSizeBytes": 151143,
+    "outDimensions": "1200x675",
+    "webpSizeBytes": 46034,
+    "avifSizeBytes": 54886,
+    "relPath": "/media/news/digital-operations.webp"
+  },
+  {
+    "section": "impact",
+    "name": "campus-operations",
+    "source": "images/pages/ivscelestech/noithat-ieltsstation.jpg",
+    "srcDimensions": "1200x800",
+    "srcSizeBytes": 181353,
+    "outDimensions": "1200x675",
+    "webpSizeBytes": 114474,
+    "avifSizeBytes": 140206,
+    "relPath": "/media/impact/campus-operations.webp"
+  },
+  {
+    "section": "impact",
+    "name": "pedagogy-training",
+    "source": "images/pages/daotao-nn-kn.jpg",
+    "srcDimensions": "1037x727",
+    "srcSizeBytes": 147358,
+    "outDimensions": "1037x675",
+    "webpSizeBytes": 96942,
+    "avifSizeBytes": 114099,
+    "relPath": "/media/impact/pedagogy-training.webp"
+  },
+  {
+    "section": "impact",
+    "name": "eov-award",
+    "source": "images/pages/eov2025/eov2025award.jpg",
+    "srcDimensions": "1024x576",
+    "srcSizeBytes": 116466,
+    "outDimensions": "1024x576",
+    "webpSizeBytes": 88898,
+    "avifSizeBytes": 109120,
+    "relPath": "/media/impact/eov-award.webp"
+  }
+]
