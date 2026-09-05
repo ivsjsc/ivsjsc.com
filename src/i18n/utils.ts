@@ -31,7 +31,7 @@ export function getLocalizedPath(path: string, lang: Locale): string {
     return cleanPath;
   }
 
-  return cleanPath === '/' ? `/${lang}` : `/${lang}${cleanPath}`;
+  return cleanPath === '/' ? `/${lang}/` : `/${lang}${cleanPath}`;
 }
 
 export function getAlternateLocalePath(pathname: string, targetLang: Locale): string {
@@ -49,8 +49,8 @@ export function getHreflangs(siteUrl: string, pathname: string): HreflangEntry[]
   const enPath = getLocalizedPath(pathname, 'en');
 
   return [
-    { lang: 'vi-VN', href: `${base}${viPath}` },
-    { lang: 'en-US', href: `${base}${enPath}` },
+    { lang: 'vi', href: `${base}${viPath}` },
+    { lang: 'en', href: `${base}${enPath}` },
     { lang: 'x-default', href: `${base}${viPath}` },
   ];
 }
