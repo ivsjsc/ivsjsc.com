@@ -46,7 +46,7 @@ const years = ['all', '2026', '2025'];
         <Breadcrumb items={breadcrumbs} />
         <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-ivs-gray-500">
           <span class="inline-block w-2 h-2 rounded-full bg-ivs-blue-600"></span>
-          <span>OFFICIAL PUBLICATIONS REPOSITORY</span>
+          <span>NEWS & INSIGHTS</span>
           <span class="text-ivs-gray-300">•</span>
           <span>{articles.length} ARTICLES</span>
         </div>
@@ -61,10 +61,10 @@ const years = ['all', '2026', '2025'];
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 bg-ivs-gray-100 text-ivs-gray-700 px-3 py-1 rounded text-xs font-mono uppercase mb-4 font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-ivs-blue-600"></span>
-            Official Publications Dispatch
+            IVS JSC Newsroom
           </div>
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
-            Corporate News & Updates
+            News & Insights
           </h1>
           <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed mt-4">
             Announcements, operational milestones, and technical publications from IVS JSC, IVS Academy, and IVS Tech.
@@ -100,23 +100,6 @@ const years = ['all', '2026', '2025'];
             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ivs-gray-400 text-sm">&#128269;</span>
           </div>
 
-          <!-- Year Archive Buttons -->
-          <div class="flex items-center gap-1.5 bg-ivs-gray-50 p-1 rounded-lg border border-ivs-gray-200 shrink-0">
-            <span class="text-[11px] font-mono uppercase px-2 font-bold text-ivs-gray-500">Year:</span>
-            {years.map((yr, idx) => (
-              <button
-                type="button"
-                class={`year-btn px-3 py-1 rounded text-xs font-mono transition-all ${
-                  idx === 0
-                    ? 'bg-white text-ivs-gray-900 shadow-xs font-bold border border-ivs-gray-200'
-                    : 'text-ivs-gray-600 hover:text-ivs-gray-900'
-                }`}
-                data-year={yr}
-              >
-                {yr === 'all' ? 'All' : yr}
-              </button>
-            ))}
-          </div>
         </div>
 
         <!-- Category Horizontal Taxonomy Scroll -->
@@ -188,7 +171,7 @@ const years = ['all', '2026', '2025'];
               <div class="lg:col-span-5 bg-ivs-gray-100 p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-ivs-gray-200">
                 <div class="space-y-4">
                   <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold block">
-                    Repository Archival Metadata
+                    Article Information
                   </span>
                   <div class="space-y-2 text-xs font-mono text-ivs-gray-600">
                     <div class="flex justify-between py-1 border-b border-ivs-gray-200">
@@ -205,13 +188,13 @@ const years = ['all', '2026', '2025'];
                     </div>
                     <div class="flex justify-between py-1">
                       <span>STATE:</span>
-                      <span class="font-bold text-emerald-700 uppercase">Official Publication</span>
+                      <span class="font-bold text-emerald-700 uppercase">Published</span>
                     </div>
                   </div>
                 </div>
 
                 <div class="pt-6 text-xs text-ivs-gray-500">
-                  Formally archived within the IVS JSC corporate disclosure portal.
+                  Article published on the IVS JSC Newsroom.
                 </div>
               </div>
             </div>
@@ -223,7 +206,7 @@ const years = ['all', '2026', '2025'];
       <div class="flex items-center justify-between mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
-            Publications Registry
+            Recent Articles
           </span>
           <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">Recent Articles</h2>
         </div>
@@ -260,7 +243,7 @@ const years = ['all', '2026', '2025'];
 
       <!-- Pagination Footer -->
       <div class="mt-12 pt-6 border-t border-ivs-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ivs-gray-500">
-        <div>Page 1 of 1 • IVS JSC Archival Ledger</div>
+        <div>Page 1 of 1 • IVS JSC Newsroom</div>
         <div class="flex items-center gap-2">
           <span class="px-3 py-1 bg-ivs-navy-950 text-white rounded font-bold">1</span>
         </div>
