@@ -16,8 +16,8 @@ const breadcrumbs = [
 ---
 
 <CorporateLayout
-  title="Thông tin doanh nghiệp & Hồ sơ pháp lý — IVS JSC"
-  description="Công bố thông tin pháp lý, cơ cấu quản trị và các cổng dịch vụ thành viên chính thức thuộc IVS JSC."
+  title="Thông tin doanh nghiệp — IVS JSC"
+  description="Thông tin doanh nghiệp và các cổng hoạt động chính thức của IVS JSC."
   lang={lang}
   breadcrumbs={breadcrumbs}
 >
@@ -32,10 +32,10 @@ const breadcrumbs = [
       <div class="max-w-3xl mb-12">
         <Badge variant="blue" size="md">15 // HỒ SƠ DOANH NGHIỆP</Badge>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
-          Thông tin pháp lý & Công bố doanh nghiệp
+          Thông tin doanh nghiệp
         </h1>
         <p class="text-base text-ivs-gray-600 leading-relaxed">
-          Minh bạch thông tin hoạt động và cấu trúc pháp lý của Công ty Cổ phần IVS theo các quy định hiện hành.
+          Thông tin doanh nghiệp được công bố theo nguyên tắc chỉ sử dụng dữ liệu đã được xác minh.
         </p>
       </div>
 
@@ -43,23 +43,23 @@ const breadcrumbs = [
         <!-- Matrix Table -->
         <div class="lg:col-span-8 bg-white rounded-xl border border-ivs-gray-200 shadow-subtle overflow-hidden">
           <div class="px-6 py-4 bg-ivs-gray-50 border-b border-ivs-gray-200 font-bold text-sm text-ivs-gray-900">
-            Hồ sơ pháp nhân doanh nghiệp
+            Thông tin nhận diện doanh nghiệp
           </div>
           <div class="divide-y divide-ivs-gray-200 text-sm">
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Tên pháp lý tiếng Việt:</span>
+              <span class="text-ivs-gray-500 font-medium">Tên hiển thị:</span>
               <span class="sm:col-span-2 font-semibold text-ivs-gray-900">{info.legalCompanyNameVi}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Tên tiếng Anh:</span>
+              <span class="text-ivs-gray-500 font-medium">Tên dùng quốc tế:</span>
               <span class="sm:col-span-2 text-ivs-gray-800">{info.legalCompanyNameEn}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Mô hình tổ chức:</span>
-              <span class="sm:col-span-2 text-ivs-gray-800">Công ty Cổ phần</span>
+              <span class="text-ivs-gray-500 font-medium">Cấu trúc thương hiệu:</span>
+              <span class="sm:col-span-2 text-ivs-gray-800">IVS JSC / IVS Academy / IVS Tech</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Cổng thông tin tập đoàn:</span>
+              <span class="text-ivs-gray-500 font-medium">Website doanh nghiệp:</span>
               <span class="sm:col-span-2 font-mono text-ivs-blue-600">{info.officialWebsites.corporate}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
