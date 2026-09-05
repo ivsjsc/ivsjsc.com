@@ -140,6 +140,7 @@ export const articlesData: Record<Locale, Article[]> = {
       summary: 'IVS JSC reinforces the bilateral synergy between practitioner workforce training at IVS Academy and specialized software engineering at IVS Tech.',
       category: 'Corporate',
       verificationState: 'configured',
+      publicationState: 'published',
       publishedAt: '2026-02-01',
       updatedAt: '2026-02-15',
       hero: {
@@ -186,6 +187,7 @@ export const articlesData: Record<Locale, Article[]> = {
       summary: 'Analysis on shifting from purely conceptual programming instruction toward hands-on architectural problem solving in live engineering workflows.',
       category: 'Education',
       verificationState: 'configured',
+      publicationState: 'published',
       publishedAt: '2026-01-18',
       hero: {
         src: '/media/news/tech-education.webp',
@@ -225,6 +227,7 @@ export const articlesData: Record<Locale, Article[]> = {
       summary: 'Engineering insights on deploying automated attendance synchronization, classroom resource allocation, and progress tracking.',
       category: 'Technology',
       verificationState: 'configured',
+      publicationState: 'published',
       publishedAt: '2025-12-28',
       hero: {
         src: '/media/news/digital-operations.webp',
