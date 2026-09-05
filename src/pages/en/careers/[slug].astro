@@ -139,10 +139,10 @@ const jsonLd = isEligibleForJobPosting
 
         <div class="flex flex-col gap-3 shrink-0">
           <a
-            href="mailto:contact@ivsjsc.com?subject=Professional%20Inquiry:%20Senior%20Fullstack%20Engineer"
+            href={getLocalizedPath('/contact', lang)}
             class="px-6 py-3 rounded bg-ivs-navy-950 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-600 transition-colors shadow-sm flex items-center justify-center gap-2"
           >
-            <span>Submit Professional Inquiry</span>
+            <span>Connect via Official Channel</span>
             <span>&rarr;</span>
           </a>
           <a
@@ -164,7 +164,7 @@ const jsonLd = isEligibleForJobPosting
         <div class="space-y-0.5">
           <span class="font-bold">Notice Regarding Document Purpose:</span>
           <p class="text-amber-800 leading-relaxed">
-            This document serves as an institutional competency model (Sample Role Profile) reflecting technical standards within IVS JSC. <strong>This does not constitute an active public recruitment requisition</strong>. Inquiries regarding collaborative opportunities or future alignment may be submitted to: <strong>contact@ivsjsc.com</strong>.
+            This document serves as an institutional competency model (Sample Role Profile) reflecting technical standards within IVS JSC. <strong>This does not constitute an active public recruitment requisition</strong>. Inquiries regarding collaborative opportunities or future alignment may be submitted via our official corporate contact portal.
           </p>
         </div>
       </div>
@@ -278,17 +278,17 @@ const jsonLd = isEligibleForJobPosting
                 <span class="font-bold text-ivs-gray-700">Structural Reference</span>
               </div>
               <div class="flex justify-between py-1.5">
-                <span class="text-ivs-gray-500">Direct Inquiries:</span>
-                <a href="mailto:contact@ivsjsc.com" class="font-bold text-ivs-blue-600 hover:underline">contact@ivsjsc.com</a>
+                <span class="text-ivs-gray-500">Routing Channel:</span>
+                <a href={getLocalizedPath('/contact', lang)} class="font-bold text-ivs-blue-600 hover:underline">Official Contact Portal</a>
               </div>
             </div>
 
             <div class="pt-4 border-t border-ivs-gray-100">
               <a
-                href="mailto:contact@ivsjsc.com?subject=Professional%20Inquiry"
+                href={getLocalizedPath('/contact', lang)}
                 class="w-full block py-2.5 px-4 text-center rounded bg-ivs-navy-950 text-white text-xs font-semibold hover:bg-ivs-blue-600 transition-colors shadow-xs"
               >
-                Send Professional Inquiry
+                Connect via Official Portal
               </a>
             </div>
           </div>
