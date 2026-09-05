@@ -15,10 +15,12 @@ const homeUrl = getLocalizedPath('/', lang);
 
 <div class="flex items-center justify-between h-16 px-4 sm:px-6 xl:hidden w-full">
   <!-- Brand logo -->
-  <a href={homeUrl} class="flex items-center gap-2 text-ivs-navy-950 font-bold text-lg tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-ivs-blue-600 rounded">
-    <div class="w-8 h-8 rounded bg-ivs-navy-950 text-white flex items-center justify-center font-bold text-sm">
-      IVS
-    </div>
+  <a
+    href={homeUrl}
+    aria-label={lang === 'vi' ? 'Trang chủ IVS JSC' : 'IVS JSC home'}
+    class="flex items-center gap-2 text-ivs-navy-950 font-bold text-lg tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-ivs-blue-600 rounded"
+  >
+    <img src="/logos/ivs-mark.svg" alt="" width="40" height="48" class="w-8 h-9 object-contain" aria-hidden="true" />
     <span class="font-bold tracking-tight">IVS JSC</span>
   </a>
 
