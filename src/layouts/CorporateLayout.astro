@@ -10,6 +10,7 @@ interface Props {
   description: string;
   lang?: Locale;
   type?: 'website' | 'article';
+  image?: string;
   breadcrumbs?: Array<{ label: string; href?: string }>;
   structuredData?: Record<string, any>;
 }
@@ -19,6 +20,7 @@ const {
   description,
   lang = 'vi',
   type = 'website',
+  image,
   breadcrumbs,
   structuredData,
 } = Astro.props;
@@ -34,6 +36,7 @@ const skipText = lang === 'vi' ? 'Bỏ qua chuyển đến nội dung chính' : 
       description={description}
       lang={lang}
       type={type}
+      image={image}
       breadcrumbs={breadcrumbs}
       structuredData={structuredData}
     />
