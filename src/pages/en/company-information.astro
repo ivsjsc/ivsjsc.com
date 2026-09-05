@@ -16,8 +16,8 @@ const breadcrumbs = [
 ---
 
 <CorporateLayout
-  title="Corporate Information & Registry Disclosures — IVS JSC"
-  description="Statutory registry disclosures, institutional governance framework, and official business unit portals of IVS JSC."
+  title="Corporate Information — IVS JSC"
+  description="Corporate information and official operating portals of IVS JSC."
   lang={lang}
   breadcrumbs={breadcrumbs}
 >
@@ -30,12 +30,12 @@ const breadcrumbs = [
   <Section variant="white" className="py-12 sm:py-16">
     <Container>
       <div class="max-w-3xl mb-12">
-        <Badge variant="blue" size="md">15 // STATUTORY DISCLOSURES</Badge>
+        <Badge variant="blue" size="md">15 // CORPORATE INFORMATION</Badge>
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
-          Corporate Information & Regulatory Disclosures
+          Corporate Information
         </h1>
         <p class="text-base text-ivs-gray-600 leading-relaxed">
-          Corporate information and governance disclosures for IVS JSC.
+          Corporate information is published using verified data only.
         </p>
       </div>
 
@@ -43,23 +43,23 @@ const breadcrumbs = [
         <!-- Matrix Table -->
         <div class="lg:col-span-8 bg-white rounded-xl border border-ivs-gray-200 shadow-subtle overflow-hidden">
           <div class="px-6 py-4 bg-ivs-gray-50 border-b border-ivs-gray-200 font-bold text-sm text-ivs-gray-900">
-            Legal Entity Profile
+            Corporate Identity
           </div>
           <div class="divide-y divide-ivs-gray-200 text-sm">
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Vietnamese Legal Name:</span>
+              <span class="text-ivs-gray-500 font-medium">Display Name:</span>
               <span class="sm:col-span-2 font-semibold text-ivs-gray-900">{info.legalCompanyNameVi}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">English Corporate Name:</span>
+              <span class="text-ivs-gray-500 font-medium">International Display Name:</span>
               <span class="sm:col-span-2 text-ivs-gray-800">{info.legalCompanyNameEn}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Corporate Structure:</span>
-              <span class="sm:col-span-2 text-ivs-gray-800">Joint Stock Company (JSC)</span>
+              <span class="text-ivs-gray-500 font-medium">Brand Architecture:</span>
+              <span class="sm:col-span-2 text-ivs-gray-800">IVS JSC / IVS Academy / IVS Tech</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
-              <span class="text-ivs-gray-500 font-medium">Corporate Master Portal:</span>
+              <span class="text-ivs-gray-500 font-medium">Corporate Website:</span>
               <span class="sm:col-span-2 font-mono text-ivs-blue-600">{info.officialWebsites.corporate}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 p-4 gap-2">
