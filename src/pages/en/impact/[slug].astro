@@ -61,6 +61,10 @@ const jsonLd = {
     '@type': 'Organization',
     'name': 'IVS JSC',
     'url': 'https://ivsjsc.com',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': 'https://ivsjsc.com/logos/ivs-jsc.svg',
+    },
   },
 };
 ---
@@ -212,9 +216,15 @@ const jsonLd = {
               <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">05</span>
               <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Qualitative Outcome</h2>
             </div>
-            <p class="text-base text-emerald-950 font-medium leading-relaxed">
-              {caseStudy.outcome}
-            </p>
+            {caseStudy.verificationState === 'verified' ? (
+              <p class="text-base text-emerald-950 font-medium leading-relaxed">
+                {caseStudy.outcome}
+              </p>
+            ) : (
+              <p class="text-base text-amber-950 font-medium leading-relaxed">
+                This section is under development and has not reached its final verified state. Please check back later for the complete information.
+              </p>
+            )}
             <div class="p-3 bg-ivs-gray-50 border border-ivs-gray-200 rounded text-xs font-mono text-ivs-gray-600">
               Factual Integrity Notice: Qualitative results reflect internal operational benchmarks. Numerical throughput assertions remain omitted pending certified external audits.
             </div>

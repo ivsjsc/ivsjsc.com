@@ -212,9 +212,15 @@ const jsonLd = {
               <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">05</span>
               <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Kết quả định tính ghi nhận</h2>
             </div>
-            <p class="text-base text-emerald-950 font-medium leading-relaxed">
-              {caseStudy.outcome}
-            </p>
+            {caseStudy.verificationState === 'verified' ? (
+              <p class="text-base text-emerald-950 font-medium leading-relaxed">
+                {caseStudy.outcome}
+              </p>
+            ) : (
+              <p class="text-base text-amber-950 font-medium leading-relaxed">
+                Nội dung đang trong quá trình hoàn thiện và chưa đạt trạng thái xác minh cuối cùng. Vui lòng quay lại sau để xem thông tin đầy đủ.
+              </p>
+            )}
             <div class="p-3 bg-ivs-gray-50 border border-ivs-gray-200 rounded text-xs font-mono text-ivs-gray-600">
               Ghi chú tính toàn vẹn: Các chỉ số định tính được mô tả dựa trên nội dung cấu hình. Không suy đoán hay phóng đại số liệu ngoài phạm vi kiểm chứng.
             </div>
