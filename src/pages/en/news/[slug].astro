@@ -77,7 +77,7 @@ const jsonLd = {
     'url': 'https://ivsjsc.com',
     'logo': {
       '@type': 'ImageObject',
-      'url': 'https://ivsjsc.com/favicon.svg',
+      'url': 'https://ivsjsc.com/logos/ivs-jsc.svg',
     },
   },
 };
@@ -112,7 +112,7 @@ const jsonLd = {
             {article.category}
           </Badge>
           <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 bg-ivs-gray-100 px-2.5 py-1 rounded">
-            OFFICIAL PUBLICATION // {article.id}
+            ARTICLE // {article.id}
           </span>
           <span class="text-xs font-mono text-ivs-gray-400">
             {article.publishedAt}
@@ -166,7 +166,8 @@ const jsonLd = {
                   width="1200"
                   height="675"
                   class="w-full h-auto max-h-[480px] object-cover"
-                  loading="lazy"
+                  loading="eager"
+                  fetchpriority="high"
                   decoding="async"
                 />
               </picture>
@@ -223,7 +224,7 @@ const jsonLd = {
             <!-- Share Actions Panel -->
             <div class="p-5 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-3 text-xs">
               <span class="font-mono uppercase font-bold text-ivs-gray-500 tracking-wider block">
-                Dispatch Actions
+                Share & Actions
               </span>
               <div class="flex flex-col gap-2">
                 <button
@@ -254,7 +255,7 @@ const jsonLd = {
 
             <!-- Profile card -->
             <div class="p-5 rounded-lg bg-ivs-gray-100 border border-ivs-gray-200 text-xs font-mono space-y-2 text-ivs-gray-600">
-              <span class="uppercase font-bold text-ivs-gray-800 block">Archival Dossier</span>
+              <span class="uppercase font-bold text-ivs-gray-800 block">Article Details</span>
               <div>ENTITY: IVS JSC MASTER</div>
               <div>CATEGORY: {article.category}</div>
               <div>LOCALE: English (Official)</div>
@@ -315,9 +316,9 @@ const jsonLd = {
         <div class="flex items-center justify-between mb-8">
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
-              Related Dispatches
+              Related Articles
             </span>
-            <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">Further Articles in This Domain</h2>
+            <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">More Articles</h2>
           </div>
           <a
             href={getLocalizedPath('/news', lang)}
