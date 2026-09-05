@@ -57,11 +57,8 @@ test('Phase 1 & Phase 2 Routes generated in dist', () => {
     // Phase 2 Routes: 12 Careers
     'careers/index.html',
     'en/careers/index.html',
-    // Phase 2 Routes: 13 Job Detail
-    'careers/senior-fullstack-engineer/index.html',
-    'en/careers/senior-fullstack-engineer/index.html',
-    'careers/curriculum-specialist/index.html',
-    'en/careers/curriculum-specialist/index.html'
+    // Phase 2 Route 13 only generates when a verified public vacancy exists.
+    // Sample role fixtures must never be emitted as production routes.
   ];
 
   for (const route of expectedRoutes) {
@@ -122,8 +119,7 @@ test('SEO & Hreflang Canonical Tags in Phase 2 Routes', () => {
     ['news/index.html', 'en/news/index.html'],
     ['careers/index.html', 'en/careers/index.html'],
     ['impact/campus-operations-modernization/index.html', 'en/impact/campus-operations-modernization/index.html'],
-    ['news/ivs-corporate-strategy-2026/index.html', 'en/news/ivs-corporate-strategy-2026/index.html'],
-    ['careers/senior-fullstack-engineer/index.html', 'en/careers/senior-fullstack-engineer/index.html']
+    ['news/ivs-corporate-strategy-2026/index.html', 'en/news/ivs-corporate-strategy-2026/index.html']
   ];
 
   for (const [viRel, enRel] of testPairs) {
@@ -145,11 +141,7 @@ test('SEO & Hreflang Canonical Tags in Phase 2 Routes', () => {
 test('MANDATORY GATE - Absolutely NO JobPosting Structured Data in Career Routes', () => {
   const careerFiles = [
     'careers/index.html',
-    'en/careers/index.html',
-    'careers/senior-fullstack-engineer/index.html',
-    'en/careers/senior-fullstack-engineer/index.html',
-    'careers/curriculum-specialist/index.html',
-    'en/careers/curriculum-specialist/index.html'
+    'en/careers/index.html'
   ];
 
   for (const file of careerFiles) {
@@ -190,9 +182,7 @@ test('BreadcrumbList Schema present on Detail Routes', () => {
     'impact/campus-operations-modernization/index.html',
     'en/impact/campus-operations-modernization/index.html',
     'news/ivs-corporate-strategy-2026/index.html',
-    'en/news/ivs-corporate-strategy-2026/index.html',
-    'careers/senior-fullstack-engineer/index.html',
-    'en/careers/senior-fullstack-engineer/index.html'
+    'en/news/ivs-corporate-strategy-2026/index.html'
   ];
 
   for (const file of detailFiles) {
@@ -206,15 +196,22 @@ test('BreadcrumbList Schema present on Detail Routes', () => {
   }
 });
 
-test('Career demo vacancies clearly identified as sample roles', () => {
+test('Career safety gate - sample vacancies are not emitted publicly', () => {
+  const forbiddenRoutes = [
+    'careers/senior-fullstack-engineer/index.html',
+    'en/careers/senior-fullstack-engineer/index.html',
+    'careers/curriculum-specialist/index.html',
+    'en/careers/curriculum-specialist/index.html'
+  ];
+
+  for (const route of forbiddenRoutes) {
+    assert.ok(!fs.existsSync(path.join(distDir, route)), `Sample vacancy must not be emitted: ${route}`);
+  }
+
   const viCareers = fs.readFileSync(path.join(distDir, 'careers/index.html'), 'utf-8');
   const enCareers = fs.readFileSync(path.join(distDir, 'en/careers/index.html'), 'utf-8');
-
-  // Must contain sample role indicators and expression of interest
-  assert.ok(viCareers.includes('Bản mẫu cấu trúc') || viCareers.includes('Khung tham khảo'), 'VI Careers must have sample indicator');
-  assert.ok(enCareers.includes('Sample Role') || enCareers.includes('Reference Spec'), 'EN Careers must have sample indicator');
-  assert.ok(viCareers.includes('Expression of Interest') || viCareers.includes('hồ sơ quan tâm'), 'VI Careers must have expression of interest');
-  assert.ok(enCareers.includes('Expression of Interest'), 'EN Careers must have expression of interest');
+  assert.ok(!viCareers.includes('contact@ivsjsc.com'), 'Unverified recruitment mailbox leaked in VI careers');
+  assert.ok(!enCareers.includes('contact@ivsjsc.com'), 'Unverified recruitment mailbox leaked in EN careers');
 });
 
 test('Regression Gate - Phase 1 Routes (01-07) intact with full navigation', () => {
