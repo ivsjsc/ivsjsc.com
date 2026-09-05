@@ -130,7 +130,7 @@ export interface Career {
   applicationStatus: 'sample' | 'expression-of-interest' | 'closed' | 'open';
   publishedAt: string;
   isSample: boolean;
-  division?: 'Corporate Holding' | 'IVS Academy' | 'IVS Tech';
+  division?: 'IVS JSC' | 'IVS Academy' | 'IVS Tech';
   seo?: {
     title: string;
     description: string;
