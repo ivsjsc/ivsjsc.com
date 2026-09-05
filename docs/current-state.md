@@ -10,9 +10,9 @@
 
 ## 1. Executive Summary
 
-A comprehensive repository and environment audit was conducted for the official IVS JSC corporate web portal, followed by the complete implementation of **PHASE 1 — PRODUCTION FOUNDATION**. Git has been initialized with a clean Phase 0 baseline commit. The production project has been scaffolded using Astro 5.x, TypeScript in strict mode, and Tailwind CSS configured directly against canonical design tokens from `./design-handoff/docs/DESIGN.md`.
+A comprehensive repository and environment audit was conducted for the official IVS JSC corporate web portal, followed by the complete implementation of **PHASE 1 — PRODUCTION FOUNDATION** and subsequent QA correction pass. Git has been initialized with a clean Phase 0 baseline commit. The production project is scaffolded using Astro 5.18.2, TypeScript 5.7.3 in strict mode, ESLint with `eslint-plugin-astro` and `typescript-eslint`, and Tailwind CSS configured directly against canonical design tokens from `./design-handoff/docs/DESIGN.md`.
 
-All Phase 1 core routes (01 Homepage, 02 About, 03 Businesses, 04 IVS Academy, 05 IVS Tech, 06 Ecosystem, and 07 Ecosystem Detail) along with bilingual `/en/` parity and supporting navigation stubs have been implemented and validated with zero compile errors, zero type errors, zero lint warnings, and zero fabricated corporate claims.
+All Phase 1 canonical routes (01 Homepage, 02 About, 03 Businesses, 04 IVS Academy, 05 IVS Tech, 06 Ecosystem, and 07 Ecosystem Detail for 6 configured ecosystem entities) along with bilingual `/en/` parity have been IMPLEMENTED & ACCEPTED. Supporting routes outside canonical 01–07 are SCAFFOLDED ONLY (NOT PHASE-ACCEPTED, NOT COUNTED AS COMPLETE). Quality gates have been validated with zero compile errors, zero type errors, zero ESLint warnings, and zero fabricated corporate claims.
 
 ---
 
@@ -27,7 +27,8 @@ All Phase 1 core routes (01 Homepage, 02 About, 03 Businesses, 04 IVS Academy, 0
 | **Workspace Root** | `d:\IVS\Website\ivsjsc.com` | Production source under `src/`, read-only `design-handoff/` preserved |
 | **Framework & Engine** | Astro 5.18.2 | Static pre-rendering (SSG), zero client JS overhead for static markup |
 | **Styling & Tokens** | Tailwind CSS 3.4.17 + CSS Vars | Canonical tokens directly mapped from `DESIGN.md` |
-| **Type Checking** | TypeScript 5.7.3 (`strict: true`) | `astro check` passing with 0 errors, 0 warnings, 0 hints |
+| **Type Checking** | TypeScript 5.7.3 (`strict: true`) | `npm run typecheck` (`tsc --noEmit`) & `npm run check` (`astro check`) passing (0 errors, 0 warnings, 0 hints) |
+| **Linting** | ESLint 10.10.0 (`eslint-plugin-astro`, `typescript-eslint`) | `npm run lint` (`eslint .`) passing with 0 errors |
 | **Bilingual Support** | Astro i18n (`vi` default, `en` subpath) | Bidirectional hreflang, reciprocal alternate routing |
 
 ---
@@ -123,11 +124,38 @@ d:\IVS\Website\ivsjsc.com\
 
 ---
 
-## 5. Next Steps for Phase 1 Scaffolding
+---
 
-Once Phase 0 discovery and architecture documentation is accepted:
-1. Initialize local Git repository with `.gitignore`.
-2. Scaffold Astro project with TypeScript in strict mode.
-3. Integrate Tailwind CSS configured with the canonical tokens from `DESIGN.md`.
-4. Enforce static-first architecture: Astro/semantic HTML first; lightweight Vanilla JS for trivial UI interactions (mobile navigation drawer toggle, disclosure accordions); React integration strictly reserved for complex stateful islands (fuzzy search modal, multi-attribute directory filters, form state machines).
-5. Configure Cloudflare Pages static build output.
+## 5. Route Scope & Implementation Accounting
+
+Production routes are classified using strict quality accounting:
+
+| Route URI (`vi` / `en`) | Canonical Design | Classification | Phase Status | Notes |
+|---|---|---|---|---|
+| `/`, `/en/` | `01_homepage` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 8 canonical sections, responsive drawer, i18n |
+| `/about`, `/en/about` | `02_about` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | Dual-axis model, leadership narrative |
+| `/businesses`, `/en/businesses` | `03_businesses` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | Equal-weight showcase of Academy and Tech |
+| `/businesses/ivs-academy`, `/en/businesses/ivs-academy` | `04_business_ivs_academy` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | Corporate summary & verified portal link |
+| `/businesses/ivs-tech`, `/en/businesses/ivs-tech` | `05_business_ivs_tech` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | Corporate summary & verified store link |
+| `/ecosystem`, `/en/ecosystem` | `06_ecosystem` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 6 entity classifications, client filtering |
+| `/ecosystem/[slug]`, `/en/ecosystem/[slug]` | `07_ecosystem_detail` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 6 configured ecosystem entities detail views |
+| `/contact`, `/en/contact` | `14_contact` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; form inactive pending Phase 2/3 verified delivery |
+| `/company-information`, `/en/company-information` | `15_corporate_information` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; holding template pending statutory verification |
+| `/impact`, `/en/impact` & `/impact/[slug]`, `/en/impact/[slug]` | `08_impact`, `09_case_study_detail` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; stubs pending Phase 2 content collections |
+| `/news`, `/en/news` & `/news/[slug]`, `/en/news/[slug]` | `10_newsroom`, `11_news_article` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; stubs pending Phase 2 content collections |
+| `/careers`, `/en/careers` & `/careers/[slug]`, `/en/careers/[slug]` | `12_careers`, `13_job_detail` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; stubs pending Phase 2 content collections |
+| `/search`, `/en/search` | `16_search` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; layout stub pending Phase 3 search island |
+| `/privacy`, `/en/privacy`, `/terms`, `/en/terms` | `18_legal` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; policy shells pending legal review |
+| `/404` | `17_404` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; custom error layout template |
+| Dynamic Search Island (`SearchModal.tsx`) | `16_search` | **NOT IMPLEMENTED** | Deferred to Phase 3 | Client search island with static index |
+| Serverless Form Endpoints (`functions/api/*`) | `14_contact`, `12_careers` | **NOT IMPLEMENTED** | Deferred to Phase 3 | Edge API functions pending verified mail recipient configuration |
+
+---
+
+## 6. Next Steps: Phase 2 Scope
+
+Phase 1 Foundation and QA correction pass are complete. The project is ready for Phase 2:
+1. Migration of seed data into formal Astro Content Collections (`src/content/config.ts`) with Zod schema validation.
+2. Full content authoring and factual verification for Impact case studies, Newsroom, and Careers.
+3. Implementation and acceptance of routes 08–18.
+

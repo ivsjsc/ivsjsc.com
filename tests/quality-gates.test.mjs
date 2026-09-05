@@ -98,3 +98,20 @@ test('SEO & Hreflang Canonical Tags in Homepage', () => {
   assert.ok(enHome.includes('hreflang="vi" href="https://ivsjsc.com/"'));
   assert.ok(enHome.includes('hreflang="en" href="https://ivsjsc.com/en/"'));
 });
+
+test('Ecosystem wording - No unverified active entities phrasing in dist', () => {
+  function checkDir(dir) {
+    const files = fs.readdirSync(dir, { withFileTypes: true });
+    for (const file of files) {
+      const fullPath = path.join(dir, file.name);
+      if (file.isDirectory()) {
+        checkDir(fullPath);
+      } else if (file.name.endsWith('.html')) {
+        const content = fs.readFileSync(fullPath, 'utf-8');
+        assert.ok(!/active\s+entities/i.test(content), `Found 'active entities' in ${fullPath}`);
+        assert.ok(!/active\s+ecosystem\s+entities/i.test(content), `Found 'active ecosystem entities' in ${fullPath}`);
+      }
+    }
+  }
+  checkDir(distDir);
+});
