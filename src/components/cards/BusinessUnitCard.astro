@@ -53,6 +53,29 @@ const accentBg = isAcademy ? 'bg-academy-50' : 'bg-tech-50';
       {business.tagline}
     </p>
 
+    <!-- Authentic Unit Visual Preview -->
+    <div class="mb-5 overflow-hidden rounded-md border border-ivs-gray-200 aspect-[16/9] bg-ivs-gray-50">
+      <picture>
+        <source
+          srcset={isAcademy ? '/media/businesses/academy/training-overview.avif' : '/media/businesses/tech/digital-solutions.avif'}
+          type="image/avif"
+        />
+        <source
+          srcset={isAcademy ? '/media/businesses/academy/training-overview.webp' : '/media/businesses/tech/digital-solutions.webp'}
+          type="image/webp"
+        />
+        <img
+          src={isAcademy ? '/media/businesses/academy/training-overview.webp' : '/media/businesses/tech/digital-solutions.webp'}
+          alt={isAcademy ? (lang === 'vi' ? 'Hoạt động đào tạo tại IVS Academy' : 'IVS Academy training and learning campus') : (lang === 'vi' ? 'Nghiên cứu giải pháp công nghệ tại IVS Tech' : 'IVS Tech engineering and digital systems')}
+          width="600"
+          height="338"
+          class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    </div>
+
     <p class="text-sm text-ivs-gray-500 mb-6 leading-relaxed">
       {business.shortDescription}
     </p>

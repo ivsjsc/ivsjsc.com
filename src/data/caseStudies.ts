@@ -23,6 +23,7 @@ export const caseStudiesData: Record<Locale, CaseStudy[]> = {
       featured: true,
       publishedAt: '2025-11-15',
       verificationState: 'configured',
+      image: '/media/impact/campus-operations.webp',
       seo: {
         title: 'Hiện đại hóa vận hành cơ sở & Quản lý điểm danh tập trung — IVS JSC',
         description: 'Trường hợp điển hình về ứng dụng nền tảng CenterCare trong số hóa quản lý học vụ và vận hành cơ sở đào tạo tại IVS JSC.'
@@ -57,6 +58,7 @@ export const caseStudiesData: Record<Locale, CaseStudy[]> = {
       featured: true,
       publishedAt: '2025-12-20',
       verificationState: 'configured',
+      image: '/media/impact/pedagogy-training.webp',
       seo: {
         title: 'Đổi mới phương pháp đánh giá năng lực học viên theo chuẩn thực chiến — IVS JSC',
         description: 'Trường hợp nghiên cứu về phương pháp sư phạm thực chiến và hệ thống LearningCare tại IVS Academy.'
@@ -91,6 +93,7 @@ export const caseStudiesData: Record<Locale, CaseStudy[]> = {
       featured: true,
       publishedAt: '2026-01-10',
       verificationState: 'configured',
+      image: '/media/impact/campus-operations.webp',
       seo: {
         title: 'Bảo vệ tính toàn vẹn chứng chỉ đào tạo bằng xác thực số — IVS JSC',
         description: 'Giải pháp bảo vệ tính xác thực chứng chỉ đào tạo thông qua nền tảng QRVerified do IVS Tech phát triển.'
@@ -127,6 +130,7 @@ export const caseStudiesData: Record<Locale, CaseStudy[]> = {
       featured: true,
       publishedAt: '2025-11-15',
       verificationState: 'configured',
+      image: '/media/impact/campus-operations.webp',
       seo: {
         title: 'Campus Operations Modernization & Centralized Attendance — IVS JSC',
         description: 'Case study on deploying CenterCare for academic operations management across IVS facilities.'
@@ -161,6 +165,7 @@ export const caseStudiesData: Record<Locale, CaseStudy[]> = {
       featured: true,
       publishedAt: '2025-12-20',
       verificationState: 'configured',
+      image: '/media/impact/pedagogy-training.webp',
       seo: {
         title: 'Outcome-Oriented Competency Tracking in Tech Education — IVS JSC',
         description: 'Case study on practical pedagogical frameworks and LearningCare implementation at IVS Academy.'
@@ -195,6 +200,7 @@ export const caseStudiesData: Record<Locale, CaseStudy[]> = {
       featured: true,
       publishedAt: '2026-01-10',
       verificationState: 'configured',
+      image: '/media/impact/campus-operations.webp',
       seo: {
         title: 'Safeguarding Academic Credentials with Cryptographic Verification — IVS JSC',
         description: 'Case study on tamper-evident digital credential verification powered by QRVerified and IVS Tech.'

@@ -100,6 +100,24 @@ const entityTypeLabels: Record<string, string> = {
             <p>{entity.overview}</p>
           </div>
 
+          {entity.slug === 'ivs-learn' && (
+            <div class="mt-6 overflow-hidden rounded-xl border border-ivs-gray-200 shadow-subtle bg-white">
+              <picture>
+                <source srcset="/media/ecosystem/ivs-learning-portal.avif" type="image/avif" />
+                <source srcset="/media/ecosystem/ivs-learning-portal.webp" type="image/webp" />
+                <img
+                  src="/media/ecosystem/ivs-learning-portal.webp"
+                  alt="IVS Learn platform interface overview"
+                  width="1200"
+                  height="675"
+                  class="w-full h-auto object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          )}
+
           <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <Button href={getLocalizedPath('/contact', lang)} variant="primary" size="md">
               Inquire Regarding this Platform &rarr;

@@ -40,6 +40,24 @@ const getBadgeVariant = (category: string) => {
       </span>
     </div>
 
+    {article.hero?.src && (
+      <div class="mb-4 overflow-hidden rounded-md border border-ivs-gray-100 aspect-[16/9] bg-ivs-gray-50">
+        <picture>
+          <source srcset={article.hero.src.replace('.webp', '.avif')} type="image/avif" />
+          <source srcset={article.hero.src} type="image/webp" />
+          <img
+            src={article.hero.src}
+            alt={article.hero.alt || article.title}
+            width="600"
+            height="338"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+    )}
+
     <h3 class="text-base sm:text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors mb-3 leading-snug">
       <a href={articleUrl} class="focus-visible:outline-none">
         {article.title}

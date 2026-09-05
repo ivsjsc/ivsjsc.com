@@ -74,6 +74,7 @@ export interface CaseStudy {
     title: string;
     description: string;
   };
+  image?: string;
   // Backward-compatible properties
   sector?: string;
   contextAndChallenge?: string;

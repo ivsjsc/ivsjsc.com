@@ -32,6 +32,7 @@ const categoryOptions = [
   description="Official communication channels for IVS JSC and dedicated inquiry routing to IVS Academy and IVS Tech."
   lang={lang}
   breadcrumbs={breadcrumbs}
+  image="/media/contact/og-contact.webp"
 >
   <!-- Breadcrumb Bar -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
@@ -42,6 +43,23 @@ const categoryOptions = [
 
   <Section variant="white" className="py-12 sm:py-16">
     <Container>
+      <!-- Contact Portal Banner -->
+      <div class="mb-10 overflow-hidden rounded-xl border border-ivs-gray-200 shadow-subtle bg-white">
+        <picture>
+          <source srcset="/media/contact/contact-banner.avif" type="image/avif" />
+          <source srcset="/media/contact/contact-banner.webp" type="image/webp" />
+          <img
+            src="/media/contact/contact-banner.webp"
+            alt="Official IVS JSC Corporate Inquiries Banner"
+            width="1280"
+            height="296"
+            class="w-full h-32 sm:h-44 md:h-52 object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <!-- Left Column: Inquiry Routing Architecture -->
         <div class="lg:col-span-5 space-y-6">
