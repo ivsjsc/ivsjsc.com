@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><title>Sổ Kinh Doanh</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'tertiary-fixed-dim': '#ffb77d', 'on-tertiary': '#ffffff', 'error-container': '#ffdad6', 'error': '#ba1a1a', 'currency-gain': '#0F5132', 'bg-canvas': '#F8FAF9', 'status-warning': '#D97706', 'secondary': '#2a6a47', 'inverse-primary': '#95d4ac', 'surface-container-lowest': '#ffffff', 'on-tertiary-fixed': '#2f1500', 'surface-container-high': '#e3e8f9', 'secondary-fixed': '#aef2c5', 'status-danger': '#DC2626', 'surface-container': '#e8eeff', 'inverse-on-surface': '#ecf0ff', 'secondary-fixed-dim': '#93d5aa', 'on-surface': '#161c27', 'background': '#f9f9ff', 'on-tertiary-container': '#ff9e47', 'on-secondary': '#ffffff', 'surface-bright': '#f9f9ff', 'status-danger-bg': '#FEE2E2', 'status-success': '#15803D', 'on-secondary-fixed': '#002110', 'outline': '#707971', 'on-primary-fixed': '#002111', 'primary-fixed': '#b0f1c7', 'text-tertiary': '#6B7280', 'on-background': '#161c27', 'tertiary-fixed': '#ffdcc3', 'text-primary': '#111827', 'surface-subtle': '#F0F4F2', 'on-surface-variant': '#404942', 'surface-container-low': '#f1f3ff', 'on-secondary-container': '#31704d', 'inverse-surface': '#2a303d', 'border-light': '#E2E8E5', 'primary-container': '#0f5132', 'primary-fixed-dim': '#95d4ac', 'on-error': '#ffffff', 'surface-card': '#FFFFFF', 'tertiary-container': '#6e3900', 'on-tertiary-fixed-variant': '#6e3900', 'text-secondary': '#4B5563', 'status-info-bg': '#E0F2FE', 'surface-container-highest': '#dde2f3', 'tertiary': '#4d2600', 'border-medium': '#CBD5D1', 'status-success-bg': '#DCFCE7', 'surface-dim': '#d4daea', 'on-secondary-fixed-variant': '#0a5131', 'surface-variant': '#dde2f3', 'on-primary-fixed-variant': '#0f5132', 'on-error-container': '#93000a', 'secondary-container': '#aef2c5', 'surface-tint': '#2d6a48', 'surface': '#f9f9ff', 'status-info': '#0284C7', 'on-primary-container': '#84c39b', 'status-warning-bg': '#FEF3C7', 'primary': '#003820', 'on-primary': '#ffffff', 'outline-variant': '#c0c9c0', 'currency-loss': '#DC2626' }, 'borderRadius': { 'DEFAULT': '0.125rem', 'lg': '0.25rem', 'xl': '0.5rem', 'full': '0.75rem' }, 'spacing': { 'spacing-12': '0.75rem', 'card-gap': '0.75rem', 'touch-target-min': '44px', 'bottom-nav-height': '64px', 'spacing-32': '2rem', 'touch-target-comfortable': '48px', 'spacing-20': '1.25rem', 'spacing-48': '3rem', 'spacing-8': '0.5rem', 'spacing-4': '0.25rem', 'spacing-24': '1.5rem', 'spacing-16': '1rem', 'screen-margin-mobile': '1rem', 'card-padding-mobile': '1rem', 'touch-target-primary': '56px', 'spacing-40': '2.5rem' }, 'fontFamily': { 'currency-display-mobile': ['Manrope'], 'body-lg': ['Inter'], 'headline-md': ['Manrope'], 'label-lg': ['Inter'], 'body-sm-bold': ['Inter'], 'headline-lg': ['Manrope'], 'label-sm': ['Inter'], 'body-sm': ['Inter'], 'currency-hero-mobile': ['Manrope'], 'currency-hero': ['Manrope'], 'body-md': ['Inter'], 'headline-xl': ['Manrope'], 'body-md-bold': ['Inter'], 'currency-display': ['Manrope'] }, 'fontSize': { 'currency-display-mobile': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.02em', 'fontWeight': '800' }], 'body-lg': ['18px', { 'lineHeight': '26px', 'fontWeight': '400' }], 'headline-md': ['20px', { 'lineHeight': '28px', 'fontWeight': '600' }], 'label-lg': ['15px', { 'lineHeight': '20px', 'letterSpacing': '0.01em', 'fontWeight': '600' }], 'body-sm-bold': ['14px', { 'lineHeight': '20px', 'fontWeight': '600' }], 'headline-lg': ['24px', { 'lineHeight': '32px', 'letterSpacing': '-0.015em', 'fontWeight': '700' }], 'label-sm': ['13px', { 'lineHeight': '18px', 'letterSpacing': '0.02em', 'fontWeight': '600' }], 'body-sm': ['14px', { 'lineHeight': '20px', 'fontWeight': '400' }], 'currency-hero-mobile': ['30px', { 'lineHeight': '38px', 'letterSpacing': '-0.02em', 'fontWeight': '800' }], 'currency-hero': ['36px', { 'lineHeight': '44px', 'letterSpacing': '-0.03em', 'fontWeight': '800' }], 'body-md': ['16px', { 'lineHeight': '24px', 'fontWeight': '400' }], 'headline-xl': ['32px', { 'lineHeight': '40px', 'letterSpacing': '-0.02em', 'fontWeight': '700' }], 'body-md-bold': ['16px', { 'lineHeight': '24px', 'fontWeight': '600' }], 'currency-display': ['28px', { 'lineHeight': '36px', 'letterSpacing': '-0.02em', 'fontWeight': '800' }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#f9f9ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-card/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-screen-margin-mobile flex items-center justify-between"><div class="flex items-center gap-spacing-8 min-w-0 flex-1 pr-spacing-8"><img alt="Minimalist modern vector icon logo for Vietnamese Retail &amp; Business Notebook app 'Sổ Kinh Doanh', featuring a stylized digital ledger book subtly merged with a golden coin/leaf sprout symbol, clean emerald green #0f5132 accents, high contrast, flat geometric design.. Design context: - Primary color: #0f5132
+- Font: manrope
+- Mode: light
+- Roundness: rounded-sm
+. The logo should be visually consistent with these brand tokens." class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1V62K6gKlm84Vgj-SQ9ndSv0Io65BY_zYwUTGtoqp5604gLnPmykeJw7jAlEneL3c9oxFt-WJgR1oF10lBzLCtNVqVRdkYsUZtZyHhsSTRvdImWUeJ_wmowfl602g7xYne3oRaybIUHVAFrwzlkEyXBmAkirKtKL3SS_JV6et_wxGUn8QA0-MGeuG9-tguSFidbN7oDmejL5YujYoYGuunlRas6h7lq1sJktZivhdsS_skKvZKQ9Y7Q"/><div class="flex flex-col min-w-0"><div class="flex items-center gap-spacing-4"><span class="font-headline-md text-headline-md text-text-primary truncate">Tạp hóa Minh Anh</span><span class="material-symbols-outlined text-text-tertiary text-[18px] flex-shrink-0">expand_more</span></div><div class="flex items-center gap-spacing-4"><span class="w-2 h-2 rounded-full bg-status-success"></span><span class="font-label-sm text-label-sm text-text-secondary truncate">Đã đồng bộ • Trực tuyến</span></div></div></div><div class="flex items-center gap-spacing-8 flex-shrink-0"><button aria-label="Thông báo" class="w-touch-target-min h-touch-target-min flex items-center justify-center rounded-xl text-text-secondary hover:bg-surface-subtle transition-colors relative"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-status-danger"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface flex-1 min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Top Contextual Header -->
+<div class="px-screen-margin-mobile pt-spacing-12 pb-spacing-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-spacing-8">
+<button aria-label="Quay lại" class="w-touch-target-min h-touch-target-min rounded-full flex items-center justify-center bg-surface-subtle text-text-primary active:scale-95 transition-transform" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Cần chú ý</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">Xử lý ngay để dòng tiền &amp; kho thông suốt</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-status-warning-bg">
+<span class="w-2 h-2 rounded-full bg-status-warning animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-status-warning" id="total-badge-count">9 việc cần làm</span>
+</div>
+</div>
+<!-- Filter Pills (Scrollable touch targets) -->
+<div class="flex items-center gap-2 overflow-x-auto py-spacing-12 no-scrollbar" role="tablist">
+<button class="filter-pill flex-shrink-0 h-10 px-4 rounded-full font-label-lg text-label-lg bg-primary text-on-primary shadow-sm flex items-center gap-1.5 transition-all" onclick="filterCategory('all', this)" type="button">
+<span>Tất cả</span>
+<span class="px-1.5 py-0.5 rounded-full bg-white/20 text-on-primary text-[12px] font-bold" id="badge-all">9</span>
+</button>
+<button class="filter-pill flex-shrink-0 h-10 px-4 rounded-full font-label-lg text-label-lg bg-surface-subtle text-text-secondary flex items-center gap-1.5 transition-all" onclick="filterCategory('inventory', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Hàng hóa</span>
+<span class="px-1.5 py-0.5 rounded-full bg-border-light text-text-secondary text-[12px] font-semibold" id="badge-inventory">4</span>
+</button>
+<button class="filter-pill flex-shrink-0 h-10 px-4 rounded-full font-label-lg text-label-lg bg-surface-subtle text-text-secondary flex items-center gap-1.5 transition-all" onclick="filterCategory('finance', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+<span>Tài chính</span>
+<span class="px-1.5 py-0.5 rounded-full bg-border-light text-text-secondary text-[12px] font-semibold" id="badge-finance">3</span>
+</button>
+<button class="filter-pill flex-shrink-0 h-10 px-4 rounded-full font-label-lg text-label-lg bg-surface-subtle text-text-secondary flex items-center gap-1.5 transition-all" onclick="filterCategory('compliance', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Dữ liệu</span>
+<span class="px-1.5 py-0.5 rounded-full bg-border-light text-text-secondary text-[12px] font-semibold" id="badge-compliance">2</span>
+</button>
+</div>
+</div>
+<!-- Main Alert Cards Container -->
+<div class="px-screen-margin-mobile flex flex-col gap-spacing-20">
+<!-- GROUP 1: HÀNG HÓA KHO -->
+<section class="alert-group flex flex-col gap-spacing-8" data-category="inventory">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">warehouse</span>
+<h2 class="font-label-lg text-label-lg text-text-primary uppercase tracking-wider">Hàng hóa kho</h2>
+<span class="text-text-tertiary text-xs">• 4 việc</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline" onclick="markGroupRead('inventory')" type="button">Xử lý nhanh</button>
+</div>
+<!-- Card 1: 8 mặt hàng sắp hết -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-status-warning-bg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-warning text-[22px]" style="font-variation-settings: 'FILL' 1;">production_quantity_limits</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">8 mặt hàng sắp hết</h3>
+<span class="px-2 py-0.5 rounded-full bg-status-warning-bg text-status-warning font-label-sm text-label-sm flex-shrink-0">Cấp bách</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Dầu ăn Cái Lân (còn 2 chai), Mì Hảo Hảo tôm chua cay (còn 12 gói), Trứng gà Ba Huân (còn 1 vỉ)...</p>
+<!-- Quick thumbnail preview row -->
+<div class="flex items-center gap-2 mt-3 pt-2">
+<img class="w-9 h-9 rounded-lg object-cover bg-surface-subtle flex-shrink-0" data-alt="Close-up commercial retail photography of Golden Cooking Oil plastic bottle on a wooden shelf in a tidy Vietnamese grocery store, bright crisp morning lighting, warm tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs9W1o7yixQkvMwbYCcvzyiogAwA7ZVHEebPyi1oOYD4uSCN3BZCb0EgAIMn-zM14r9e402uoJg0XtIL1WUYdwqadWF56JymgvLaUeIJTcIfcYlK4kuW2oodDH1q9JFil8Ij4wBjRkXvaiInwLryWvGKmvM_lyD4eI7kLyQDnRloN_f1tp62qMbwxuJL58TZw4imT0Ltf9ha6aibxAu8NVmjHKryz1yM5tKo_j4XlenWNQbe2wtZs"/>
+<img class="w-9 h-9 rounded-lg object-cover bg-surface-subtle flex-shrink-0" data-alt="Vietnamese instant ramen noodle package pink packet Hảo Hảo neatly arranged on display shelf, retail photography, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjcVOAC226OiBv015HWc2eX6RxfFzLcnqE6jAQRnxvMvbtgKKq6Bdq7kcL6jTdnSOf3wCBJxDmbwHFW-7TSjpNh17b1lkO6VqIjVDtiiirxmJEtpDeIFj3Vy13fTEi9FaaoZ_S4QfhdLHlFI6e_DdnyAWsSZWToeSD41I6iRs6sGv8GShJD7UWZ_aFEKRqykAeObc2Zg8jNuPWvujXtsfY52jQRdwcSUIMzHBDXbY8VQ6n3E_MHd4"/>
+<div class="h-9 px-2.5 rounded-lg bg-surface-subtle flex items-center justify-center text-text-tertiary font-label-sm text-label-sm">+6 món khác</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-4 rounded-lg bg-surface-subtle text-text-secondary font-label-lg text-label-lg active:scale-95 transition-transform" type="button">Xem danh sách</button>
+<button class="h-touch-target-min px-5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="showToast('Đã tạo đơn nhập hàng gợi ý tới 2 nhà cung cấp!')" type="button">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+<span>Nhập hàng ngay</span>
+</button>
+</div>
+</article>
+<!-- Card 2: Sắp hết hạn -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-status-danger-bg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-danger text-[22px]" style="font-variation-settings: 'FILL' 1;">event_busy</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">4 món sắp hết hạn (&lt;10 ngày)</h3>
+<span class="px-2 py-0.5 rounded-full bg-status-danger-bg text-status-danger font-label-sm text-label-sm flex-shrink-0">HSD: 15/09/2026</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Sữa chua Vinamilk nha đam (12 hộp), Bánh mì Sandwich Kinh Đô (8 bịch), Sữa chua nếp cẩm Ba Vì (15 hũ).</p>
+<div class="mt-2 text-status-danger font-body-sm-bold text-body-sm-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+<span>Tổng vốn nguy cơ tồn đọng: 420.000 ₫</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-4 rounded-lg bg-surface-subtle text-text-secondary font-label-lg text-label-lg active:scale-95 transition-transform" type="button">Đổi trả NCC</button>
+<button class="h-touch-target-min px-5 rounded-lg bg-status-danger text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="showToast('Đã áp dụng giảm giá 30% xả hàng tại quầy POS')" type="button">
+<span class="material-symbols-outlined text-[18px]">local_offer</span>
+<span>Xả hàng sớm (-30%)</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Tồn kho lâu ngày -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-subtle flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-text-secondary text-[22px]">hourglass_empty</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">3 mặt hàng tồn kho lâu (&gt;45 ngày)</h3>
+<span class="px-2 py-0.5 rounded-full bg-surface-subtle text-text-secondary font-label-sm text-label-sm flex-shrink-0">Chậm luân chuyển</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Bánh quy bơ Danisa hộp thiếc 454g (còn 6 hộp), Hạt nêm Knorr 900g (còn 10 gói). Đang chiếm 1.860.000 ₫ vốn.</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-5 rounded-lg bg-surface-subtle text-primary font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-transform" onclick="showToast('Đang mở màn hình tạo phiếu kiểm kho...')" type="button">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+<span>Kiểm kê kho</span>
+</button>
+</div>
+</article>
+</section>
+<!-- GROUP 2: TÀI CHÍNH & CÔNG NỢ -->
+<section class="alert-group flex flex-col gap-spacing-8" data-category="finance">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-[20px]" style="font-variation-settings: 'FILL' 1;">payments</span>
+<h2 class="font-label-lg text-label-lg text-text-primary uppercase tracking-wider">Tài chính &amp; Tiền nợ</h2>
+<span class="text-text-tertiary text-xs">• 3 việc</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline" onclick="markGroupRead('finance')" type="button">Sổ nợ chi tiết</button>
+</div>
+<!-- Card 4: Công nợ đến hạn thu -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-status-warning-bg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-warning text-[22px]" style="font-variation-settings: 'FILL' 1;">assignment_late</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">2 khoản công nợ đến hạn thu</h3>
+<span class="font-currency-display-mobile text-currency-display-mobile text-status-warning">1.070.000 ₫</span>
+</div>
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-subtle">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">L</span>
+<div class="truncate">
+<p class="font-body-sm-bold text-body-sm-bold text-text-primary truncate">Chị Lan (Tổ 4)</p>
+<p class="text-[12px] text-text-tertiary">Quá hạn 2 ngày</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-sm-bold text-body-sm-bold text-text-primary">650.000 ₫</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-subtle">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">B</span>
+<div class="truncate">
+<p class="font-body-sm-bold text-body-sm-bold text-text-primary truncate">Bác Ba (Đầu ngõ)</p>
+<p class="text-[12px] text-text-tertiary">Hẹn hôm nay</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-sm-bold text-body-sm-bold text-text-primary">420.000 ₫</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-4 rounded-lg bg-surface-subtle text-primary font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-transform" onclick="showToast('Đã sao chép tin nhắn Zalo nhắc nợ kèm mã QR VietQR!')" type="button">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Nhắn Zalo</span>
+</button>
+<button class="h-touch-target-min px-5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="showToast('Mở màn hình ghi nhận thu nợ tiền mặt / chuyển khoản')" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span>Thu nợ ngay</span>
+</button>
+</div>
+</article>
+<!-- Card 5: Lệch tiền mặt ca trước -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-status-danger-bg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-danger text-[22px]" style="font-variation-settings: 'FILL' 1;">price_change</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">Tiền két ca sáng bị lệch</h3>
+<span class="px-2 py-0.5 rounded-full bg-status-danger-bg text-status-danger font-label-sm text-label-sm flex-shrink-0">-150.000 ₫</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Ca thu ngân: <span class="text-text-primary font-medium">Bé Vy (06:00 - 12:30)</span>. Đếm thực tế: 3.250.000 ₫ • Sổ sách phần mềm: 3.400.000 ₫.</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-5 rounded-lg bg-surface-subtle text-primary font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-transform" onclick="showToast('Đang tải biên bản kiểm két ca sáng...')" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>Xem giải trình ca</span>
+</button>
+</div>
+</article>
+</section>
+<!-- GROUP 3: DỮ LIỆU & PHÁP LÝ -->
+<section class="alert-group flex flex-col gap-spacing-8" data-category="compliance">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<h2 class="font-label-lg text-label-lg text-text-primary uppercase tracking-wider">Dữ liệu &amp; Pháp lý</h2>
+<span class="text-text-tertiary text-xs">• 2 việc</span>
+</div>
+<button class="font-label-sm text-label-sm text-text-tertiary" type="button">Thông tư 78 / 88</button>
+</div>
+<!-- Card 6: Chuyển khoản VietQR chờ khớp -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-status-info-bg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-info text-[22px]" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">3 giao dịch VietQR chờ khớp</h3>
+<span class="px-2 py-0.5 rounded-full bg-status-info-bg text-status-info font-label-sm text-label-sm flex-shrink-0">Ngân hàng báo có</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Có 3 khoản nhận tiền qua QR (tổng 285.000 ₫) chưa được gán vào hóa đơn bán lẻ tương ứng.</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="showToast('Đã tự động đối soát khớp lệnh 3 đơn POS thành công!')" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+<span>Khớp tiền tự động</span>
+</button>
+</div>
+</article>
+<!-- Card 7: Thiếu hóa đơn NCC -->
+<article class="bg-surface-card rounded-xl p-card-padding-mobile shadow-sm flex flex-col gap-spacing-12 relative overflow-hidden transition-all duration-200">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-subtle flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-text-secondary text-[22px]">document_scanner</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md-bold text-body-md-bold text-text-primary truncate">5 phiếu nhập thiếu ảnh hóa đơn</h3>
+<span class="px-2 py-0.5 rounded-full bg-status-warning-bg text-status-warning font-label-sm text-label-sm flex-shrink-0">Thuế kiểm tra</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Các đợt nhập bia Sabeco, bánh Kinh Đô chưa lưu ảnh chứng từ gốc để đối chiếu khi quyết toán.</p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-1">
+<button class="h-touch-target-min px-5 rounded-lg bg-surface-subtle text-primary font-label-lg text-label-lg flex items-center gap-1.5 active:scale-95 transition-transform" onclick="showToast('Mở máy ảnh quét chứng từ hóa đơn giấy...')" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Chụp bổ sung ngay</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Empty State for filters (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-spacing-32 text-center" id="empty-state">
+<div class="w-16 h-16 rounded-full bg-status-success-bg flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-status-success text-[32px]">task_alt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-text-primary">Mọi thứ đã gọn gàng!</h3>
+<p class="font-body-sm text-body-sm text-text-secondary max-w-xs mt-1">Không còn việc nào cần bạn xử lý trong danh mục này.</p>
+</div>
+<!-- Persistent Sync & Safety Banner -->
+<div class="p-card-padding-mobile rounded-xl bg-surface-card shadow-sm flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-status-success-bg flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-status-success text-[18px]">cloud_done</span>
+</div>
+<div>
+<p class="font-body-sm-bold text-body-sm-bold text-text-primary">Đang trực tuyến • Đồng bộ liên tục</p>
+<p class="text-[12px] text-text-secondary">Cập nhật lần cuối: vừa xong lúc 14:32</p>
+</div>
+</div>
+<button onclick="showToast('Đang ép đồng bộ lại toàn bộ dữ liệu...')" type="button">
+<span class="material-symbols-outlined text-text-tertiary hover:text-primary transition-colors text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Toast Notification element -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-on-surface text-surface font-label-sm text-label-sm shadow-xl flex items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-300 z-50 max-w-[90%] text-center" id="toast-msg">
+<span class="material-symbols-outlined text-status-success text-[18px]">check_circle</span>
+<span id="toast-text">Thao tác thành công!</span>
+</div>
+</div>
+<script>
+  function filterCategory(category, activeBtn) {
+    const pills = document.querySelectorAll('.filter-pill');
+    pills.forEach(p => {
+      p.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+      p.classList.add('bg-surface-subtle', 'text-text-secondary');
+    });
+    activeBtn.classList.remove('bg-surface-subtle', 'text-text-secondary');
+    activeBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+    const groups = document.querySelectorAll('.alert-group');
+    let visibleCount = 0;
+    groups.forEach(g => {
+      if (category === 'all' || g.getAttribute('data-category') === category) {
+        g.style.display = 'flex';
+        visibleCount++;
+      } else {
+        g.style.display = 'none';
+      }
+    });
+
+    const emptyState = document.getElementById('empty-state');
+    if (visibleCount === 0) {
+      emptyState.classList.remove('hidden');
+      emptyState.classList.add('flex');
+    } else {
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+    }
+  }
+
+  function markGroupRead(groupCat) {
+    const targetGroup = document.querySelector(`.alert-group[data-category="${groupCat}"]`);
+    if (targetGroup) {
+      targetGroup.style.opacity = '0.3';
+      showToast('Đã đánh dấu theo dõi toàn bộ nhóm này!');
+      setTimeout(() => {
+        targetGroup.style.opacity = '1';
+      }, 1200);
+    }
+  }
+
+  let toastTimer;
+  function showToast(message) {
+    const toast = document.getElementById('toast-msg');
+    const toastText = document.getElementById('toast-text');
+    if (!toast || !toastText) return;
+
+    clearTimeout(toastTimer);
+    toastText.textContent = message;
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0');
+    }, 2400);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-card/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(15,81,50,0.06)]" data-active-classes="text-primary font-body-sm-bold"><div class="h-bottom-nav-height px-spacing-4 flex items-center justify-around relative"><a class="flex flex-col items-center justify-center w-touch-target-comfortable h-bottom-nav-height text-text-secondary hover:text-primary transition-colors" data-path="trang-chu" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm mt-0.5">Trang chủ</span></a><a class="flex flex-col items-center justify-center w-touch-target-comfortable h-bottom-nav-height text-text-secondary hover:text-primary transition-colors" data-path="kho-hang" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">Kho</span></a><div class="relative -top-3 flex flex-col items-center justify-center"><a class="w-touch-target-primary h-touch-target-primary rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-[0_6px_16px_rgba(15,81,50,0.3)] active:scale-95 transition-transform" data-path="ban-hang-pos" href="#"><span class="material-symbols-outlined text-[28px]">point_of_sale</span></a><span class="font-label-sm text-label-sm text-primary-container font-semibold mt-1">Bán hàng</span></div><a class="flex flex-col items-center justify-center w-touch-target-comfortable h-bottom-nav-height text-text-secondary hover:text-primary transition-colors" data-path="so-tien" href="#"><span class="material-symbols-outlined text-[24px]">account_balance_wallet</span><span class="font-label-sm text-label-sm mt-0.5">Sổ tiền</span></a><a class="flex flex-col items-center justify-center w-touch-target-comfortable h-bottom-nav-height text-text-secondary hover:text-primary transition-colors" data-path="them" href="#"><span class="material-symbols-outlined text-[24px]">more_horiz</span><span class="font-label-sm text-label-sm mt-0.5">Thêm</span></a></div></nav></body></html>

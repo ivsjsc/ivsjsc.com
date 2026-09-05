@@ -9,10 +9,11 @@ import CTA from '../../../components/ui/CTA.astro';
 
 import { articlesData } from '../../../data/articles';
 import { getLocalizedPath } from '../../../i18n/utils';
+import { getPublishedArticles } from '../../../utils/publication';
 import type { Article } from '../../../types/content';
 
 export function getStaticPaths() {
-  const articles = articlesData.en;
+  const articles = getPublishedArticles(articlesData.en);
   return articles.map((article) => ({
     params: { slug: article.slug },
     props: { article },
@@ -25,6 +26,7 @@ interface Props {
 
 const lang = 'en';
 const { article } = Astro.props;
+const publishedArticles = getPublishedArticles(articlesData[lang]);
 
 const breadcrumbs = [
   { label: 'Home', href: getLocalizedPath('/', lang) },
@@ -33,13 +35,13 @@ const breadcrumbs = [
 ];
 
 const related = (article.relatedArticles || [])
-  .map((slug) => articlesData[lang].find((a) => a.slug === slug))
+  .map((slug) => publishedArticles.find((a) => a.slug === slug))
   .filter((a): a is Article => Boolean(a))
   .slice(0, 2);
 
 const otherArticles = related.length > 0
   ? related
-  : articlesData[lang].filter((a) => a.slug !== article.slug).slice(0, 2);
+  : publishedArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
 const getBadgeVariant = (category: string) => {
   switch (category) {
@@ -63,14 +65,12 @@ const jsonLd = {
   'description': article.summary,
   'datePublished': article.publishedAt,
   'dateModified': article.updatedAt || article.publishedAt,
-  'author': article.author ? {
-    '@type': 'Person',
-    'name': article.author,
-  } : {
-    '@type': 'Organization',
-    'name': 'IVS JSC',
-    'url': 'https://ivsjsc.com',
-  },
+  ...(article.author ? {
+    'author': {
+      '@type': 'Person',
+      'name': article.author,
+    },
+  } : {}),
   'publisher': {
     '@type': 'Organization',
     'name': 'IVS JSC',
@@ -135,7 +135,7 @@ const jsonLd = {
             </div>
             <div>
               <span class="font-bold text-ivs-gray-900 block">{article.author || 'IVS JSC'}</span>
-              <span class="text-ivs-gray-500 font-mono">Official Corporate Communications</span>
+              <span class="text-ivs-gray-500 font-mono">IVS JSC Newsroom</span>
             </div>
           </div>
 
@@ -181,7 +181,7 @@ const jsonLd = {
             <div class="rounded-xl overflow-hidden bg-ivs-navy-950 p-8 sm:p-12 text-white shadow-md relative">
               <div class="max-w-2xl space-y-4">
                 <span class="text-xs font-mono uppercase tracking-widest text-ivs-blue-400 font-bold block">
-                  SPECIAL PUBLICATION // IVS JSC
+                  FEATURED ARTICLE // IVS JSC
                 </span>
                 <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">
                   {article.title}
@@ -258,7 +258,7 @@ const jsonLd = {
               <span class="uppercase font-bold text-ivs-gray-800 block">Article Details</span>
               <div>ENTITY: IVS JSC MASTER</div>
               <div>CATEGORY: {article.category}</div>
-              <div>LOCALE: English (Official)</div>
+              <div>LANGUAGE: English</div>
             </div>
           </div>
         </aside>
@@ -289,20 +289,20 @@ const jsonLd = {
             </p>
           )}
 
-          <!-- Pull Quote Block -->
+          <!-- Article Summary Block -->
           <div class="my-8 p-6 bg-ivs-gray-50 border-l-4 border-ivs-blue-600 rounded-r-lg space-y-2">
-            <p class="text-base sm:text-lg italic font-medium text-ivs-gray-900 leading-relaxed">
-              &ldquo;Connecting pedagogical theory with software production standards is the primary pathway to cultivating engineers prepared for enterprise rigor.&rdquo;
-            </p>
             <span class="text-xs font-mono text-ivs-gray-500 uppercase block font-semibold">
-              — IVS JSC Engineering Editorial Statement
+              Article summary
             </span>
+            <p class="text-base sm:text-lg font-medium text-ivs-gray-900 leading-relaxed">
+              {article.summary}
+            </p>
           </div>
 
-          <!-- Editorial Note -->
+          <!-- Copyright Note -->
           <div class="pt-8 border-t border-ivs-gray-200 text-xs text-ivs-gray-500 font-mono space-y-1">
             <p>Copyright © 2026 IVS JSC (Investment & Development of Educational Technology Joint Stock Company).</p>
-            <p>Authorized citations must reference the primary URL at ivsjsc.com.</p>
+            <p>Article source: ivsjsc.com.</p>
           </div>
         </div>
       </div>

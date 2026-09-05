@@ -9,9 +9,10 @@ import CTA from '../../../components/ui/CTA.astro';
 
 import { articlesData } from '../../../data/articles';
 import { getLocalizedPath } from '../../../i18n/utils';
+import { getPublishedArticles } from '../../../utils/publication';
 
 const lang = 'en';
-const articles = articlesData[lang];
+const articles = getPublishedArticles(articlesData[lang]);
 
 const breadcrumbs = [
   { label: 'Home', href: getLocalizedPath('/', lang) },
@@ -30,12 +31,11 @@ const categories = [
   { id: 'Community', label: 'Community' },
 ];
 
-const years = ['all', '2026', '2025'];
 ---
 
 <CorporateLayout
-  title="Newsroom & Dispatches — IVS JSC"
-  description="Official announcements, engineering insights, and ecosystem publications from IVS JSC, IVS Academy, and IVS Tech."
+  title="News & Insights — IVS JSC"
+  description="Articles about strategy, technology, education, and activities from IVS JSC, IVS Academy, and IVS Tech."
   lang={lang}
   breadcrumbs={breadcrumbs}
 >
@@ -67,7 +67,7 @@ const years = ['all', '2026', '2025'];
             News & Insights
           </h1>
           <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed mt-4">
-            Announcements, operational milestones, and technical publications from IVS JSC, IVS Academy, and IVS Tech.
+            Articles and perspectives on strategy, technology, education, and the IVS ecosystem.
           </p>
         </div>
 
@@ -76,8 +76,8 @@ const years = ['all', '2026', '2025'];
             10
           </div>
           <div class="space-y-0.5">
-            <span class="text-xs font-bold text-ivs-gray-900 block">IVS JSC Corporate Releases</span>
-            <span class="text-[11px] font-mono text-ivs-gray-500 block">Periodic Dispatches</span>
+            <span class="text-xs font-bold text-ivs-gray-900 block">IVS JSC Newsroom</span>
+            <span class="text-[11px] font-mono text-ivs-gray-500 block">Recent Articles</span>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@ const years = ['all', '2026', '2025'];
                       {featuredArticle.category}
                     </Badge>
                     <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400">
-                      FEATURED REPORT
+                      FEATURED ARTICLE
                     </span>
                   </div>
 
@@ -260,11 +260,9 @@ const years = ['all', '2026', '2025'];
 
   <script>
     let activeCat = 'all';
-    let activeYear = 'all';
     let searchQuery = '';
 
     const catChips = document.querySelectorAll<HTMLButtonElement>('.cat-chip');
-    const yearButtons = document.querySelectorAll<HTMLButtonElement>('.year-btn');
     const searchInput = document.getElementById('news-search-input') as HTMLInputElement | null;
     const cards = document.querySelectorAll<HTMLElement>('.article-card-wrapper');
     const noArticlesEl = document.getElementById('no-articles');
@@ -275,14 +273,12 @@ const years = ['all', '2026', '2025'];
       let visibleCount = 0;
       cards.forEach((card) => {
         const cat = card.getAttribute('data-category');
-        const year = card.getAttribute('data-year');
         const text = card.getAttribute('data-search') || '';
 
         const matchCat = activeCat === 'all' || cat === activeCat;
-        const matchYear = activeYear === 'all' || year === activeYear;
         const matchSearch = !searchQuery || text.includes(searchQuery);
 
-        if (matchCat && matchYear && matchSearch) {
+        if (matchCat && matchSearch) {
           card.style.display = 'block';
           visibleCount++;
         } else {
@@ -309,19 +305,6 @@ const years = ['all', '2026', '2025'];
       });
     });
 
-    yearButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeYear = btn.getAttribute('data-year') || 'all';
-        yearButtons.forEach((b) => {
-          b.classList.remove('bg-white', 'text-ivs-gray-900', 'shadow-xs', 'font-bold', 'border', 'border-ivs-gray-200');
-          b.classList.add('text-ivs-gray-600');
-        });
-        btn.classList.remove('text-ivs-gray-600');
-        btn.classList.add('bg-white', 'text-ivs-gray-900', 'shadow-xs', 'font-bold', 'border', 'border-ivs-gray-200');
-        filterItems();
-      });
-    });
-
     searchInput?.addEventListener('input', (e) => {
       searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
       filterItems();
@@ -329,11 +312,9 @@ const years = ['all', '2026', '2025'];
 
     resetBtn?.addEventListener('click', () => {
       activeCat = 'all';
-      activeYear = 'all';
       searchQuery = '';
       if (searchInput) searchInput.value = '';
       catChips[0]?.click();
-      yearButtons[0]?.click();
     });
   </script>
 </CorporateLayout>

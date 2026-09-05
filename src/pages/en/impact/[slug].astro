@@ -29,7 +29,7 @@ const { caseStudy } = Astro.props;
 
 const breadcrumbs = [
   { label: 'Home', href: getLocalizedPath('/', lang) },
-  { label: 'Operational Impact', href: getLocalizedPath('/impact', lang) },
+  { label: 'Configured Models', href: getLocalizedPath('/impact', lang) },
   { label: caseStudy.title },
 ];
 
@@ -43,6 +43,7 @@ const otherCaseStudies = caseStudiesData[lang]
 
 const isAcademy = caseStudy.relatedBusinessUnit === 'IVS Academy';
 const isTech = caseStudy.relatedBusinessUnit === 'IVS Tech';
+const isVerified = caseStudy.verificationState === 'verified';
 const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
 
 // WebPage / CaseStudy Structured Data
@@ -126,8 +127,8 @@ const jsonLd = {
            </div>
            <div>
              <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Content State</span>
-             <span class={`font-mono font-semibold uppercase ${caseStudy.verificationState === 'verified' ? 'text-emerald-700' : 'text-ivs-blue-600'}`}>
-               {caseStudy.verificationState === 'verified' ? 'Verified Deployment' : 'Configured Model'}
+             <span class={`font-mono font-semibold uppercase ${isVerified ? 'text-emerald-700' : 'text-ivs-blue-600'}`}>
+               {isVerified ? 'Verified' : 'Configured model'}
              </span>
            </div>
          </div>
@@ -197,13 +198,17 @@ const jsonLd = {
           <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm space-y-4">
             <div class="flex items-center gap-2">
               <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-ivs-gray-100 text-ivs-gray-700">04</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Delivered Solution</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">
+                {isVerified ? 'Verified solution' : 'Reference solution'}
+              </h2>
             </div>
             <p class="text-base text-ivs-gray-700 leading-relaxed">
               {caseStudy.solution}
             </p>
             <div class="pt-4 border-t border-ivs-gray-100">
-              <h3 class="text-sm font-semibold text-ivs-gray-900 mb-2">Implementation Pathway:</h3>
+              <h3 class="text-sm font-semibold text-ivs-gray-900 mb-2">
+                {isVerified ? 'Verified pathway:' : 'Reference workflow:'}
+              </h3>
               <p class="text-sm text-ivs-gray-600 leading-relaxed">
                 {caseStudy.implementation}
               </p>
@@ -214,26 +219,30 @@ const jsonLd = {
           <div class="bg-white p-6 sm:p-8 rounded-lg border border-emerald-100 shadow-sm space-y-4">
             <div class="flex items-center gap-2">
               <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">05</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Qualitative Outcome</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">
+                {isVerified ? 'Verified outcome' : 'Configured model intent'}
+              </h2>
             </div>
-            {caseStudy.verificationState === 'verified' ? (
+            {isVerified ? (
               <p class="text-base text-emerald-950 font-medium leading-relaxed">
                 {caseStudy.outcome}
               </p>
             ) : (
               <p class="text-base text-amber-950 font-medium leading-relaxed">
-                This section is under development and has not reached its final verified state. Please check back later for the complete information.
+                {caseStudy.outcome}
               </p>
             )}
             <div class="p-3 bg-ivs-gray-50 border border-ivs-gray-200 rounded text-xs font-mono text-ivs-gray-600">
-              Factual Integrity Notice: Qualitative results reflect internal operational benchmarks. Numerical throughput assertions remain omitted pending certified external audits.
+              {isVerified
+                ? 'Status: content verified against the available record.'
+                : 'Status: this content describes a reference design and workflow; it does not represent a verified operating result.'}
             </div>
           </div>
 
           <!-- Capabilities Used -->
           <div class="space-y-3">
             <h3 class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold">
-              Core Capabilities Leveraged:
+              Related Capabilities:
             </h3>
             <div class="flex flex-wrap gap-2">
               {caseStudy.capabilities.map((cap) => (
@@ -283,7 +292,9 @@ const jsonLd = {
                   <div class="p-3 bg-ivs-gray-50 rounded border border-ivs-gray-100 space-y-1">
                     <div class="flex items-center justify-between">
                       <h4 class="text-sm font-bold text-ivs-gray-900">{ent.name}</h4>
-                      <span class="text-[10px] font-mono text-ivs-gray-400">{ent.status}</span>
+                      <span class="text-[10px] font-mono text-ivs-gray-400">
+                        {isVerified ? ent.status : 'Configured model'}
+                      </span>
                     </div>
                     <p class="text-xs text-ivs-gray-600 line-clamp-2">{ent.shortDescription}</p>
                     <a
@@ -300,9 +311,9 @@ const jsonLd = {
 
           <!-- Quick Return Action -->
           <div class="p-6 bg-ivs-navy-950 rounded-lg text-white space-y-3 shadow-sm">
-            <h4 class="text-sm font-bold text-white">Explore More Case Studies</h4>
+            <h4 class="text-sm font-bold text-white">Explore More Models</h4>
             <p class="text-xs text-ivs-gray-300 leading-relaxed">
-              Review our documented repository of applied technical solutions and educational operations deployments.
+              Review configured reference models for technical and educational workflows.
             </p>
             <a
               href={getLocalizedPath('/impact', lang)}
@@ -323,7 +334,7 @@ const jsonLd = {
         <div class="flex items-center justify-between mb-8">
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
-              Related Deployments
+              Related Models
             </span>
             <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">Other Applied Case Studies</h2>
           </div>

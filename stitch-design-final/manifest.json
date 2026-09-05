@@ -1,0 +1,24 @@
+{
+  "project": "Sổ Bán Hàng Số / Sổ Kinh Doanh",
+  "version": "1.0",
+  "status": "design-freeze",
+  "source_of_truth": "design.md",
+  "primary_viewport": "390x844",
+  "groups": [
+    "00-design-system",
+    "01-home",
+    "02-sales",
+    "03-inventory",
+    "04-cash-debt",
+    "05-daily-control",
+    "06-alerts",
+    "07-tax-legal",
+    "08-reports",
+    "09-settings",
+    "10-states-edge-cases",
+    "11-responsive",
+    "12-developer-handoff"
+  ],
+  "exported_screen_count": 15,
+  "note": "Missing standalone frames are documented in 12-developer-handoff/screen-inventory.md; they are not fabricated."
+}

@@ -9,10 +9,11 @@ import CTA from '../../components/ui/CTA.astro';
 
 import { articlesData } from '../../data/articles';
 import { getLocalizedPath } from '../../i18n/utils';
+import { getPublishedArticles } from '../../utils/publication';
 import type { Article } from '../../types/content';
 
 export function getStaticPaths() {
-  const articles = articlesData.vi;
+  const articles = getPublishedArticles(articlesData.vi);
   return articles.map((article) => ({
     params: { slug: article.slug },
     props: { article },
@@ -25,6 +26,7 @@ interface Props {
 
 const lang = 'vi';
 const { article } = Astro.props;
+const publishedArticles = getPublishedArticles(articlesData[lang]);
 
 const breadcrumbs = [
   { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
@@ -33,13 +35,13 @@ const breadcrumbs = [
 ];
 
 const related = (article.relatedArticles || [])
-  .map((slug) => articlesData[lang].find((a) => a.slug === slug))
+  .map((slug) => publishedArticles.find((a) => a.slug === slug))
   .filter((a): a is Article => Boolean(a))
   .slice(0, 2);
 
 const otherArticles = related.length > 0
   ? related
-  : articlesData[lang].filter((a) => a.slug !== article.slug).slice(0, 2);
+  : publishedArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
 
 const getBadgeVariant = (category: string) => {
   switch (category) {
@@ -63,14 +65,12 @@ const jsonLd = {
   'description': article.summary,
   'datePublished': article.publishedAt,
   'dateModified': article.updatedAt || article.publishedAt,
-  'author': article.author ? {
-    '@type': 'Person',
-    'name': article.author,
-  } : {
-    '@type': 'Organization',
-    'name': 'IVS JSC',
-    'url': 'https://ivsjsc.com',
-  },
+  ...(article.author ? {
+    'author': {
+      '@type': 'Person',
+      'name': article.author,
+    },
+  } : {}),
   'publisher': {
     '@type': 'Organization',
     'name': 'IVS JSC',
@@ -135,7 +135,7 @@ const jsonLd = {
             </div>
             <div>
               <span class="font-bold text-ivs-gray-900 block">{article.author || 'IVS JSC'}</span>
-              <span class="text-ivs-gray-500 font-mono">Cổng thông tin doanh nghiệp chính thức</span>
+              <span class="text-ivs-gray-500 font-mono">IVS JSC Newsroom</span>
             </div>
           </div>
 
@@ -224,7 +224,7 @@ const jsonLd = {
             <!-- Share Actions Panel -->
             <div class="p-5 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-3 text-xs">
               <span class="font-mono uppercase font-bold text-ivs-gray-500 tracking-wider block">
-                Chia sẻ & Lưu trữ
+                Chia sẻ bài viết
               </span>
               <div class="flex flex-col gap-2">
                 <button
@@ -289,20 +289,20 @@ const jsonLd = {
             </p>
           )}
 
-          <!-- Pull Quote Block -->
+          <!-- Article Summary Block -->
           <div class="my-8 p-6 bg-ivs-gray-50 border-l-4 border-ivs-blue-600 rounded-r-lg space-y-2">
-            <p class="text-base sm:text-lg italic font-medium text-ivs-gray-900 leading-relaxed">
-              &ldquo;Gắn liền lý thuyết với thực tiễn sản xuất phần mềm là con đường ngắn nhất để đào tạo ra những kỹ sư công nghệ sẵn sàng đáp ứng yêu cầu khắt khe của doanh nghiệp.&rdquo;
-            </p>
             <span class="text-xs font-mono text-ivs-gray-500 uppercase block font-semibold">
-              — Thông điệp chuyên môn IVS JSC
+              Tóm tắt bài viết
             </span>
+            <p class="text-base sm:text-lg font-medium text-ivs-gray-900 leading-relaxed">
+              {article.summary}
+            </p>
           </div>
 
-          <!-- Editorial Note -->
+          <!-- Copyright Note -->
           <div class="pt-8 border-t border-ivs-gray-200 text-xs text-ivs-gray-500 font-mono space-y-1">
             <p>Bản quyền nội dung thuộc về Công ty Cổ phần Đầu tư & Phát triển Công nghệ Giáo dục IVS (IVS JSC).</p>
-            <p>Mọi trích dẫn yêu cầu dẫn nguồn chính thức từ cổng thông tin ivsjsc.com.</p>
+            <p>Nguồn bài viết: ivsjsc.com.</p>
           </div>
         </div>
       </div>
