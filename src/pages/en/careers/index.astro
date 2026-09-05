@@ -11,7 +11,7 @@ import { careersData } from '../../../data/careers';
 import { getLocalizedPath } from '../../../i18n/utils';
 
 const lang = 'en';
-const careers = careersData[lang];
+const careers = careersData[lang].filter((career) => !career.isSample && career.applicationStatus === 'open');
 
 const breadcrumbs = [
   { label: 'Home', href: getLocalizedPath('/', lang) },
@@ -309,10 +309,10 @@ const jsonLd = {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold block">
-            PORTAL DIRECTORY & SPECIFICATION MODELS
+            PUBLIC CAREER INFORMATION
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 mt-1">
-            Role Profiles & Expressions of Interest
+            Published Openings
           </h2>
         </div>
       </div>
@@ -323,32 +323,30 @@ const jsonLd = {
         <div class="space-y-1">
           <span class="font-bold block">Public Recruitment Policy Notice:</span>
           <p class="text-amber-800 leading-relaxed">
-            IVS JSC is not conducting broad public recruitment cycles at this time. The profiles presented below represent <strong>internal structural competency models (Sample Roles)</strong> illustrating technical expectations. Interested practitioners may submit an <strong>Expression of Interest</strong> via our official corporate email channel.
+            There are currently no verified public openings published on this website. Official opportunities will appear here when they are approved for public recruitment.
           </p>
         </div>
       </div>
 
-      <!-- Careers List -->
-      <div class="space-y-6">
-        {careers.map((career) => (
-          <CareerCard career={career} lang={lang} />
-        ))}
-      </div>
-
-      <!-- Expression of Interest Box -->
-      <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <h3 class="text-lg sm:text-xl font-bold text-white">Submit an Expression of Interest</h3>
-          <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
-            If you are an experienced software engineer, systems architect, or educational specialist interested in collaborating on future initiatives at IVS Academy or IVS Tech, we welcome your profile.
-          </p>
+      <!-- Careers List: only verified public openings are emitted -->
+      {careers.length > 0 ? (
+        <div class="space-y-6">
+          {careers.map((career) => (
+            <CareerCard career={career} lang={lang} />
+          ))}
         </div>
-        <a
-          href="mailto:contact@ivsjsc.com?subject=Expression%20of%20Interest%20-%20IVS%20JSC"
-          class="px-6 py-3 rounded bg-ivs-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-700 transition-colors shrink-0"
-        >
-          Send Profile via Email &rarr;
-        </a>
+      ) : (
+        <div class="rounded-xl border border-ivs-gray-200 bg-ivs-gray-50 p-8 text-center">
+          <h3 class="text-lg font-bold text-ivs-gray-900">No verified openings are currently published</h3>
+          <p class="mt-2 text-sm text-ivs-gray-600">This page will be updated when IVS JSC has an approved public recruitment opportunity.</p>
+        </div>
+      )
+
+      <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white">
+        <h3 class="text-lg sm:text-xl font-bold text-white">Application channel</h3>
+        <p class="mt-2 text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
+          An application channel will be published with each approved vacancy. IVS JSC does not publish an unverified recruitment mailbox.
+        </p>
       </div>
     </Container>
   </Section>
