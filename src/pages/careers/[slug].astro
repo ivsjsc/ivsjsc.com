@@ -11,7 +11,9 @@ import { getLocalizedPath } from '../../i18n/utils';
 import type { Career } from '../../types/content';
 
 export function getStaticPaths() {
-  const careers = careersData.vi;
+  const careers = careersData.vi.filter(
+    (career) => !career.isSample && career.applicationStatus === 'open'
+  );
   return careers.map((career) => ({
     params: { slug: career.slug },
     props: { career },
@@ -106,7 +108,7 @@ const jsonLd = {
 
         <div class="flex flex-col gap-3 shrink-0">
           <a
-            href="mailto:contact@ivsjsc.com?subject=Trao%20doi%20chuyen%20mon:%20Senior%20Fullstack%20Engineer"
+            href={getLocalizedPath('/contact', lang)}
             class="px-6 py-3 rounded bg-ivs-navy-950 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-600 transition-colors shadow-sm flex items-center justify-center gap-2"
           >
             <span>Gửi hồ sơ quan tâm chuyên môn</span>
@@ -131,7 +133,7 @@ const jsonLd = {
         <div class="space-y-0.5">
           <span class="font-bold">Lưu ý về tính pháp lý và bản quyền tài liệu:</span>
           <p class="text-amber-800 leading-relaxed">
-            Đây là bản mô tả khung năng lực tiêu chuẩn (Sample Role Profile) của IVS JSC phục vụ đối chiếu tiêu chuẩn chuyên môn và định hướng kỹ thuật. Bản mô tả này <strong>không phải thông báo tuyển dụng chính thức có hiệu lực tiếp nhận đơn tự động</strong>. Mọi liên hệ trao đổi chuyên môn vui lòng liên hệ qua hòm thư chính thức: <strong>contact@ivsjsc.com</strong>.
+            Đây là bản mô tả khung năng lực tiêu chuẩn (Sample Role Profile) của IVS JSC phục vụ đối chiếu tiêu chuẩn chuyên môn và định hướng kỹ thuật. Bản mô tả này <strong>không phải thông báo tuyển dụng chính thức có hiệu lực tiếp nhận đơn tự động</strong>. Thông tin liên hệ ứng tuyển chỉ được công bố cùng vị trí tuyển dụng đã được xác minh.
           </p>
         </div>
       </div>
@@ -246,13 +248,13 @@ const jsonLd = {
               </div>
               <div class="flex justify-between py-1.5">
                 <span class="text-ivs-gray-500">Kênh tiếp nhận:</span>
-                <a href="mailto:contact@ivsjsc.com" class="font-bold text-ivs-blue-600 hover:underline">contact@ivsjsc.com</a>
+                <a href={getLocalizedPath('/contact', lang)} class="font-bold text-ivs-blue-600 hover:underline">Trang Liên hệ</a>
               </div>
             </div>
 
             <div class="pt-4 border-t border-ivs-gray-100">
               <a
-                href="mailto:contact@ivsjsc.com?subject=Trao%20doi%20chuyen%20mon"
+                href={getLocalizedPath('/contact', lang)}
                 class="w-full block py-2.5 px-4 text-center rounded bg-ivs-navy-950 text-white text-xs font-semibold hover:bg-ivs-blue-600 transition-colors shadow-xs"
               >
                 Gửi thư trao đổi chuyên môn
