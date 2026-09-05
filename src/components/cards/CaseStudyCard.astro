@@ -15,21 +15,24 @@ const { caseStudy, lang, className = '' } = Astro.props;
 const isAcademy = caseStudy.relatedBusinessUnit === 'IVS Academy';
 const isTech = caseStudy.relatedBusinessUnit === 'IVS Tech';
 const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
+const caseStudyUrl = getLocalizedPath(`/impact/${caseStudy.slug}`, lang);
 ---
 
 <div class={`flex flex-col justify-between bg-white rounded-lg border border-ivs-gray-200 p-6 sm:p-7 transition-all duration-200 hover:shadow-card hover:-translate-y-0.5 group ${className}`}>
   <div>
     <div class="flex items-center justify-between gap-2 mb-3">
       <Badge variant={badgeVariant} size="sm">
-        {caseStudy.sector}
+        {caseStudy.category || caseStudy.sector}
       </Badge>
       <span class="text-xs font-mono text-ivs-gray-400">
-        {caseStudy.publishedDate}
+        {caseStudy.publishedAt || caseStudy.publishedDate}
       </span>
     </div>
 
     <h3 class="text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors mb-3 leading-snug">
-      {caseStudy.title}
+      <a href={caseStudyUrl} class="focus-visible:outline-none">
+        {caseStudy.title}
+      </a>
     </h3>
 
     <p class="text-xs sm:text-sm text-ivs-gray-600 mb-5 leading-relaxed">
@@ -42,7 +45,7 @@ const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
           {lang === 'vi' ? 'Giải pháp chuyển giao:' : 'Delivered Solution:'}
         </span>
         <p class="text-xs text-ivs-gray-700 leading-normal">
-          {caseStudy.solutionDelivered}
+          {caseStudy.solution || caseStudy.solutionDelivered}
         </p>
       </div>
 
@@ -51,7 +54,7 @@ const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
           {lang === 'vi' ? 'Tác động thực tiễn:' : 'Qualitative Outcome:'}
         </span>
         <p class="text-xs text-emerald-900 font-medium leading-normal">
-          {caseStudy.qualitativeOutcome}
+          {caseStudy.outcome || caseStudy.qualitativeOutcome}
         </p>
       </div>
     </div>
@@ -61,14 +64,12 @@ const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
     <span>
       {lang === 'vi' ? 'Đơn vị thực hiện:' : 'Unit:'} <strong class="text-ivs-gray-700 font-medium">{caseStudy.relatedBusinessUnit}</strong>
     </span>
-    {caseStudy.relatedEcosystemSlug && (
-      <a
-        href={getLocalizedPath(`/ecosystem/${caseStudy.relatedEcosystemSlug}`, lang)}
-        class="text-ivs-blue-600 hover:underline font-medium inline-flex items-center gap-1"
-      >
-        <span>{lang === 'vi' ? 'Xem giải pháp' : 'View Entity'}</span>
-        &rarr;
-      </a>
-    )}
+    <a
+      href={caseStudyUrl}
+      class="text-ivs-blue-600 hover:underline font-medium inline-flex items-center gap-1"
+    >
+      <span>{lang === 'vi' ? 'Chi tiết ca điển hình' : 'Case Study'}</span>
+      &rarr;
+    </a>
   </div>
 </div>

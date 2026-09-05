@@ -12,52 +12,386 @@ import { getLocalizedPath } from '../../i18n/utils';
 
 const lang = 'vi';
 const careers = careersData[lang];
+
 const breadcrumbs = [
   { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
-  { label: 'Tuyển dụng' },
+  { label: 'Cơ hội nghề nghiệp' },
 ];
+
+const areasOfWork = [
+  {
+    badge: 'ACADEMY CORE',
+    title: 'Giải pháp Giáo dục & Sư phạm',
+    description: 'Nghiên cứu chương trình đào tạo thực chiến, phương pháp sư phạm dựa trên năng lực và số hóa học liệu.',
+    focus: 'CenterCare • LearningCare • IVS Learn',
+  },
+  {
+    badge: 'TECH CORE',
+    title: 'Kỹ thuật Phần mềm Doanh nghiệp',
+    description: 'Phát triển dịch vụ phân tán, kiến trúc đa người thuê (multi-tenant) và giao diện người dùng hiệu năng cao.',
+    focus: 'API hiệu năng cao • Độ ổn định hạ tầng',
+  },
+  {
+    badge: 'TECH R&D',
+    title: 'Trí tuệ nhân tạo & Tự động hóa',
+    description: 'Ứng dụng mô hình xử lý ngôn ngữ tự nhiên phục vụ cá nhân hóa việc học và đánh giá bài tập.',
+    focus: 'Trợ lý học tập Aivy • Đánh giá tự động',
+  },
+  {
+    badge: 'OPERATIONS',
+    title: 'Vận hành & Quản lý Cơ sở',
+    description: 'Điều phối cơ sở hạ tầng học vụ, đồng bộ sĩ số và quy trình tiếp nhận đối soát cơ sở đào tạo.',
+    focus: 'Quản lý cơ sở • Đảm bảo chất lượng',
+  },
+  {
+    badge: 'STRATEGY',
+    title: 'Phát triển Quan hệ Doanh nghiệp',
+    description: 'Hợp tác chuyển giao giải pháp đào tạo thực tiễn cho doanh nghiệp và kết nối đầu ra học viên.',
+    focus: 'Đối tác doanh nghiệp • Kết nối tuyển dụng',
+  },
+  {
+    badge: 'RESEARCH',
+    title: 'Nghiên cứu & Thực tập sinh Kỹ thuật',
+    description: 'Chương trình thực tập chuyên môn có người hướng dẫn dành cho sinh viên ngành công nghệ thông tin.',
+    focus: 'Thực tập kỹ thuật • Hướng dẫn chuyên sâu',
+  },
+];
+
+const workingPrinciples = [
+  {
+    number: '01',
+    title: 'Tính trung thực và toàn vẹn dữ liệu',
+    description: 'Mọi đánh giá năng lực, học liệu và quyết định kỹ thuật đều phải dựa trên thực chứng. Chúng tôi kiên định loại bỏ các tuyên bố tiếp thị phóng đại.',
+    rule: 'Dữ liệu có thể kiểm chứng',
+  },
+  {
+    number: '02',
+    title: 'Thực thi có tính tiền định',
+    description: 'Mọi kiến trúc phần mềm và kế hoạch vận hành đều được tài liệu hóa chi tiết trước khi bắt đầu thực hiện, hạn chế rủi ro phát sinh trong vận hành.',
+    rule: 'Thiết kế theo đặc tả chuẩn',
+  },
+  {
+    number: '03',
+    title: 'Trách nhiệm đạo đức trong giáo dục',
+    description: 'Sản phẩm của chúng tôi phục vụ trực tiếp người học. Mọi hành vi hệ thống và thuật toán hỗ trợ đều phải đặt sự tiến bộ của học viên làm trung tâm.',
+    rule: 'Lấy người học làm trọng tâm',
+  },
+  {
+    number: '04',
+    title: 'Công nghệ bền vững lâu dài',
+    description: 'Ưu tiên các nền tảng kỹ thuật ổn định, được kiểm chứng thực tế, hướng tới vòng đời duy trì lâu dài thay vì chạy theo xu hướng ngắn hạn.',
+    rule: 'Kiến trúc bền vững',
+  },
+];
+
+const recruitmentStages = [
+  {
+    step: '01',
+    stage: 'GIAI ĐOẠN I',
+    title: 'Tiếp nhận hồ sơ quan tâm',
+    desc: 'Xem xét sơ yếu lý lịch, sản phẩm/đồ án kỹ thuật đã thực hiện và văn bằng chuyên môn hợp lệ.',
+    sla: 'Phản hồi trong 3 ngày làm việc',
+  },
+  {
+    step: '02',
+    stage: 'GIAI ĐOẠN II',
+    title: 'Đánh giá năng lực chuyên môn',
+    desc: 'Bài tập kỹ thuật thực tế hoặc trao đổi chuyên sâu về phương pháp luận giảng dạy.',
+    sla: 'Hoàn thành trong 5 ngày làm việc',
+  },
+  {
+    step: '03',
+    stage: 'GIAI ĐOẠN III',
+    title: 'Phỏng vấn kỹ thuật chuyên sâu',
+    desc: 'Trao đổi trực tiếp với ban chuyên môn về kiến trúc, tư duy xử lý tình huống và chuẩn mực làm việc.',
+    sla: 'Thời lượng 60 phút',
+  },
+  {
+    step: '04',
+    stage: 'GIAI ĐOẠN IV',
+    title: 'Thống nhất & Tiếp nhận',
+    desc: 'Trao đổi rõ ràng về đãi ngộ, quy chế làm việc, lộ trình phát triển và hoàn tất thủ tục hợp đồng.',
+    sla: 'Thông báo trong 2 ngày làm việc',
+  },
+];
+
+// MANDATORY: Absolutely NO JobPosting schema.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  'name': 'Cơ hội nghề nghiệp — IVS JSC',
+  'description': 'Môi trường làm việc, nguyên tắc hoạt động và quy trình tiếp nhận hồ sơ tại IVS JSC.',
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'IVS JSC',
+    'url': 'https://ivsjsc.com',
+  },
+};
 ---
 
 <CorporateLayout
-  title="Cơ hội nghề nghiệp — IVS JSC"
-  description="Khám phá các vị trí tuyển dụng chuyên môn tại IVS JSC, IVS Academy và IVS Tech. Môi trường kỹ thuật thực nghiệm và phát triển bền vững."
+  title="Cơ hội nghề nghiệp & Môi trường làm việc — IVS JSC"
+  description="Khám phá môi trường làm việc kết hợp giữa giáo dục thực nghiệm và kỹ thuật phần mềm tại IVS JSC, IVS Academy và IVS Tech."
   lang={lang}
   breadcrumbs={breadcrumbs}
+  structuredData={jsonLd}
 >
+  <!-- Top Meta Ledger Bar -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
-    <Container className="py-4">
-      <Breadcrumb items={breadcrumbs} />
+    <Container className="py-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <Breadcrumb items={breadcrumbs} />
+        <div class="flex items-center gap-2 text-xs font-mono text-ivs-gray-500">
+          <span class="inline-block w-2 h-2 rounded-full bg-ivs-blue-600"></span>
+          <span>QUẢN TRỊ NHÂN SỰ MINH BẠCH</span>
+          <span class="text-ivs-gray-300">•</span>
+          <span>ĐƠN VỊ: IVS TECH & IVS ACADEMY</span>
+        </div>
+      </div>
     </Container>
   </div>
 
-  <Section variant="white" className="py-12 sm:py-16">
+  <!-- Hero Section -->
+  <Section variant="white" className="py-12 sm:py-20 border-b border-ivs-gray-100">
     <Container>
-      <div class="max-w-3xl mb-12">
-        <Badge variant="blue" size="md">12 // CƠ HỘI NGHỀ NGHIỆP</Badge>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
-          Cùng IVS xây dựng các hệ thống giáo dục & công nghệ thực tiễn
-        </h1>
-        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
-          Chúng tôi tìm kiếm những chuyên gia có tinh thần trách nhiệm cao, đam mê giải quyết các thách thức kỹ thuật và sư phạm phức tạp.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-6">
+          <Badge variant="blue" size="md">12 // MÔI TRƯỜNG NGHỀ NGHIỆP</Badge>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Cùng kiến tạo nền tảng tại <span class="text-ivs-blue-600">IVS JSC</span>
+          </h1>
+          <p class="text-base sm:text-lg text-ivs-gray-600 max-w-3xl leading-relaxed">
+            Chúng tôi quy tụ các kỹ sư công nghệ tận tâm và chuyên gia phát triển chương trình đào tạo cùng chung tầm nhìn: xây dựng những giải pháp số thiết thực, kết nối chặt chẽ giữa học thuật và môi trường sản xuất thực tế.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a
+              href="#open-roles-registry"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded bg-ivs-navy-950 text-white text-sm font-semibold hover:bg-ivs-blue-600 transition-colors shadow-sm"
+            >
+              <span>Xem danh mục vị trí</span>
+              <span>&darr;</span>
+            </a>
+            <a
+              href="#recruitment-process"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded bg-ivs-gray-100 text-ivs-gray-800 text-sm font-semibold hover:bg-ivs-gray-200 transition-colors"
+            >
+              <span>Quy trình tuyển dụng</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-ivs-gray-50 border border-ivs-gray-200 p-6 rounded-lg space-y-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold block">
+            Nguyên tắc tiếp nhận nhân sự
+          </span>
+          <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+            Mọi vị trí tại IVS JSC đều gắn liền với kế hoạch phát triển thực chất. Chúng tôi không đăng tải tin tuyển dụng ảo và luôn phản hồi minh bạch tới các ứng viên gửi hồ sơ quan tâm.
+          </p>
+          <div class="pt-2 border-t border-ivs-gray-200 text-xs font-mono text-ivs-blue-600 font-semibold">
+            IVS ACADEMY • IVS TECH
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 1: Why IVS -->
+  <Section variant="gray" className="py-16 sm:py-20 border-b border-ivs-gray-200">
+    <Container>
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">GIÁ TRỊ CỐT LÕI</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Tại sao đồng hành cùng IVS JSC</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600 leading-relaxed">
+          Chúng tôi xây dựng môi trường làm việc nghiêm túc về kỹ thuật và nhân văn trong cách tiếp cận giáo dục.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {careers.map((career) => (
-          <CareerCard career={career} lang={lang} />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">KỸ THUẬT CHUẨN MỰC</span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Kỷ luật công nghệ thực tế</h3>
+            <p class="text-sm text-ivs-gray-600 leading-relaxed">
+              Các kỹ sư tại IVS Tech làm việc với kiến trúc phần mềm sạch, hệ thống cơ sở dữ liệu có cấu trúc và quy trình triển khai tự động, loại bỏ các giải pháp chắp vá ngắn hạn.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-ivs-blue-600 font-bold block">• Chú trọng chất lượng mã nguồn</span>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">TÁC ĐỘNG GIÁO DỤC</span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Tác động trực tiếp đến người học</h3>
+            <p class="text-sm text-ivs-gray-600 leading-relaxed">
+              Các sản phẩm và chương trình giảng dạy của IVS Academy đồng hành trực tiếp cùng sự tiến bộ của hàng trăm học viên mỗi khóa, tạo giá trị nghề nghiệp thực chứng.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-emerald-700 font-bold block">• Đào tạo gắn liền kết quả đầu ra</span>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">GIAO THOA CHUYÊN MÔN</span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Cộng tác đa chuyên ngành</h3>
+            <p class="text-sm text-ivs-gray-600 leading-relaxed">
+              Kỹ sư phần mềm làm việc chặt chẽ cùng các chuyên viên sư phạm, đảm bảo tính năng kỹ thuật luôn bám sát nhu cầu sử dụng thực tế trong lớp học.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-ivs-navy-950 font-bold block">• Hội tụ Công nghệ & Sư phạm</span>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 2: Areas of Work -->
+  <Section variant="white" className="py-16 sm:py-20 border-b border-ivs-gray-100">
+    <Container>
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">LĨNH VỰC HOẠT ĐỘNG</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Các mảng chuyên môn tại IVS</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600">
+          Khám phá các chuyên ngành chính đóng vai trò nòng cốt trong sự phát triển của hệ sinh thái.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {areasOfWork.map((area) => (
+          <div class="p-6 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-3 hover:shadow-xs transition-shadow">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-ivs-gray-200 text-ivs-gray-700">
+              {area.badge}
+            </span>
+            <h3 class="text-base font-bold text-ivs-gray-900 pt-1">{area.title}</h3>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+              {area.description}
+            </p>
+            <div class="text-xs font-mono text-ivs-gray-400 pt-2 border-t border-ivs-gray-200">
+              {area.focus}
+            </div>
+          </div>
         ))}
       </div>
     </Container>
   </Section>
 
-  <Section variant="white" className="pt-0">
+  <!-- Section 3: Working Principles -->
+  <Section variant="gray" className="py-16 sm:py-20 border-b border-ivs-gray-200">
     <Container>
-      <CTA
-        lang={lang}
-        title="Quan tâm đến các cơ hội hợp tác khác?"
-        description="Gửi hồ sơ năng lực của bạn tới ban nhân sự để được kết nối khi có vị trí phù hợp."
-        primaryActionText="Liên hệ tuyển dụng"
-      />
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">NGUYÊN TẮC HOẠT ĐỘNG</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Nguyên tắc làm việc chuẩn mực</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600">
+          Những giá trị cốt lõi định hướng mọi quyết định chuyên môn và cộng tác trong nội bộ IVS JSC.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {workingPrinciples.map((p) => (
+          <div class="bg-white p-6 rounded-lg border border-ivs-gray-200 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-xl font-mono font-bold text-ivs-blue-600">{p.number}</span>
+              <h3 class="text-base font-bold text-ivs-gray-900">{p.title}</h3>
+              <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+                {p.description}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-ivs-gray-100 text-[11px] font-mono text-ivs-gray-500 uppercase font-semibold">
+              {p.rule}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 4: Open Roles & Expression of Interest -->
+  <Section variant="white" className="py-16 sm:py-20" id="open-roles-registry">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold block">
+            THÔNG TIN TUYỂN DỤNG & VỊ TRÍ MẪU
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 mt-1">
+            Danh mục vị trí & Tiếp nhận hồ sơ
+          </h2>
+        </div>
+      </div>
+
+      <!-- Compliance Notice Banner -->
+      <div class="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+        <span class="font-bold text-base">&#9888;</span>
+        <div class="space-y-1">
+          <span class="font-bold block">Thông báo về tình trạng tuyển dụng công khai:</span>
+          <p class="text-amber-800 leading-relaxed">
+            Hiện tại, IVS JSC không mở đợt tuyển dụng công khai quy mô lớn. Các bản mô tả vị trí dưới đây là <strong>khung năng lực tham khảo (Sample Roles)</strong> nhằm mục đích mô tả cấu trúc nhân sự kỹ thuật. Ứng viên có nguyện vọng hợp tác có thể gửi <strong>hồ sơ quan tâm (Expression of Interest)</strong> về địa chỉ thư chính thức của công ty.
+          </p>
+        </div>
+      </div>
+
+      <!-- Careers List -->
+      <div class="space-y-6">
+        {careers.map((career) => (
+          <CareerCard career={career} lang={lang} />
+        ))}
+      </div>
+
+      <!-- Expression of Interest Box -->
+      <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-lg sm:text-xl font-bold text-white">Gửi hồ sơ bày tỏ quan tâm (Expression of Interest)</h3>
+          <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
+            Nếu bạn là kỹ sư giàu kinh nghiệm hoặc chuyên gia sư phạm muốn đồng hành cùng các dự án tại IVS Academy / IVS Tech, vui lòng gửi CV và hồ sơ năng lực về ban tuyển dụng.
+          </p>
+        </div>
+        <a
+          href="mailto:contact@ivsjsc.com?subject=Ho%20so%20quan%20tam%20hop%20tac%20-%20IVS%20JSC"
+          class="px-6 py-3 rounded bg-ivs-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-700 transition-colors shrink-0"
+        >
+          Gửi hồ sơ qua email &rarr;
+        </a>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 5: Recruitment Process -->
+  <Section variant="gray" className="py-16 sm:py-20 border-t border-ivs-gray-200" id="recruitment-process">
+    <Container>
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">QUY TRÌNH TIẾP NHẬN</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Quy trình đánh giá & Tiếp nhận</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600">
+          Quy trình tiếp nhận nhân sự rõ ràng, tôn trọng thời gian của ứng viên và tập trung vào năng lực thực chất.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {recruitmentStages.map((stage) => (
+          <div class="bg-white p-6 rounded-lg border border-ivs-gray-200 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-ivs-navy-950 text-white font-mono font-bold flex items-center justify-center text-xs">
+                  {stage.step}
+                </span>
+                <span class="text-[11px] font-mono text-ivs-gray-400 font-semibold">{stage.stage}</span>
+              </div>
+              <h3 class="text-base font-bold text-ivs-gray-900 pt-1">{stage.title}</h3>
+              <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+                {stage.desc}
+              </p>
+            </div>
+            <div class="p-2 bg-ivs-gray-50 border border-ivs-gray-100 rounded text-[11px] font-mono text-ivs-gray-600">
+              {stage.sla}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Bottom CTA -->
+  <Section variant="white" className="py-12 border-t border-ivs-gray-100">
+    <Container>
+      <CTA lang={lang} />
     </Container>
   </Section>
 </CorporateLayout>

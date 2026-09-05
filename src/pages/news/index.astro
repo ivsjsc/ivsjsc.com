@@ -12,47 +12,345 @@ import { getLocalizedPath } from '../../i18n/utils';
 
 const lang = 'vi';
 const articles = articlesData[lang];
+
 const breadcrumbs = [
   { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
-  { label: 'Tin tức' },
+  { label: 'Trung tâm tin tức' },
 ];
+
+const featuredArticle = articles.find((a) => a.featured) || articles[0];
+
+const categories = [
+  { id: 'all', label: 'Tất cả' },
+  { id: 'Corporate', label: 'Doanh nghiệp' },
+  { id: 'Education', label: 'Giáo dục' },
+  { id: 'Technology', label: 'Công nghệ' },
+  { id: 'Research', label: 'Nghiên cứu' },
+  { id: 'Product Updates', label: 'Cập nhật sản phẩm' },
+  { id: 'Community', label: 'Cộng đồng' },
+];
+
+const years = ['all', '2026', '2025'];
 ---
 
 <CorporateLayout
-  title="Tin tức & Góc nhìn chuyên môn — IVS JSC"
-  description="Cập nhật thông tin chiến lược doanh nghiệp, góc nhìn chuyên môn về giáo dục công nghệ và phân tích kỹ thuật số."
+  title="Trung tâm tin tức & Thông cáo — IVS JSC"
+  description="Các thông báo chính thức, bài viết phân tích chuyên sâu và tin tức hoạt động từ hệ sinh thái IVS JSC, IVS Academy và IVS Tech."
   lang={lang}
   breadcrumbs={breadcrumbs}
 >
+  <!-- Top Meta Ledger Bar -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
-    <Container className="py-4">
-      <Breadcrumb items={breadcrumbs} />
+    <Container className="py-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <Breadcrumb items={breadcrumbs} />
+        <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-ivs-gray-500">
+          <span class="inline-block w-2 h-2 rounded-full bg-ivs-blue-600"></span>
+          <span>KHO LƯU TRỮ CÔNG BỐ CHÍNH THỨC</span>
+          <span class="text-ivs-gray-300">•</span>
+          <span>{articles.length} BÀI XUẤT BẢN</span>
+        </div>
+      </div>
     </Container>
   </div>
 
-  <Section variant="white" className="py-12 sm:py-16">
+  <!-- Hero Header Section -->
+  <Section variant="white" className="py-12 sm:py-16 border-b border-ivs-gray-100">
     <Container>
-      <div class="max-w-3xl mb-12">
-        <Badge variant="blue" size="md">10 // TRUYỀN THÔNG & PHÂN TÍCH</Badge>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
-          Thông tin tập đoàn & Góc nhìn kỹ thuật số
-        </h1>
-        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
-          Tổng hợp các hoạt động, thông cáo báo chí và bài viết chuyên đề từ ban điều hành cùng đội ngũ chuyên gia của IVS JSC.
-        </p>
-      </div>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 bg-ivs-gray-100 text-ivs-gray-700 px-3 py-1 rounded text-xs font-mono uppercase mb-4 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-ivs-blue-600"></span>
+            Kênh thông tin chính thức // IVS JSC
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Tin tức & Thông cáo báo chí
+          </h1>
+          <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed mt-4">
+            Cập nhật các định hướng chiến lược, phân tích kỹ thuật và thông tin vận hành từ IVS JSC cùng các đơn vị trực thuộc IVS Academy và IVS Tech.
+          </p>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {articles.map((article) => (
-          <ArticleCard article={article} lang={lang} />
-        ))}
+        <div class="bg-ivs-gray-50 border border-ivs-gray-200 p-4 rounded-lg flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded bg-ivs-navy-950 text-white flex items-center justify-center font-mono text-sm font-bold">
+            10
+          </div>
+          <div class="space-y-0.5">
+            <span class="text-xs font-bold text-ivs-gray-900 block">Ban Biên tập IVS JSC</span>
+            <span class="text-[11px] font-mono text-ivs-gray-500 block">Xuất bản định kỳ</span>
+          </div>
+        </div>
       </div>
     </Container>
   </Section>
 
-  <Section variant="white" className="pt-0">
+  <!-- Filter & Search Bar -->
+  <Section variant="white" className="py-6 border-b border-ivs-gray-200">
+    <Container>
+      <div class="space-y-4">
+        <!-- Search input and year filter -->
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1">
+            <input
+              type="search"
+              id="news-search-input"
+              placeholder="Tìm kiếm bài viết theo tiêu đề hoặc nội dung tóm tắt..."
+              class="w-full pl-10 pr-4 py-2.5 bg-ivs-gray-50 border border-ivs-gray-200 rounded-lg text-sm text-ivs-gray-900 placeholder:text-ivs-gray-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-ivs-blue-600 focus:border-ivs-blue-600 transition-all"
+            />
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-ivs-gray-400 text-sm">&#128269;</span>
+          </div>
+
+          <!-- Year Archive Buttons -->
+          <div class="flex items-center gap-1.5 bg-ivs-gray-50 p-1 rounded-lg border border-ivs-gray-200 shrink-0">
+            <span class="text-[11px] font-mono uppercase px-2 font-bold text-ivs-gray-500">Năm:</span>
+            {years.map((yr, idx) => (
+              <button
+                type="button"
+                class={`year-btn px-3 py-1 rounded text-xs font-mono transition-all ${
+                  idx === 0
+                    ? 'bg-white text-ivs-gray-900 shadow-xs font-bold border border-ivs-gray-200'
+                    : 'text-ivs-gray-600 hover:text-ivs-gray-900'
+                }`}
+                data-year={yr}
+              >
+                {yr === 'all' ? 'Tất cả' : yr}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Category Horizontal Taxonomy Scroll -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" id="cat-container">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`cat-chip shrink-0 px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                idx === 0
+                  ? 'bg-ivs-navy-950 text-white shadow-xs'
+                  : 'bg-ivs-gray-100 text-ivs-gray-700 hover:bg-ivs-gray-200'
+              }`}
+              data-category={cat.id}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- News Content Section -->
+  <Section variant="gray" className="py-12 sm:py-16">
+    <Container>
+      <!-- Featured Story (Asymmetric Anchor) -->
+      {featuredArticle && (
+        <div class="mb-12" id="featured-story-block">
+          <div class="bg-white rounded-xl border border-ivs-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <div class="lg:col-span-7 bg-ivs-navy-950 p-8 sm:p-12 text-white flex flex-col justify-between space-y-6">
+                <div>
+                  <div class="flex items-center gap-2 mb-4">
+                    <Badge variant="blue" size="sm">
+                      {featuredArticle.category}
+                    </Badge>
+                    <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400">
+                      TIÊU ĐIỂM XUẤT BẢN
+                    </span>
+                  </div>
+
+                  <h2 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-ivs-blue-300 transition-colors leading-tight">
+                    <a href={getLocalizedPath(`/news/${featuredArticle.slug}`, lang)}>
+                      {featuredArticle.title}
+                    </a>
+                  </h2>
+
+                  <p class="text-sm sm:text-base text-ivs-gray-300 mt-4 leading-relaxed line-clamp-3">
+                    {featuredArticle.summary}
+                  </p>
+                </div>
+
+                <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ivs-gray-400">
+                  <div class="flex items-center gap-2">
+                    <span class="text-white font-semibold">{featuredArticle.author}</span>
+                    <span>•</span>
+                    <span>{featuredArticle.publishedAt}</span>
+                  </div>
+                  <a
+                    href={getLocalizedPath(`/news/${featuredArticle.slug}`, lang)}
+                    class="text-ivs-blue-400 hover:text-white font-semibold inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>Đọc bài viết</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bg-ivs-gray-100 p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-ivs-gray-200">
+                <div class="space-y-4">
+                  <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold block">
+                    Thông tin tài liệu lưu trữ
+                  </span>
+                  <div class="space-y-2 text-xs font-mono text-ivs-gray-600">
+                    <div class="flex justify-between py-1 border-b border-ivs-gray-200">
+                      <span>MÃ BÀI:</span>
+                      <span class="font-bold text-ivs-gray-900">{featuredArticle.id}</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-ivs-gray-200">
+                      <span>CHỦ ĐỀ:</span>
+                      <span class="font-bold text-ivs-gray-900">{featuredArticle.category}</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-ivs-gray-200">
+                      <span>THỜI LƯỢNG ĐỌC:</span>
+                      <span class="font-bold text-ivs-gray-900">{featuredArticle.readingTimeMinutes} phút</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                      <span>TÌNH TRẠNG:</span>
+                      <span class="font-bold text-emerald-700 uppercase">Lưu trữ chính thức</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-6 text-xs text-ivs-gray-500">
+                  Bài viết được lưu trữ trong cơ sở dữ liệu công bố công khai của IVS JSC.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- Recent Articles Section Header -->
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
+            Kho bài viết
+          </span>
+          <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">Các bài viết mới nhất</h2>
+        </div>
+        <span class="text-xs font-mono text-ivs-gray-500">
+          TỔNG SỐ: <span id="article-count" class="font-bold text-ivs-gray-900">{articles.length}</span> BÀI
+        </span>
+      </div>
+
+      <!-- Articles Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="article-grid">
+        {articles.map((article) => (
+          <div
+            class="article-card-wrapper"
+            data-category={article.category}
+            data-year={article.publishedAt.slice(0, 4)}
+            data-search={`${article.title.toLowerCase()} ${article.summary.toLowerCase()}`}
+          >
+            <ArticleCard article={article} lang={lang} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty state if search finds nothing -->
+      <div id="no-articles" class="hidden py-16 text-center bg-white rounded-lg border border-ivs-gray-200 p-8 my-8">
+        <p class="text-base text-ivs-gray-600 font-medium">Không tìm thấy bài viết nào phù hợp với điều kiện tìm kiếm.</p>
+        <button
+          type="button"
+          id="reset-filters-btn"
+          class="mt-4 px-4 py-2 bg-ivs-navy-950 text-white rounded text-xs font-semibold hover:bg-ivs-blue-600 transition-colors"
+        >
+          Đặt lại bộ lọc
+        </button>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="mt-12 pt-6 border-t border-ivs-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ivs-gray-500">
+        <div>Trang 1 / 1 • Lưu trữ xuất bản IVS JSC</div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 bg-ivs-navy-950 text-white rounded font-bold">1</span>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Bottom CTA -->
+  <Section variant="white" className="py-12 border-t border-ivs-gray-100">
     <Container>
       <CTA lang={lang} />
     </Container>
   </Section>
+
+  <script>
+    let activeCat = 'all';
+    let activeYear = 'all';
+    let searchQuery = '';
+
+    const catChips = document.querySelectorAll<HTMLButtonElement>('.cat-chip');
+    const yearButtons = document.querySelectorAll<HTMLButtonElement>('.year-btn');
+    const searchInput = document.getElementById('news-search-input') as HTMLInputElement | null;
+    const cards = document.querySelectorAll<HTMLElement>('.article-card-wrapper');
+    const noArticlesEl = document.getElementById('no-articles');
+    const countEl = document.getElementById('article-count');
+    const resetBtn = document.getElementById('reset-filters-btn');
+
+    function filterItems() {
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const year = card.getAttribute('data-year');
+        const text = card.getAttribute('data-search') || '';
+
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchYear = activeYear === 'all' || year === activeYear;
+        const matchSearch = !searchQuery || text.includes(searchQuery);
+
+        if (matchCat && matchYear && matchSearch) {
+          card.style.display = 'block';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (countEl) countEl.textContent = visibleCount.toString();
+      if (noArticlesEl) {
+        noArticlesEl.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    catChips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-category') || 'all';
+        catChips.forEach((b) => {
+          b.classList.remove('bg-ivs-navy-950', 'text-white', 'shadow-xs');
+          b.classList.add('bg-ivs-gray-100', 'text-ivs-gray-700');
+        });
+        btn.classList.remove('bg-ivs-gray-100', 'text-ivs-gray-700');
+        btn.classList.add('bg-ivs-navy-950', 'text-white', 'shadow-xs');
+        filterItems();
+      });
+    });
+
+    yearButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeYear = btn.getAttribute('data-year') || 'all';
+        yearButtons.forEach((b) => {
+          b.classList.remove('bg-white', 'text-ivs-gray-900', 'shadow-xs', 'font-bold', 'border', 'border-ivs-gray-200');
+          b.classList.add('text-ivs-gray-600');
+        });
+        btn.classList.remove('text-ivs-gray-600');
+        btn.classList.add('bg-white', 'text-ivs-gray-900', 'shadow-xs', 'font-bold', 'border', 'border-ivs-gray-200');
+        filterItems();
+      });
+    });
+
+    searchInput?.addEventListener('input', (e) => {
+      searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
+      filterItems();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activeCat = 'all';
+      activeYear = 'all';
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      catChips[0]?.click();
+      yearButtons[0]?.click();
+    });
+  </script>
 </CorporateLayout>

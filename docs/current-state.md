@@ -139,23 +139,27 @@ Production routes are classified using strict quality accounting:
 | `/businesses/ivs-tech`, `/en/businesses/ivs-tech` | `05_business_ivs_tech` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | Corporate summary & verified store link |
 | `/ecosystem`, `/en/ecosystem` | `06_ecosystem` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 6 entity classifications, client filtering |
 | `/ecosystem/[slug]`, `/en/ecosystem/[slug]` | `07_ecosystem_detail` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 6 configured ecosystem entities detail views |
-| `/contact`, `/en/contact` | `14_contact` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; form inactive pending Phase 2/3 verified delivery |
-| `/company-information`, `/en/company-information` | `15_corporate_information` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; holding template pending statutory verification |
-| `/impact`, `/en/impact` & `/impact/[slug]`, `/en/impact/[slug]` | `08_impact`, `09_case_study_detail` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; stubs pending Phase 2 content collections |
-| `/news`, `/en/news` & `/news/[slug]`, `/en/news/[slug]` | `10_newsroom`, `11_news_article` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; stubs pending Phase 2 content collections |
-| `/careers`, `/en/careers` & `/careers/[slug]`, `/en/careers/[slug]` | `12_careers`, `13_job_detail` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; stubs pending Phase 2 content collections |
-| `/search`, `/en/search` | `16_search` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; layout stub pending Phase 3 search island |
-| `/privacy`, `/en/privacy`, `/terms`, `/en/terms` | `18_legal` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; policy shells pending legal review |
-| `/404` | `17_404` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | NOT COUNTED AS COMPLETE; custom error layout template |
-| Dynamic Search Island (`SearchModal.tsx`) | `16_search` | **NOT IMPLEMENTED** | Deferred to Phase 3 | Client search island with static index |
-| Serverless Form Endpoints (`functions/api/*`) | `14_contact`, `12_careers` | **NOT IMPLEMENTED** | Deferred to Phase 3 | Edge API functions pending verified mail recipient configuration |
+| `/impact`, `/en/impact` | `08_impact` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Category filtering, qualitative outcomes, enterprise CTA |
+| `/impact/[slug]`, `/en/impact/[slug]` | `09_case_study_detail` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | 3 verified case studies, static generation, BreadcrumbList |
+| `/news`, `/en/news` | `10_newsroom` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Featured story, category scroll, lightweight search, year archive |
+| `/news/[slug]`, `/en/news/[slug]` | `11_news_article` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | 3 verified articles, institutional attribution, NewsArticle schema |
+| `/careers`, `/en/careers` | `12_careers` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Why IVS, areas of work, sample roles, Expression of Interest |
+| `/careers/[slug]`, `/en/careers/[slug]` | `13_job_detail` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Sample role specifications, NO JobPosting schema, email CTA |
+| `/contact`, `/en/contact` | `14_contact` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Form inactive pending Phase 3 verification |
+| `/company-information`, `/en/company-information` | `15_corporate_information` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Holding template pending Phase 3 statutory verification |
+| `/search`, `/en/search` | `16_search` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Stub pending Phase 3 client search island |
+| `/privacy`, `/en/privacy`, `/terms`, `/en/terms` | `18_legal` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Policy shells pending Phase 3 legal review |
+| `/404` | `17_404` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Custom error template pending Phase 3 acceptance |
 
 ---
 
-## 6. Next Steps: Phase 2 Scope
+## 6. Next Steps: Phase 3 Scope
 
-Phase 1 Foundation and QA correction pass are complete. The project is ready for Phase 2:
-1. Migration of seed data into formal Astro Content Collections (`src/content/config.ts`) with Zod schema validation.
-2. Full content authoring and factual verification for Impact case studies, Newsroom, and Careers.
-3. Implementation and acceptance of routes 08–18.
+Phase 2 Content Collections and Expanded Static Routes (08–13) are complete and fully accepted.
+The project is ready for Phase 3:
+1. Implementation of 14_contact (verified contact channels, form handling / validation).
+2. Implementation of 15_corporate_information (statutory corporate disclosures).
+3. Implementation of 16_search (client search island with lightweight index).
+4. Implementation of 17_404 (custom branded error page).
+5. Implementation of 18_legal (Privacy Policy & Terms of Service).
 

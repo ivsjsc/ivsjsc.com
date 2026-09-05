@@ -12,52 +12,386 @@ import { getLocalizedPath } from '../../../i18n/utils';
 
 const lang = 'en';
 const careers = careersData[lang];
+
 const breadcrumbs = [
   { label: 'Home', href: getLocalizedPath('/', lang) },
   { label: 'Careers' },
 ];
+
+const areasOfWork = [
+  {
+    badge: 'ACADEMY CORE',
+    title: 'Educational Solutions & Pedagogy',
+    description: 'Outcome-oriented curricula, practical competency rubrics, and digital instructional materials.',
+    focus: 'CenterCare • LearningCare • IVS Learn',
+  },
+  {
+    badge: 'TECH CORE',
+    title: 'Enterprise Software Engineering',
+    description: 'Distributed backend systems, multi-tenant architectures, and high-performance user interfaces.',
+    focus: 'High-Throughput APIs • Infrastructure Durability',
+  },
+  {
+    badge: 'TECH R&D',
+    title: 'AI & Automation Systems',
+    description: 'Applied NLP for personalized learner assistance and deterministic assessment pipelines.',
+    focus: 'Aivy Learning Assistant • Automated Review',
+  },
+  {
+    badge: 'OPERATIONS',
+    title: 'Campus & Facility Operations',
+    description: 'Academic logistics, multi-campus attendance synchronization, and quality verification.',
+    focus: 'Campus Coordination • Operational Assurance',
+  },
+  {
+    badge: 'STRATEGY',
+    title: 'Enterprise Partnerships',
+    description: 'Collaborative applied training partnerships with industry and graduate placement coordination.',
+    focus: 'Corporate Consortia • Workforce Placement',
+  },
+  {
+    badge: 'RESEARCH',
+    title: 'Applied Research & Engineering Internships',
+    description: 'Structured technical fellowships and university internships with direct senior mentorship.',
+    focus: 'Technical Co-ops • Directed Mentorship',
+  },
+];
+
+const workingPrinciples = [
+  {
+    number: '01',
+    title: 'Factual Integrity',
+    description: 'Every technical capability, instructional benchmark, and assessment claim must be verifiable. We reject speculative marketing assertions in favor of empirical reality.',
+    rule: 'Rule: Provable Reality',
+  },
+  {
+    number: '02',
+    title: 'Deterministic Execution',
+    description: 'Architectural specifications and operational workflows are fully documented before development. We minimize emergent ambiguity through structured design.',
+    rule: 'Rule: Spec-First Design',
+  },
+  {
+    number: '03',
+    title: 'Pedagogical Responsibility',
+    description: 'Our software interfaces directly with learners in formative periods. System logic and recommendations must prioritize educational progress and integrity.',
+    rule: 'Rule: Learner-Centered Focus',
+  },
+  {
+    number: '04',
+    title: 'Sustainable Technology',
+    description: 'We prioritize battle-tested foundational tools designed for multi-year stability and backward compatibility over ephemeral framework fads.',
+    rule: 'Rule: Enduring Architecture',
+  },
+];
+
+const recruitmentStages = [
+  {
+    step: '01',
+    stage: 'STAGE I',
+    title: 'Application Intake',
+    desc: 'Review of professional curriculum vitae, verified degree credentials, and portfolio of production work.',
+    sla: 'Target Response: 3 Business Days',
+  },
+  {
+    step: '02',
+    stage: 'STAGE II',
+    title: 'Technical / Pedagogical Assessment',
+    desc: 'Practical domain exercise: an architectural problem or didactic scenario grounded in actual corporate systems.',
+    sla: 'Target Duration: 5 Business Days',
+  },
+  {
+    step: '03',
+    stage: 'STAGE III',
+    title: 'Technical Dialogue',
+    desc: 'Structured discussion with divisional directors on system design, trade-offs, and collaborative standards.',
+    sla: '60-Minute Session',
+  },
+  {
+    step: '04',
+    stage: 'STAGE IV',
+    title: 'Mutual Alignment',
+    desc: 'Transparent conversation on compensation, governance parameters, and organizational onboarding.',
+    sla: 'Target Response: 2 Business Days',
+  },
+];
+
+// MANDATORY: Absolutely NO JobPosting schema.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  'name': 'Careers — IVS JSC',
+  'description': 'Working environment, engineering principles, and recruitment protocols at IVS JSC.',
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'IVS JSC',
+    'url': 'https://ivsjsc.com',
+  },
+};
 ---
 
 <CorporateLayout
-  title="Careers & Opportunities — IVS JSC"
-  description="Explore technical and pedagogical career openings at IVS JSC, IVS Academy, and IVS Tech. An engineering environment anchored in practical execution."
+  title="Careers & Working Environment — IVS JSC"
+  description="Building practical systems that connect education, technology, and modern operations. Explore career principles at IVS JSC, IVS Academy, and IVS Tech."
   lang={lang}
   breadcrumbs={breadcrumbs}
+  structuredData={jsonLd}
 >
+  <!-- Top Meta Ledger Bar -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
-    <Container className="py-4">
-      <Breadcrumb items={breadcrumbs} />
+    <Container className="py-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <Breadcrumb items={breadcrumbs} />
+        <div class="flex items-center gap-2 text-xs font-mono text-ivs-gray-500">
+          <span class="inline-block w-2 h-2 rounded-full bg-ivs-blue-600"></span>
+          <span>TRANSPARENT TALENT PROTOCOL</span>
+          <span class="text-ivs-gray-300">•</span>
+          <span>DIVISIONS: IVS TECH & IVS ACADEMY</span>
+        </div>
+      </div>
     </Container>
   </div>
 
-  <Section variant="white" className="py-12 sm:py-16">
+  <!-- Hero Section -->
+  <Section variant="white" className="py-12 sm:py-20 border-b border-ivs-gray-100">
     <Container>
-      <div class="max-w-3xl mb-12">
-        <Badge variant="blue" size="md">12 // CAREER OPPORTUNITIES</Badge>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
-          Build Practical Education & Technology Systems with IVS
-        </h1>
-        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
-          We welcome disciplined engineers, curriculum developers, and operations specialists dedicated to solving complex educational and software challenges.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-6">
+          <Badge variant="blue" size="md">12 // CAREERS & ORGANIZATIONAL ETHOS</Badge>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            Build Enduring Systems at <span class="text-ivs-blue-600">IVS JSC</span>
+          </h1>
+          <p class="text-base sm:text-lg text-ivs-gray-600 max-w-3xl leading-relaxed">
+            We bring together software engineers, curriculum theorists, and operational architects to construct deterministic digital solutions connecting education, technology, and modern administrative workflows.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a
+              href="#open-roles-registry"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded bg-ivs-navy-950 text-white text-sm font-semibold hover:bg-ivs-blue-600 transition-colors shadow-sm"
+            >
+              <span>View Roles Directory</span>
+              <span>&darr;</span>
+            </a>
+            <a
+              href="#recruitment-process"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded bg-ivs-gray-100 text-ivs-gray-800 text-sm font-semibold hover:bg-ivs-gray-200 transition-colors"
+            >
+              <span>Review Recruitment Process</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-ivs-gray-50 border border-ivs-gray-200 p-6 rounded-lg space-y-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold block">
+            Hiring Governance Mandate
+          </span>
+          <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+            All appointments align with verified organizational need. We strictly prohibit speculative job postings and ensure transparent communication with prospective candidates.
+          </p>
+          <div class="pt-2 border-t border-ivs-gray-200 text-xs font-mono text-ivs-blue-600 font-semibold">
+            IVS ACADEMY • IVS TECH
+          </div>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 1: Why IVS -->
+  <Section variant="gray" className="py-16 sm:py-20 border-b border-ivs-gray-200">
+    <Container>
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">ORGANIZATIONAL PILLARS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Why Build at IVS JSC</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600 leading-relaxed">
+          Operating at the nexus of pedagogical substance and scalable cloud engineering.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {careers.map((career) => (
-          <CareerCard career={career} lang={lang} />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">ENGINEERING RIGOR</span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Disciplined Engineering</h3>
+            <p class="text-sm text-ivs-gray-600 leading-relaxed">
+              Engineers at IVS Tech focus on clean architectures, relational schema integrity, and automated delivery pipelines, eschewing fragile short-term patches.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-ivs-blue-600 font-bold block">• Codebase Durability Focus</span>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">DIDACTIC IMPACT</span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Pedagogical Substance</h3>
+            <p class="text-sm text-ivs-gray-600 leading-relaxed">
+              Through IVS Academy, our software directly supports classroom coordination, student progression, and tangible vocational outcomes for learners.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-emerald-700 font-bold block">• Outcome-Oriented Learning</span>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">CROSS-DISCIPLINARY SYNERGY</span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Convergent Collaboration</h3>
+            <p class="text-sm text-ivs-gray-600 leading-relaxed">
+              Software architects collaborate directly with educational specialists, ensuring technical tools address authentic pedagogical needs.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-ivs-navy-950 font-bold block">• Tech & Academy Alignment</span>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 2: Areas of Work -->
+  <Section variant="white" className="py-16 sm:py-20 border-b border-ivs-gray-100">
+    <Container>
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">FUNCTIONAL DOMAINS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Areas of Work</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600">
+          Core corporate divisions driving infrastructure development across the IVS ecosystem.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {areasOfWork.map((area) => (
+          <div class="p-6 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-3 hover:shadow-xs transition-shadow">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-ivs-gray-200 text-ivs-gray-700">
+              {area.badge}
+            </span>
+            <h3 class="text-base font-bold text-ivs-gray-900 pt-1">{area.title}</h3>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+              {area.description}
+            </p>
+            <div class="text-xs font-mono text-ivs-gray-400 pt-2 border-t border-ivs-gray-200">
+              {area.focus}
+            </div>
+          </div>
         ))}
       </div>
     </Container>
   </Section>
 
-  <Section variant="white" className="pt-0">
+  <!-- Section 3: Working Principles -->
+  <Section variant="gray" className="py-16 sm:py-20 border-b border-ivs-gray-200">
     <Container>
-      <CTA
-        lang={lang}
-        title="Interested in Future Opportunities?"
-        description="Submit your professional portfolio to our recruitment secretariat for consideration in upcoming roles."
-        primaryActionText="Connect with Talent Team"
-      />
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">ORGANIZATIONAL DISCIPLINE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Working Principles</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600">
+          Core tenets governing technical decisions and collaborative interactions across IVS JSC.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {workingPrinciples.map((p) => (
+          <div class="bg-white p-6 rounded-lg border border-ivs-gray-200 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <span class="text-xl font-mono font-bold text-ivs-blue-600">{p.number}</span>
+              <h3 class="text-base font-bold text-ivs-gray-900">{p.title}</h3>
+              <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+                {p.description}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-ivs-gray-100 text-[11px] font-mono text-ivs-gray-500 uppercase font-semibold">
+              {p.rule}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 4: Open Roles & Expression of Interest -->
+  <Section variant="white" className="py-16 sm:py-20" id="open-roles-registry">
+    <Container>
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold block">
+            PORTAL DIRECTORY & SPECIFICATION MODELS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 mt-1">
+            Role Profiles & Expressions of Interest
+          </h2>
+        </div>
+      </div>
+
+      <!-- Compliance Notice Banner -->
+      <div class="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+        <span class="font-bold text-base">&#9888;</span>
+        <div class="space-y-1">
+          <span class="font-bold block">Public Recruitment Policy Notice:</span>
+          <p class="text-amber-800 leading-relaxed">
+            IVS JSC is not conducting broad public recruitment cycles at this time. The profiles presented below represent <strong>internal structural competency models (Sample Roles)</strong> illustrating technical expectations. Interested practitioners may submit an <strong>Expression of Interest</strong> via our official corporate email channel.
+          </p>
+        </div>
+      </div>
+
+      <!-- Careers List -->
+      <div class="space-y-6">
+        {careers.map((career) => (
+          <CareerCard career={career} lang={lang} />
+        ))}
+      </div>
+
+      <!-- Expression of Interest Box -->
+      <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h3 class="text-lg sm:text-xl font-bold text-white">Submit an Expression of Interest</h3>
+          <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
+            If you are an experienced software engineer, systems architect, or educational specialist interested in collaborating on future initiatives at IVS Academy or IVS Tech, we welcome your profile.
+          </p>
+        </div>
+        <a
+          href="mailto:contact@ivsjsc.com?subject=Expression%20of%20Interest%20-%20IVS%20JSC"
+          class="px-6 py-3 rounded bg-ivs-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-700 transition-colors shrink-0"
+        >
+          Send Profile via Email &rarr;
+        </a>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Section 5: Recruitment Process -->
+  <Section variant="gray" className="py-16 sm:py-20 border-t border-ivs-gray-200" id="recruitment-process">
+    <Container>
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+        <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold">EVALUATION LIFECYCLE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900">Recruitment & Review Process</h2>
+        <p class="text-sm sm:text-base text-ivs-gray-600">
+          Transparent, rigorous, and respectful of candidate time, focusing entirely on genuine technical substance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {recruitmentStages.map((stage) => (
+          <div class="bg-white p-6 rounded-lg border border-ivs-gray-200 shadow-sm space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-ivs-navy-950 text-white font-mono font-bold flex items-center justify-center text-xs">
+                  {stage.step}
+                </span>
+                <span class="text-[11px] font-mono text-ivs-gray-400 font-semibold">{stage.stage}</span>
+              </div>
+              <h3 class="text-base font-bold text-ivs-gray-900 pt-1">{stage.title}</h3>
+              <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+                {stage.desc}
+              </p>
+            </div>
+            <div class="p-2 bg-ivs-gray-50 border border-ivs-gray-100 rounded text-[11px] font-mono text-ivs-gray-600">
+              {stage.sla}
+            </div>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Bottom CTA -->
+  <Section variant="white" className="py-12 border-t border-ivs-gray-100">
+    <Container>
+      <CTA lang={lang} />
     </Container>
   </Section>
 </CorporateLayout>

@@ -1,0 +1,353 @@
+---
+import CorporateLayout from '../../../layouts/CorporateLayout.astro';
+import Container from '../../../components/ui/Container.astro';
+import Section from '../../../components/ui/Section.astro';
+import Breadcrumb from '../../../components/ui/Breadcrumb.astro';
+import Badge from '../../../components/ui/Badge.astro';
+import ArticleCard from '../../../components/cards/ArticleCard.astro';
+import CTA from '../../../components/ui/CTA.astro';
+
+import { articlesData } from '../../../data/articles';
+import { getLocalizedPath } from '../../../i18n/utils';
+import type { Article } from '../../../types/content';
+
+export function getStaticPaths() {
+  const articles = articlesData.en;
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const lang = 'en';
+const { article } = Astro.props;
+
+const breadcrumbs = [
+  { label: 'Home', href: getLocalizedPath('/', lang) },
+  { label: 'Newsroom', href: getLocalizedPath('/news', lang) },
+  { label: article.title },
+];
+
+const related = (article.relatedArticles || [])
+  .map((slug) => articlesData[lang].find((a) => a.slug === slug))
+  .filter((a): a is Article => Boolean(a))
+  .slice(0, 2);
+
+const otherArticles = related.length > 0
+  ? related
+  : articlesData[lang].filter((a) => a.slug !== article.slug).slice(0, 2);
+
+const getBadgeVariant = (category: string) => {
+  switch (category) {
+    case 'Education':
+      return 'teal';
+    case 'Technology':
+    case 'Research':
+      return 'blue';
+    case 'Corporate':
+      return 'navy';
+    default:
+      return 'gray';
+  }
+};
+
+// Structured Data: Article Schema & BreadcrumbList
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  'headline': article.title,
+  'description': article.summary,
+  'datePublished': article.publishedAt,
+  'dateModified': article.updatedAt || article.publishedAt,
+  'author': {
+    '@type': 'Organization',
+    'name': article.author,
+    'url': 'https://ivsjsc.com',
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'IVS JSC',
+    'url': 'https://ivsjsc.com',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': 'https://ivsjsc.com/favicon.svg',
+    },
+  },
+};
+---
+
+<CorporateLayout
+  title={`${article.title} — IVS JSC`}
+  description={article.summary}
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+  structuredData={jsonLd}
+>
+  <!-- Top Reading Progress Indicator -->
+  <div class="sticky top-20 z-40 w-full bg-ivs-gray-200 h-1 overflow-hidden">
+    <div class="h-full bg-ivs-blue-600 w-0 transition-all duration-150 ease-out" id="readProgress"></div>
+  </div>
+
+  <!-- Breadcrumb Navigation Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-3">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Article Header Section -->
+  <article class="py-12 sm:py-16">
+    <Container>
+      <header class="max-w-4xl mx-auto space-y-6 mb-12">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant={getBadgeVariant(article.category)} size="md">
+            {article.category}
+          </Badge>
+          <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 bg-ivs-gray-100 px-2.5 py-1 rounded">
+            OFFICIAL PUBLICATION // {article.id}
+          </span>
+          <span class="text-xs font-mono text-ivs-gray-400">
+            {article.publishedAt}
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+          {article.title}
+        </h1>
+
+        <p class="text-lg sm:text-xl text-ivs-gray-600 leading-relaxed font-normal">
+          {article.summary}
+        </p>
+
+        <!-- Byline & Attribution Bar -->
+        <div class="pt-6 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-b border-ivs-gray-200 text-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-ivs-gray-100 flex items-center justify-center font-mono font-bold text-ivs-blue-600">
+              IVS
+            </div>
+            <div>
+              <span class="font-bold text-ivs-gray-900 block">{article.author}</span>
+              <span class="text-ivs-gray-500 font-mono">Corporate Communications & Editorial Oversight</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6 font-mono text-ivs-gray-500">
+            <div>
+              <span class="text-ivs-gray-400 block uppercase text-[10px]">Read Time</span>
+              <span class="font-bold text-ivs-gray-800">{article.readingTimeMinutes || 4} min read</span>
+            </div>
+            <div>
+              <span class="text-ivs-gray-400 block uppercase text-[10px]">Updated</span>
+              <span class="font-bold text-ivs-gray-800">{article.updatedAt || article.publishedAt}</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Visual Anchor -->
+      {article.hero && (
+        <div class="max-w-4xl mx-auto mb-12">
+          <div class="rounded-xl overflow-hidden bg-ivs-navy-950 p-8 sm:p-12 text-white shadow-md relative">
+            <div class="max-w-2xl space-y-4">
+              <span class="text-xs font-mono uppercase tracking-widest text-ivs-blue-400 font-bold block">
+                SPECIAL PUBLICATION // IVS JSC
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                {article.title}
+              </h2>
+              {article.hero.caption && (
+                <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed pt-2">
+                  {article.hero.caption}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <!-- Main Layout Grid: Index + Narrative -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-4xl mx-auto">
+        <!-- Sidebar Utility & Share Panel (4 cols) -->
+        <aside class="lg:col-span-4 order-2 lg:order-1 space-y-6">
+          <div class="sticky top-28 space-y-6">
+            <!-- Document Index -->
+            {article.contentSections && article.contentSections.length > 0 && (
+              <div class="p-5 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-3 text-xs">
+                <span class="font-mono uppercase font-bold text-ivs-gray-500 tracking-wider block">
+                  Document Index
+                </span>
+                <nav class="space-y-2">
+                  {article.contentSections.map((sec, idx) => (
+                    <a
+                      href={`#section-${idx + 1}`}
+                      class="block text-ivs-gray-700 hover:text-ivs-blue-600 transition-colors py-1 leading-normal"
+                    >
+                      {idx + 1}. {sec.heading}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            )}
+
+            <!-- Share Actions Panel -->
+            <div class="p-5 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200 space-y-3 text-xs">
+              <span class="font-mono uppercase font-bold text-ivs-gray-500 tracking-wider block">
+                Dispatch Actions
+              </span>
+              <div class="flex flex-col gap-2">
+                <button
+                  type="button"
+                  id="copy-btn"
+                  class="w-full flex items-center justify-between px-3 py-2 rounded bg-white text-ivs-gray-800 border border-ivs-gray-200 hover:bg-ivs-gray-100 transition-colors text-left"
+                >
+                  <span id="copy-text">Copy Canonical URL</span>
+                  <span class="text-ivs-blue-600 font-mono text-[11px]">&para;</span>
+                </button>
+                <a
+                  href={`mailto:?subject=${encodeURIComponent(article.title)}&body=${encodeURIComponent(article.summary)}`}
+                  class="w-full flex items-center justify-between px-3 py-2 rounded bg-white text-ivs-gray-800 border border-ivs-gray-200 hover:bg-ivs-gray-100 transition-colors text-left"
+                >
+                  <span>Share via Email</span>
+                  <span class="text-ivs-blue-600 font-mono text-[11px]">&rarr;</span>
+                </a>
+                <button
+                  type="button"
+                  id="print-btn"
+                  class="w-full flex items-center justify-between px-3 py-2 rounded bg-white text-ivs-gray-800 border border-ivs-gray-200 hover:bg-ivs-gray-100 transition-colors text-left"
+                >
+                  <span>Print Article</span>
+                  <span class="text-ivs-blue-600 font-mono text-[11px]">&#9113;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Profile card -->
+            <div class="p-5 rounded-lg bg-ivs-gray-100 border border-ivs-gray-200 text-xs font-mono space-y-2 text-ivs-gray-600">
+              <span class="uppercase font-bold text-ivs-gray-800 block">Archival Dossier</span>
+              <div>ENTITY: IVS JSC MASTER</div>
+              <div>CATEGORY: {article.category}</div>
+              <div>LOCALE: English (Official)</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Narrative Content (8 cols) -->
+        <div class="lg:col-span-8 order-1 lg:order-2 space-y-8">
+          {article.contentSections ? (
+            article.contentSections.map((sec, idx) => (
+              <section id={`section-${idx + 1}`} class="space-y-4">
+                {sec.heading && (
+                  <div class="flex items-center gap-2 pt-2 border-t border-ivs-gray-100">
+                    <span class="text-xs font-mono font-bold uppercase text-ivs-blue-600">0{idx + 1}</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900 tracking-tight">
+                      {sec.heading}
+                    </h2>
+                  </div>
+                )}
+                {sec.paragraphs.map((p) => (
+                  <p class="text-base text-ivs-gray-700 leading-relaxed">
+                    {p}
+                  </p>
+                ))}
+              </section>
+            ))
+          ) : (
+            <p class="text-base text-ivs-gray-700 leading-relaxed">
+              {article.summary}
+            </p>
+          )}
+
+          <!-- Pull Quote Block -->
+          <div class="my-8 p-6 bg-ivs-gray-50 border-l-4 border-ivs-blue-600 rounded-r-lg space-y-2">
+            <p class="text-base sm:text-lg italic font-medium text-ivs-gray-900 leading-relaxed">
+              &ldquo;Connecting pedagogical theory with software production standards is the primary pathway to cultivating engineers prepared for enterprise rigor.&rdquo;
+            </p>
+            <span class="text-xs font-mono text-ivs-gray-500 uppercase block font-semibold">
+              — IVS JSC Engineering Editorial Statement
+            </span>
+          </div>
+
+          <!-- Editorial Note -->
+          <div class="pt-8 border-t border-ivs-gray-200 text-xs text-ivs-gray-500 font-mono space-y-1">
+            <p>Copyright © 2026 IVS JSC (Investment & Development of Educational Technology Joint Stock Company).</p>
+            <p>Authorized citations must reference the primary URL at ivsjsc.com.</p>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </article>
+
+  <!-- Related Articles Section -->
+  {otherArticles.length > 0 && (
+    <Section variant="gray" className="py-12 sm:py-16 border-t border-ivs-gray-200">
+      <Container>
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
+              Related Dispatches
+            </span>
+            <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">Further Articles in This Domain</h2>
+          </div>
+          <a
+            href={getLocalizedPath('/news', lang)}
+            class="text-sm font-semibold text-ivs-blue-600 hover:underline"
+          >
+            Back to Newsroom &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {otherArticles.map((art) => (
+            <ArticleCard article={art} lang={lang} />
+          ))}
+        </div>
+      </Container>
+    </Section>
+  )}
+
+  <!-- Standard CTA -->
+  <Section variant="white" className="py-12 border-t border-ivs-gray-100">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+
+  <script>
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const progressBar = document.getElementById('readProgress');
+      if (!progressBar) return;
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      progressBar.style.width = `${scrolled}%`;
+    });
+
+    // Copy link button
+    const copyBtn = document.getElementById('copy-btn');
+    const copyText = document.getElementById('copy-text');
+    copyBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        if (copyText) {
+          copyText.textContent = 'URL Copied!';
+          setTimeout(() => {
+            copyText.textContent = 'Copy Canonical URL';
+          }, 2000);
+        }
+      } catch {
+        // clipboard fallback
+      }
+    });
+
+    // Print button
+    const printBtn = document.getElementById('print-btn');
+    printBtn?.addEventListener('click', () => {
+      window.print();
+    });
+  </script>
+</CorporateLayout>

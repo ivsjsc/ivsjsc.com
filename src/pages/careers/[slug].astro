@@ -1,0 +1,278 @@
+---
+import CorporateLayout from '../../layouts/CorporateLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Section from '../../components/ui/Section.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import Badge from '../../components/ui/Badge.astro';
+import CTA from '../../components/ui/CTA.astro';
+
+import { careersData } from '../../data/careers';
+import { getLocalizedPath } from '../../i18n/utils';
+import type { Career } from '../../types/content';
+
+export function getStaticPaths() {
+  const careers = careersData.vi;
+  return careers.map((career) => ({
+    params: { slug: career.slug },
+    props: { career },
+  }));
+}
+
+interface Props {
+  career: Career;
+}
+
+const lang = 'vi';
+const { career } = Astro.props;
+
+const breadcrumbs = [
+  { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
+  { label: 'Cơ hội nghề nghiệp', href: getLocalizedPath('/careers', lang) },
+  { label: career.title },
+];
+
+const isAcademy = career.division === 'IVS Academy';
+const isTech = career.division === 'IVS Tech';
+const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
+
+// MANDATORY QUALITY GATE: Career routes must NOT emit JobPosting structured data.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  'name': `${career.title} (Khung năng lực mẫu) — IVS JSC`,
+  'description': career.summary,
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'IVS JSC',
+    'url': 'https://ivsjsc.com',
+  },
+};
+---
+
+<CorporateLayout
+  title={`${career.title} (Khung năng lực tham khảo) — IVS JSC`}
+  description={career.summary}
+  lang={lang}
+  breadcrumbs={breadcrumbs}
+  structuredData={jsonLd}
+>
+  <!-- Top Breadcrumb Bar -->
+  <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
+    <Container className="py-3">
+      <Breadcrumb items={breadcrumbs} />
+    </Container>
+  </div>
+
+  <!-- Role Header Section -->
+  <Section variant="white" className="py-12 sm:py-16 border-b border-ivs-gray-100">
+    <Container>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded bg-ivs-navy-950 text-white font-mono text-xs font-bold uppercase tracking-wider">
+              BẢN MẪU KHUNG NĂNG LỰC
+            </span>
+            <Badge variant={badgeVariant} size="md">
+              {career.division || career.department}
+            </Badge>
+            <span class="text-xs font-mono text-ivs-gray-400">
+              MÃ: {career.id}
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 leading-tight">
+            {career.title}
+          </h1>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs">
+            <div class="p-3 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200">
+              <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Phòng ban</span>
+              <span class="font-semibold text-ivs-gray-900">{career.department}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200">
+              <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Hình thức</span>
+              <span class="font-semibold text-ivs-gray-900">{career.employmentType}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200">
+              <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Địa điểm</span>
+              <span class="font-semibold text-ivs-gray-900">{career.location}</span>
+            </div>
+            <div class="p-3 rounded-lg bg-ivs-gray-50 border border-ivs-gray-200">
+              <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Công bố</span>
+              <span class="font-semibold text-ivs-gray-900">{career.publishedAt}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 shrink-0">
+          <a
+            href="mailto:contact@ivsjsc.com?subject=Trao%20doi%20chuyen%20mon:%20Senior%20Fullstack%20Engineer"
+            class="px-6 py-3 rounded bg-ivs-navy-950 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-600 transition-colors shadow-sm flex items-center justify-center gap-2"
+          >
+            <span>Gửi hồ sơ quan tâm chuyên môn</span>
+            <span>&rarr;</span>
+          </a>
+          <a
+            href={getLocalizedPath('/careers', lang)}
+            class="px-6 py-3 rounded bg-ivs-gray-100 text-ivs-gray-700 text-xs sm:text-sm font-semibold hover:bg-ivs-gray-200 transition-colors text-center"
+          >
+            &larr; Về danh mục vị trí
+          </a>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Notice Banner: Sample role explanation -->
+  <div class="bg-amber-50 border-b border-amber-200 py-4">
+    <Container>
+      <div class="flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
+        <span class="font-bold text-base">&#9888;</span>
+        <div class="space-y-0.5">
+          <span class="font-bold">Lưu ý về tính pháp lý và bản quyền tài liệu:</span>
+          <p class="text-amber-800 leading-relaxed">
+            Đây là bản mô tả khung năng lực tiêu chuẩn (Sample Role Profile) của IVS JSC phục vụ đối chiếu tiêu chuẩn chuyên môn và định hướng kỹ thuật. Bản mô tả này <strong>không phải thông báo tuyển dụng chính thức có hiệu lực tiếp nhận đơn tự động</strong>. Mọi liên hệ trao đổi chuyên môn vui lòng liên hệ qua hòm thư chính thức: <strong>contact@ivsjsc.com</strong>.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </div>
+
+  <!-- Role Detail Body Grid -->
+  <Section variant="gray" className="py-12 sm:py-16">
+    <Container>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Main Narrative (8 cols) -->
+        <article class="lg:col-span-8 space-y-10">
+          <!-- Section 01: Overview -->
+          <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-ivs-gray-100 text-ivs-gray-700">01</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Mô tả tổng quan vị trí</h2>
+            </div>
+            <p class="text-base text-ivs-gray-700 leading-relaxed">
+              {career.summary}
+            </p>
+            <div class="p-4 bg-ivs-gray-50 border border-ivs-gray-200 rounded text-xs text-ivs-gray-600 leading-relaxed">
+              <strong>Tầm nhìn vai trò:</strong> Góp phần chuẩn hóa và nâng cao năng lực sản xuất phần mềm / sư phạm tại IVS JSC, xây dựng các giải pháp ứng dụng có tính ổn định cao và phục vụ trực tiếp người học.
+            </div>
+          </div>
+
+          <!-- Section 02: Responsibilities -->
+          <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-ivs-gray-100 text-ivs-gray-700">02</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Trách nhiệm chuyên môn trọng tâm</h2>
+            </div>
+            <ul class="space-y-3 pt-2">
+              {career.responsibilities.map((resp, idx) => (
+                <li class="flex items-start gap-3 text-sm text-ivs-gray-700 leading-relaxed">
+                  <span class="w-5 h-5 rounded-full bg-ivs-blue-50 text-ivs-blue-600 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5 font-bold">
+                    {idx + 1}
+                  </span>
+                  <span>{resp}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Section 03: Requirements & Preferred -->
+          <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm space-y-6">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-ivs-gray-100 text-ivs-gray-700">03</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Yêu cầu năng lực & Tiêu chuẩn</h2>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold text-ivs-gray-900 uppercase tracking-wider font-mono">
+                Yêu cầu nền tảng:
+              </h3>
+              <ul class="space-y-2">
+                {career.requirements.map((req) => (
+                  <li class="flex items-start gap-2.5 text-xs sm:text-sm text-ivs-gray-700 leading-relaxed">
+                    <span class="text-ivs-blue-600 font-bold">&#10003;</span>
+                    <span>{req}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {career.preferredQualifications.length > 0 && (
+              <div class="pt-4 border-t border-ivs-gray-100 space-y-3">
+                <h3 class="text-sm font-bold text-ivs-gray-900 uppercase tracking-wider font-mono">
+                  Ưu tiên bổ sung:
+                </h3>
+                <ul class="space-y-2">
+                  {career.preferredQualifications.map((pref) => (
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-ivs-gray-700 leading-relaxed">
+                      <span class="text-emerald-600 font-bold">&starf;</span>
+                      <span>{pref}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <!-- Section 04: Equal Opportunity & Notice -->
+          <div class="p-6 rounded-lg bg-white border border-ivs-gray-200 shadow-sm space-y-3">
+            <h3 class="text-base font-bold text-ivs-gray-900">Cam kết bình đẳng cơ hội</h3>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+              IVS JSC cam kết tạo dựng môi trường làm việc công bằng, minh bạch, dựa trên năng lực và phẩm chất thực chất của nhân sự, không phân biệt đối xử theo giới tính, tín ngưỡng, nguồn gốc xã hội.
+            </p>
+          </div>
+        </article>
+
+        <!-- Sidebar Dossier (4 cols) -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+          <div class="p-6 rounded-lg bg-white border border-ivs-gray-200 shadow-sm space-y-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
+              Hồ sơ đặc tả
+            </span>
+            <h3 class="text-lg font-bold text-ivs-gray-900">Thông tin tổng hợp</h3>
+
+            <div class="space-y-2 text-xs font-mono text-ivs-gray-700">
+              <div class="flex justify-between py-1.5 border-b border-ivs-gray-100">
+                <span class="text-ivs-gray-500">Đơn vị:</span>
+                <span class="font-bold text-ivs-gray-900">{career.division || 'IVS JSC'}</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-ivs-gray-100">
+                <span class="text-ivs-gray-500">Chuyên môn:</span>
+                <span class="font-bold text-ivs-gray-900">{career.department}</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-ivs-gray-100">
+                <span class="text-ivs-gray-500">Tình trạng:</span>
+                <span class="font-bold text-ivs-gray-700">Bản mẫu tham khảo</span>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <span class="text-ivs-gray-500">Kênh tiếp nhận:</span>
+                <a href="mailto:contact@ivsjsc.com" class="font-bold text-ivs-blue-600 hover:underline">contact@ivsjsc.com</a>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-ivs-gray-100">
+              <a
+                href="mailto:contact@ivsjsc.com?subject=Trao%20doi%20chuyen%20mon"
+                class="w-full block py-2.5 px-4 text-center rounded bg-ivs-navy-950 text-white text-xs font-semibold hover:bg-ivs-blue-600 transition-colors shadow-xs"
+              >
+                Gửi thư trao đổi chuyên môn
+              </a>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-lg bg-ivs-gray-100 border border-ivs-gray-200 text-xs text-ivs-gray-600 space-y-2">
+            <span class="font-mono uppercase font-bold text-ivs-gray-800 block">Quy định giai đoạn 2</span>
+            <p>Hệ thống nộp hồ sơ trực tuyến tự động chưa được kích hoạt trong giai đoạn này. Không thực hiện thu thập dữ liệu cá nhân ngầm định.</p>
+          </div>
+        </aside>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Bottom CTA -->
+  <Section variant="white" className="py-12 border-t border-ivs-gray-100">
+    <Container>
+      <CTA lang={lang} />
+    </Container>
+  </Section>
+</CorporateLayout>

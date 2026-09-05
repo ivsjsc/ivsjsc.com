@@ -12,47 +12,187 @@ import { getLocalizedPath } from '../../../i18n/utils';
 
 const lang = 'en';
 const caseStudies = caseStudiesData[lang];
+
 const breadcrumbs = [
   { label: 'Home', href: getLocalizedPath('/', lang) },
-  { label: 'Impact' },
+  { label: 'Operational Impact' },
+];
+
+const categories = [
+  { id: 'all', label: 'All Sectors' },
+  { id: 'Education', label: 'Education' },
+  { id: 'Technology', label: 'Technology' },
+  { id: 'Digital Platforms', label: 'Digital Platforms' },
+  { id: 'Community', label: 'Community' },
 ];
 ---
 
 <CorporateLayout
-  title="Selected Impact & Case Studies — IVS JSC"
-  description="Documented real-world outcomes and qualitative improvements achieved across educational infrastructure and software engineering deployments."
+  title="Operational Impact & Case Studies — IVS JSC"
+  description="Documented real-world applications and operational engineering initiatives across education, technology, and digital platforms."
   lang={lang}
   breadcrumbs={breadcrumbs}
 >
+  <!-- Top Meta Ledger Bar -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
-    <Container className="py-4">
-      <Breadcrumb items={breadcrumbs} />
+    <Container className="py-3">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <Breadcrumb items={breadcrumbs} />
+        <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-ivs-gray-500">
+          <span class="inline-block w-2 h-2 rounded-full bg-ivs-blue-600"></span>
+          <span>VERIFIED RECORD AUDIT 2025/2026</span>
+          <span class="text-ivs-gray-300">•</span>
+          <span>{caseStudies.length} CASE STUDIES</span>
+        </div>
+      </div>
     </Container>
   </div>
 
-  <Section variant="white" className="py-12 sm:py-16">
+  <!-- Hero Section -->
+  <Section variant="white" className="py-12 sm:py-16 border-b border-ivs-gray-100">
     <Container>
-      <div class="max-w-3xl mb-12">
-        <Badge variant="blue" size="md">08 // OPERATIONAL IMPACT</Badge>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
-          Verifiable Operational Outcomes & Case Studies
-        </h1>
-        <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
-          Case studies documenting structured approaches to campus operations modernization, competency-based pedagogy, and cryptographic credential integrity.
-        </p>
-      </div>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-3xl">
+          <Badge variant="blue" size="md">08 // OPERATIONAL OUTCOMES</Badge>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ivs-gray-900 mt-4 mb-4 leading-tight">
+            Impact & Case Studies
+          </h1>
+          <p class="text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+            Documented enterprise implementations and operational initiatives across education, technology, and digital platforms. Verified qualitative outcomes delivering systemic dependability.
+          </p>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {caseStudies.map((cs) => (
-          <CaseStudyCard caseStudy={cs} lang={lang} />
-        ))}
+        <div class="flex items-center gap-3 bg-ivs-gray-50 border border-ivs-gray-200 p-4 rounded-lg shrink-0">
+          <div class="w-10 h-10 rounded-md bg-ivs-blue-50 text-ivs-blue-600 flex items-center justify-center font-mono font-bold">
+            08
+          </div>
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-ivs-gray-500 block font-semibold">Index Scope:</span>
+            <span class="text-xs font-semibold text-ivs-gray-900">Documented Initiatives</span>
+          </div>
+        </div>
       </div>
     </Container>
   </Section>
 
-  <Section variant="white" className="pt-0">
+  <!-- Filter & Case Studies Grid -->
+  <Section variant="gray" className="py-12 sm:py-16">
+    <Container>
+      <!-- Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div class="flex flex-wrap items-center gap-2" id="filter-container">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`filter-btn px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all ${
+                idx === 0
+                  ? 'bg-ivs-navy-950 text-white shadow-sm'
+                  : 'bg-white text-ivs-gray-700 hover:bg-ivs-gray-100 border border-ivs-gray-200'
+              }`}
+              data-category={cat.id}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="text-xs font-mono text-ivs-gray-500">
+          INDEX: <span id="item-count" class="font-bold text-ivs-gray-900">{caseStudies.length}</span> CASE STUDIES
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="case-study-grid">
+        {caseStudies.map((cs) => (
+          <div class="case-card-wrapper" data-category={cs.category}>
+            <CaseStudyCard caseStudy={cs} lang={lang} />
+          </div>
+        ))}
+      </div>
+
+      <!-- Pagination Footer -->
+      <div class="mt-12 pt-6 border-t border-ivs-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ivs-gray-500">
+        <div>Page 1 of 1 • IVS JSC Verified Portfolio</div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 bg-ivs-navy-950 text-white rounded font-bold">1</span>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Enterprise Engagement Section -->
+  <Section variant="navy" className="py-16 sm:py-20 text-white">
+    <Container>
+      <div class="max-w-3xl space-y-6">
+        <Badge variant="blue" size="md">ENTERPRISE ENGAGEMENT PROTOCOL</Badge>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+          Collaborate on Applied Initiatives
+        </h2>
+        <p class="text-base text-ivs-gray-300 leading-relaxed">
+          Engage with IVS JSC regarding educational systems or enterprise technology deployments. All collaborative initiatives proceed through structured requirements analysis and long-term architectural alignment.
+        </p>
+        <div class="pt-2 flex flex-wrap items-center gap-4">
+          <a
+            href={getLocalizedPath('/contact', lang)}
+            class="inline-flex items-center gap-2 px-6 py-3 rounded bg-ivs-blue-600 text-white text-sm font-semibold hover:bg-ivs-blue-700 transition-colors shadow-sm"
+          >
+            <span>Submit Corporate Inquiry</span>
+            <span>&rarr;</span>
+          </a>
+          <a
+            href={getLocalizedPath('/ecosystem', lang)}
+            class="inline-flex items-center gap-2 px-6 py-3 rounded bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition-colors"
+          >
+            <span>Explore Component Ecosystem</span>
+          </a>
+        </div>
+        <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ivs-gray-400">
+          <span>EXECUTING DIVISIONS: IVS ACADEMY • IVS TECH</span>
+          <span>INTERNAL VERIFICATION GOVERNANCE APPLIED</span>
+        </div>
+      </div>
+    </Container>
+  </Section>
+
+  <!-- Standard CTA Section -->
+  <Section variant="white" className="py-12 border-t border-ivs-gray-100">
     <Container>
       <CTA lang={lang} />
     </Container>
   </Section>
+
+  <script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.case-card-wrapper');
+    const countEl = document.getElementById('item-count');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.getAttribute('data-category');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-ivs-navy-950', 'text-white', 'shadow-sm');
+          b.classList.add('bg-white', 'text-ivs-gray-700', 'border', 'border-ivs-gray-200');
+        });
+
+        btn.classList.remove('bg-white', 'text-ivs-gray-700', 'border', 'border-ivs-gray-200');
+        btn.classList.add('bg-ivs-navy-950', 'text-white', 'shadow-sm');
+
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute('data-category');
+          if (category === 'all' || cardCat === category) {
+            card.style.display = 'block';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (countEl) {
+          countEl.textContent = visibleCount.toString();
+        }
+      });
+    });
+  </script>
 </CorporateLayout>

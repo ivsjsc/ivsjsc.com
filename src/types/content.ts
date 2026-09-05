@@ -53,44 +53,94 @@ export interface EcosystemEntity {
 export interface CaseStudy {
   id: string;
   slug: string;
+  locale?: 'vi' | 'en';
   title: string;
-  sector: 'Education Delivery' | 'Technology Architecture' | 'Digital Operations' | 'Cryptographic Integrity';
-  relatedBusinessUnit: 'IVS Academy' | 'IVS Tech' | 'Joint Initiative';
   summary: string;
-  contextAndChallenge: string;
-  ivsApproach: string;
-  solutionDelivered: string;
-  qualitativeOutcome: string;
+  category: 'Education' | 'Technology' | 'Digital Platforms' | 'Community';
+  businessUnit: 'IVS Academy' | 'IVS Tech' | 'Joint Initiative';
+  context: string;
+  challenge: string;
+  approach: string;
+  solution: string;
+  capabilities: string[];
+  implementation: string;
+  outcome: string;
+  relatedBusinessUnit: 'IVS Academy' | 'IVS Tech' | 'Joint Initiative';
+  relatedEcosystemEntities?: string[];
+  featured: boolean;
+  publishedAt: string;
+  seo?: {
+    title: string;
+    description: string;
+  };
+  // Backward-compatible properties
+  sector?: string;
+  contextAndChallenge?: string;
+  ivsApproach?: string;
+  solutionDelivered?: string;
+  qualitativeOutcome?: string;
   relatedEcosystemSlug?: string;
-  publishedDate: string;
-  featuredOnHome: boolean;
+  publishedDate?: string;
+  featuredOnHome?: boolean;
 }
 
 export interface Article {
   id: string;
   slug: string;
+  locale?: 'vi' | 'en';
   title: string;
-  category: 'Corporate' | 'Education' | 'Technology' | 'Research' | 'Product Updates' | 'Community';
   summary: string;
+  category: 'Corporate' | 'Education' | 'Technology' | 'Research' | 'Product Updates' | 'Community';
   author: string;
-  publishedDate: string;
-  readingTimeMinutes: number;
+  publishedAt: string;
+  updatedAt?: string;
+  hero?: {
+    src?: string;
+    alt?: string;
+    caption?: string;
+  };
+  body?: string;
+  contentSections?: Array<{
+    heading?: string;
+    paragraphs: string[];
+  }>;
+  relatedArticles?: string[];
+  readingTimeMinutes?: number;
   featured: boolean;
+  seo?: {
+    title: string;
+    description: string;
+  };
+  // Backward-compatible property
+  publishedDate?: string;
 }
 
 export interface Career {
   id: string;
   slug: string;
+  locale?: 'vi' | 'en';
   title: string;
-  division: 'Corporate Holding' | 'IVS Academy' | 'IVS Tech';
-  department: 'Software Engineering' | 'Pedagogical Systems' | 'AI & Automation' | 'Operations' | 'Corporate Governance';
-  location: string;
+  department: string;
   employmentType: 'Full-time' | 'Part-time' | 'Contract' | 'Internship';
-  strategicPurpose: string;
-  coreResponsibilities: string[];
-  candidateProfile: string[];
-  isOpen: boolean;
-  publishedDate: string;
+  location: string;
+  summary: string;
+  responsibilities: string[];
+  requirements: string[];
+  preferredQualifications: string[];
+  applicationStatus: 'sample' | 'expression-of-interest' | 'closed' | 'open';
+  publishedAt: string;
+  isSample: boolean;
+  division?: 'Corporate Holding' | 'IVS Academy' | 'IVS Tech';
+  seo?: {
+    title: string;
+    description: string;
+  };
+  // Backward-compatible properties
+  strategicPurpose?: string;
+  coreResponsibilities?: string[];
+  candidateProfile?: string[];
+  isOpen?: boolean;
+  publishedDate?: string;
 }
 
 export interface Milestone {
