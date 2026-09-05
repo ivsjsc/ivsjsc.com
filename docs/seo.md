@@ -77,7 +77,7 @@ On every page, reciprocal hreflang links are emitted inside `<head>`:
   "name": "IVS JSC",
   "alternateName": "Công ty Cổ phần IVS",
   "url": "https://ivsjsc.com",
-  "logo": "https://ivsjsc.com/assets/logos/ivs-logo.svg",
+  "logo": "https://ivsjsc.com/logos/ivs-jsc.svg",
   "description": "Building practical systems that connect education, technology and modern operations.",
   "sameAs": [
     "https://ivsacademy.edu.vn/",

@@ -270,7 +270,7 @@ test('Regression Gate - Phase 1 Routes (01-07) intact with full navigation', () 
     'en/ecosystem/centercare/index.html'
   ];
 
-  for (const file of phase1Files) {
+    for (const file of phase1Files) {
     const filePath = path.join(distDir, file);
     assert.ok(fs.existsSync(filePath), `Phase 1 route must exist: ${file}`);
     const content = fs.readFileSync(filePath, 'utf-8');
@@ -279,3 +279,72 @@ test('Regression Gate - Phase 1 Routes (01-07) intact with full navigation', () 
     assert.ok(content.includes('footer'), `Footer missing in ${file}`);
   }
 });
+
+test('FINAL PRE-MERGE GATE - Dist contains zero staging leaks, obsolete logos, or unverified emails', () => {
+  const prohibitedStrings = [
+    'jsc.ivstech.store',
+    'ivs-website.pages.dev',
+    '/logos/ivs-logo.svg',
+    'contact@ivsjsc.com',
+    'Holding',
+    'Tập đoàn',
+    'IVS Group',
+    'JobPosting',
+  ];
+
+  function scanDirectory(dir) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        scanDirectory(fullPath);
+      } else if (entry.name.endsWith('.html') || entry.name.endsWith('.js') || entry.name.endsWith('.json')) {
+        const content = fs.readFileSync(fullPath, 'utf-8');
+        for (const str of prohibitedStrings) {
+          assert.ok(
+            !content.includes(str),
+            `Prohibited string "${str}" found in production dist file: ${fullPath}`
+          );
+        }
+      }
+    }
+  }
+
+  scanDirectory(distDir);
+});
+
+test('FINAL PRE-MERGE GATE - Authentic Brand Assets and Derived Corporate Lockup Verification', () => {
+  const requiredPublicAssets = [
+    'logos/ivs-mark.svg',
+    'logos/ivs-jsc.svg',
+    'logos/ivs-academy.svg',
+    'logos/ivs-tech.svg',
+    'logos/ivs-tech.webp',
+    'ecosystem/centercare.webp',
+    'ecosystem/qrverified.webp',
+    'favicon.svg',
+    'favicon-32x32.png',
+    'apple-touch-icon.png',
+  ];
+
+  const publicDir = path.resolve('public');
+  for (const asset of requiredPublicAssets) {
+    const assetPath = path.join(publicDir, asset);
+    assert.ok(fs.existsSync(assetPath), `Required asset must exist: ${asset}`);
+    const stat = fs.statSync(assetPath);
+    assert.ok(stat.size > 100, `Asset must not be empty: ${asset}`);
+  }
+
+  // Verify Organization Schema in dist/index.html
+  const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
+  assert.ok(
+    homeHtml.includes('"logo":"https://ivsjsc.com/logos/ivs-jsc.svg"') ||
+    homeHtml.includes('"logo": "https://ivsjsc.com/logos/ivs-jsc.svg"'),
+    'Organization schema must use exact canonical logo URL https://ivsjsc.com/logos/ivs-jsc.svg'
+  );
+  assert.ok(
+    !homeHtml.includes('/logos/ivs-logo.svg'),
+    'dist must not contain obsolete logo path /logos/ivs-logo.svg'
+  );
+});
+

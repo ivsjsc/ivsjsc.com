@@ -49,15 +49,23 @@ const entityTypeLabels: Record<string, { vi: string; en: string }> = {
       </span>
     </div>
 
-    <div class="mb-3">
-      <h3 class="text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors">
-        <a href={detailUrl} class="focus-visible:outline-none">
-          {entity.name}
-        </a>
-      </h3>
-      <span class="text-xs font-medium text-ivs-gray-400">
-        {lang === 'vi' ? 'Trực thuộc:' : 'Associated Unit:'} {entity.relatedBusinessUnit}
-      </span>
+    <div class="mb-3 flex items-start gap-3">
+      {entity.slug === 'centercare' && (
+        <img src="/ecosystem/centercare.webp" alt="" width="32" height="32" class="w-8 h-8 object-contain rounded bg-ivs-gray-50 p-0.5 border border-ivs-gray-200 shrink-0 mt-0.5" aria-hidden="true" />
+      )}
+      {entity.slug === 'qrverified' && (
+        <img src="/ecosystem/qrverified.webp" alt="" width="32" height="32" class="w-8 h-8 object-contain rounded bg-ivs-gray-50 p-0.5 border border-ivs-gray-200 shrink-0 mt-0.5" aria-hidden="true" />
+      )}
+      <div>
+        <h3 class="text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors">
+          <a href={detailUrl} class="focus-visible:outline-none">
+            {entity.name}
+          </a>
+        </h3>
+        <span class="text-xs font-medium text-ivs-gray-400">
+          {lang === 'vi' ? 'Trực thuộc:' : 'Associated Unit:'} {entity.relatedBusinessUnit}
+        </span>
+      </div>
     </div>
 
     <p class="text-xs sm:text-sm text-ivs-gray-600 line-clamp-3 mb-4 leading-relaxed">
