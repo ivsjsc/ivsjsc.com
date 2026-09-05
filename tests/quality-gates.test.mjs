@@ -2,9 +2,91 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { articlesData } from '../src/data/articles.ts';
+import { caseStudiesData } from '../src/data/caseStudies.ts';
+import { getPublishedArticles } from '../src/utils/publication.ts';
+import {
+  draftConfiguredArticle,
+  publishedConfiguredArticle,
+} from './fixtures/articles.mjs';
 
 const distDir = path.resolve('dist');
 const srcDir = path.resolve('src');
+
+function collectStrings(value) {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(collectStrings);
+  if (value && typeof value === 'object') {
+    return Object.values(value).flatMap(collectStrings);
+  }
+  return [];
+}
+
+function generatedNewsSlugs(locale) {
+  const newsDir = path.join(distDir, ...(locale === 'vi' ? [] : ['en']), 'news');
+  return fs.readdirSync(newsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(newsDir, entry.name, 'index.html')))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+test('Publication helper includes published configured articles and excludes drafts', () => {
+  const visible = getPublishedArticles([
+    draftConfiguredArticle,
+    publishedConfiguredArticle,
+  ]);
+
+  assert.deepEqual(visible.map((article) => article.id), ['published-configured-fixture']);
+  assert.equal(visible[0].verificationState, 'configured');
+});
+
+test('Production articles remain published and configured without demo drafts', () => {
+  const articles = [...articlesData.vi, ...articlesData.en];
+  assert.equal(articles.length, 6);
+  assert.ok(articles.every((article) => article.publicationState === 'published'));
+  assert.ok(articles.every((article) => article.verificationState === 'configured'));
+  assert.ok(articles.every((article) => !article.slug.includes('fixture')));
+});
+
+test('News routes are generated only from published article records', () => {
+  for (const locale of ['vi', 'en']) {
+    const expected = getPublishedArticles(articlesData[locale])
+      .map((article) => article.slug)
+      .sort();
+    assert.deepEqual(generatedNewsSlugs(locale), expected);
+  }
+});
+
+test('Configured case-study data contains design intent, not outcome claims', () => {
+  const configuredCaseStudies = [...caseStudiesData.vi, ...caseStudiesData.en]
+    .filter((caseStudy) => caseStudy.verificationState === 'configured');
+  const prohibitedConfiguredClaims = [
+    /tính sẵn sàng cao/i,
+    /thời gian thực/i,
+    /real-time/i,
+    /tamper-evident/i,
+    /instant(?: public)? verification/i,
+    /cryptographic (?:token|signature)/i,
+    /chữ ký số độc bản/i,
+    /mã xác thực mật mã/i,
+    /automatic collision prevention/i,
+    /full confidence/i,
+    /độ tin cậy tuyệt đối/i,
+    /zero friction/i,
+    /zero overlap/i,
+    /guaranteed/i,
+    /production deployment/i,
+  ];
+
+  assert.equal(configuredCaseStudies.length, 6);
+  for (const caseStudy of configuredCaseStudies) {
+    const content = collectStrings(caseStudy).join('\n');
+    for (const pattern of prohibitedConfiguredClaims) {
+      assert.ok(!pattern.test(content), `Configured case study ${caseStudy.slug} contains ${pattern}`);
+    }
+    assert.match(caseStudy.outcome, /mô hình hướng tới|model is intended/i);
+  }
+});
 
 test('Phase 1 & Phase 2 Routes generated in dist', () => {
   const expectedRoutes = [
@@ -112,7 +194,20 @@ test('Content Integrity Gate - No fabricated claims or prohibited governance wor
     /verified\s+case/i,
     /điển\s+hình\s+thực\s+tế/i,
     /Ban\s+Biên\s+tập/i,
-    /IVS\s+Editorial\s+Team/i
+    /IVS\s+Editorial\s+Team/i,
+    /Official\s+Publications?/i,
+    /Official\s+Repository/i,
+    /Archival\s+Ledger/i,
+    /corporate\s+disclosure\s+portal/i,
+    /VERIFIED\s+PORTFOLIO/i,
+    /DỮ\s+LIỆU\s+ĐÃ\s+ĐỐI\s+SOÁT/i,
+    /Vận\s+hành\s+thực\s+tế/i,
+    /real-world\s+applications/i,
+    /full\s+confidence/i,
+    /độ\s+tin\s+cậy\s+tuyệt\s+đối/i,
+    /tamper-evident/i,
+    /instant\s+public\s+verification/i,
+    /unique\s+cryptographic\s+token/i
   ];
 
   function checkDir(dir) {
@@ -187,7 +282,7 @@ test('MANDATORY GATE - Absolutely NO JobPosting Structured Data in Any Route', (
   checkDirForJobPosting(distDir);
 });
 
-test('Structured Data - News Articles have Article/NewsArticle schema', () => {
+test('Published NewsArticle schema uses the canonical IVS JSC publisher identity', () => {
   const articleFiles = [
     'news/ivs-corporate-strategy-2026/index.html',
     'en/news/ivs-corporate-strategy-2026/index.html',
@@ -201,10 +296,95 @@ test('Structured Data - News Articles have Article/NewsArticle schema', () => {
     const filePath = path.join(distDir, file);
     assert.ok(fs.existsSync(filePath), `File should exist: ${file}`);
     const content = fs.readFileSync(filePath, 'utf-8');
+    assert.ok(content.includes('"@type":"NewsArticle"'), `News article ${file} must emit NewsArticle schema`);
+    assert.ok(content.includes('"name":"IVS JSC"'), `News article ${file} must name IVS JSC`);
+    assert.ok(content.includes('"url":"https://ivsjsc.com"'), `News article ${file} must use the canonical publisher URL`);
     assert.ok(
-      content.includes('NewsArticle') || content.includes('Article'),
-      `News article ${file} must emit Article or NewsArticle schema`
+      content.includes('"url":"https://ivsjsc.com/logos/ivs-jsc.svg"'),
+      `News article ${file} must use the canonical publisher logo`,
     );
+    assert.ok(
+      !content.includes('"logo":{"@type":"ImageObject","url":"https://ivsjsc.com/favicon.svg"}'),
+      `News article ${file} must not use the favicon as publisher logo`,
+    );
+  }
+});
+
+test('Configured impact pages use verification-aware labels and no deployment claims', () => {
+  const configuredImpactFiles = [
+    'impact/campus-operations-modernization/index.html',
+    'impact/competency-based-pedagogy/index.html',
+    'impact/cryptographic-credential-verification/index.html',
+    'en/impact/campus-operations-modernization/index.html',
+    'en/impact/competency-based-pedagogy/index.html',
+    'en/impact/cryptographic-credential-verification/index.html',
+  ];
+  const prohibited = [
+    /Vận hành thực tế/i,
+    /Verified Deployment/i,
+    /Related Deployments/i,
+    /real-world (?:applications?|deployments?)/i,
+    /internally verified outcomes/i,
+    /actual operational deployment/i,
+  ];
+
+  for (const file of configuredImpactFiles) {
+    const content = fs.readFileSync(path.join(distDir, file), 'utf-8');
+    assert.match(content, /Mô hình cấu hình|Configured model/i, `${file} must show configured state`);
+    for (const pattern of prohibited) {
+      assert.ok(!pattern.test(content), `Configured impact page ${file} contains ${pattern}`);
+    }
+  }
+});
+
+test('Newsroom output uses normal corporate wording', () => {
+  const newsroomFiles = [
+    'news/index.html',
+    'en/news/index.html',
+    'news/ivs-corporate-strategy-2026/index.html',
+    'en/news/ivs-corporate-strategy-2026/index.html',
+  ];
+  const prohibited = [
+    /Official Publications Repository/i,
+    /Official Publications Dispatch/i,
+    /Repository Archival Metadata/i,
+    /Official Publication/i,
+    /Official announcements/i,
+    /Formally archived/i,
+    /corporate disclosure portal/i,
+    /Publications Registry/i,
+    /Archival Ledger/i,
+    /LƯU TRỮ CHÍNH THỨC/i,
+    /Kho lưu trữ chính thức/i,
+    /Dispatch Ledger/i,
+  ];
+
+  for (const file of newsroomFiles) {
+    const content = fs.readFileSync(path.join(distDir, file), 'utf-8');
+    for (const pattern of prohibited) {
+      assert.ok(!pattern.test(content), `Newsroom page ${file} contains ${pattern}`);
+    }
+  }
+});
+
+test('Detail-page LCP images are eager and card-grid images remain lazy', () => {
+  const detailFiles = [
+    ...caseStudiesData.vi.map((item) => `impact/${item.slug}/index.html`),
+    ...caseStudiesData.en.map((item) => `en/impact/${item.slug}/index.html`),
+    ...getPublishedArticles(articlesData.vi).map((item) => `news/${item.slug}/index.html`),
+    ...getPublishedArticles(articlesData.en).map((item) => `en/news/${item.slug}/index.html`),
+  ];
+
+  for (const file of detailFiles) {
+    const content = fs.readFileSync(path.join(distDir, file), 'utf-8');
+    const lcpImage = content.match(/<img(?=[^>]*loading="eager")(?=[^>]*fetchpriority="high")(?=[^>]*decoding="async")[^>]*>/i);
+    assert.ok(lcpImage, `Detail page ${file} must prioritize its LCP image`);
+  }
+
+  for (const file of ['impact/index.html', 'en/impact/index.html', 'news/index.html', 'en/news/index.html']) {
+    const content = fs.readFileSync(path.join(distDir, file), 'utf-8');
+    assert.match(content, /loading="lazy"/i, `Card grid ${file} must lazy-load images`);
+    assert.ok(!/loading="eager"/i.test(content), `Card grid ${file} must not eager-load images`);
   }
 });
 
@@ -433,5 +613,4 @@ test('GALLERY MEDIA INTEGRATION GATE - Zero remote hotlinking and responsive pic
 
   scanForRemoteHotlinks(distDir);
 });
-
 

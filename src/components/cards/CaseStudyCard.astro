@@ -14,6 +14,7 @@ const { caseStudy, lang, className = '' } = Astro.props;
 
 const isAcademy = caseStudy.relatedBusinessUnit === 'IVS Academy';
 const isTech = caseStudy.relatedBusinessUnit === 'IVS Tech';
+const isVerified = caseStudy.verificationState === 'verified';
 const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
 const caseStudyUrl = getLocalizedPath(`/impact/${caseStudy.slug}`, lang);
 ---
@@ -60,7 +61,9 @@ const caseStudyUrl = getLocalizedPath(`/impact/${caseStudy.slug}`, lang);
     <div class="bg-ivs-gray-50 rounded-md p-3.5 border border-ivs-gray-100 mb-4 space-y-2">
       <div>
         <span class="text-[11px] font-semibold uppercase tracking-wider text-ivs-gray-500 block mb-0.5">
-          {lang === 'vi' ? 'Giải pháp chuyển giao:' : 'Delivered Solution:'}
+          {isVerified
+            ? (lang === 'vi' ? 'Giải pháp đã xác minh:' : 'Verified solution:')
+            : (lang === 'vi' ? 'Mô hình cấu hình:' : 'Configured model:')}
         </span>
         <p class="text-xs text-ivs-gray-700 leading-normal">
           {caseStudy.solution || caseStudy.solutionDelivered}
@@ -69,7 +72,9 @@ const caseStudyUrl = getLocalizedPath(`/impact/${caseStudy.slug}`, lang);
 
       <div class="pt-2 border-t border-ivs-gray-200/60">
         <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 block mb-0.5">
-          {lang === 'vi' ? 'Tác động thực tiễn:' : 'Qualitative Outcome:'}
+          {isVerified
+            ? (lang === 'vi' ? 'Kết quả đã xác minh:' : 'Verified outcome:')
+            : (lang === 'vi' ? 'Mục tiêu mô hình:' : 'Model intent:')}
         </span>
         <p class="text-xs text-emerald-900 font-medium leading-normal">
           {caseStudy.outcome || caseStudy.qualitativeOutcome}
@@ -80,13 +85,15 @@ const caseStudyUrl = getLocalizedPath(`/impact/${caseStudy.slug}`, lang);
 
   <div class="pt-3 border-t border-ivs-gray-100 flex items-center justify-between text-xs text-ivs-gray-500">
     <span>
-      {lang === 'vi' ? 'Đơn vị thực hiện:' : 'Unit:'} <strong class="text-ivs-gray-700 font-medium">{caseStudy.relatedBusinessUnit}</strong>
+      {lang === 'vi' ? 'Đơn vị liên quan:' : 'Related unit:'} <strong class="text-ivs-gray-700 font-medium">{caseStudy.relatedBusinessUnit}</strong>
     </span>
     <a
       href={caseStudyUrl}
       class="text-ivs-blue-600 hover:underline font-medium inline-flex items-center gap-1"
     >
-      <span>{lang === 'vi' ? 'Chi tiết ca điển hình' : 'Case Study'}</span>
+      <span>{isVerified
+        ? (lang === 'vi' ? 'Xem trường hợp nghiên cứu' : 'View case study')
+        : (lang === 'vi' ? 'Xem mô hình' : 'View model')}</span>
       &rarr;
     </a>
   </div>

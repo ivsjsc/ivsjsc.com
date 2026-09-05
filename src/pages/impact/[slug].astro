@@ -43,6 +43,7 @@ const otherCaseStudies = caseStudiesData[lang]
 
 const isAcademy = caseStudy.relatedBusinessUnit === 'IVS Academy';
 const isTech = caseStudy.relatedBusinessUnit === 'IVS Tech';
+const isVerified = caseStudy.verificationState === 'verified';
 const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
 
 // WebPage / CaseStudy Structured Data
@@ -61,6 +62,10 @@ const jsonLd = {
     '@type': 'Organization',
     'name': 'IVS JSC',
     'url': 'https://ivsjsc.com',
+    'logo': {
+      '@type': 'ImageObject',
+      'url': 'https://ivsjsc.com/logos/ivs-jsc.svg',
+    },
   },
 };
 ---
@@ -107,7 +112,7 @@ const jsonLd = {
         <!-- Meta specs bar -->
         <div class="mt-8 p-4 bg-ivs-gray-50 border border-ivs-gray-200 rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <div>
-            <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Đơn vị triển khai</span>
+            <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Đơn vị liên quan</span>
             <span class="font-semibold text-ivs-gray-900">{caseStudy.relatedBusinessUnit}</span>
           </div>
           <div>
@@ -122,8 +127,8 @@ const jsonLd = {
           </div>
           <div>
             <span class="font-mono uppercase text-ivs-gray-400 block mb-1 font-semibold">Tình trạng nội dung</span>
-            <span class={`font-mono font-semibold uppercase ${caseStudy.verificationState === 'verified' ? 'text-emerald-700' : 'text-ivs-blue-600'}`}>
-              {caseStudy.verificationState === 'verified' ? 'Vận hành thực tế' : 'Mô hình cấu hình'}
+            <span class={`font-mono font-semibold uppercase ${isVerified ? 'text-emerald-700' : 'text-ivs-blue-600'}`}>
+              {isVerified ? 'Đã xác minh' : 'Mô hình cấu hình'}
             </span>
           </div>
         </div>
@@ -193,13 +198,17 @@ const jsonLd = {
           <div class="bg-white p-6 sm:p-8 rounded-lg border border-ivs-gray-200 shadow-sm space-y-4">
             <div class="flex items-center gap-2">
               <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-ivs-gray-100 text-ivs-gray-700">04</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Giải pháp triển khai</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">
+                {isVerified ? 'Giải pháp đã xác minh' : 'Giải pháp tham chiếu'}
+              </h2>
             </div>
             <p class="text-base text-ivs-gray-700 leading-relaxed">
               {caseStudy.solution}
             </p>
             <div class="pt-4 border-t border-ivs-gray-100">
-              <h3 class="text-sm font-semibold text-ivs-gray-900 mb-2">Quy trình thực hiện:</h3>
+              <h3 class="text-sm font-semibold text-ivs-gray-900 mb-2">
+                {isVerified ? 'Quy trình đã xác minh:' : 'Quy trình tham chiếu:'}
+              </h3>
               <p class="text-sm text-ivs-gray-600 leading-relaxed">
                 {caseStudy.implementation}
               </p>
@@ -210,26 +219,30 @@ const jsonLd = {
           <div class="bg-white p-6 sm:p-8 rounded-lg border border-emerald-100 shadow-sm space-y-4">
             <div class="flex items-center gap-2">
               <span class="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">05</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">Kết quả định tính ghi nhận</h2>
+              <h2 class="text-xl sm:text-2xl font-bold text-ivs-gray-900">
+                {isVerified ? 'Kết quả đã xác minh' : 'Mục tiêu của mô hình cấu hình'}
+              </h2>
             </div>
-            {caseStudy.verificationState === 'verified' ? (
+            {isVerified ? (
               <p class="text-base text-emerald-950 font-medium leading-relaxed">
                 {caseStudy.outcome}
               </p>
             ) : (
               <p class="text-base text-amber-950 font-medium leading-relaxed">
-                Nội dung đang trong quá trình hoàn thiện và chưa đạt trạng thái xác minh cuối cùng. Vui lòng quay lại sau để xem thông tin đầy đủ.
+                {caseStudy.outcome}
               </p>
             )}
             <div class="p-3 bg-ivs-gray-50 border border-ivs-gray-200 rounded text-xs font-mono text-ivs-gray-600">
-              Ghi chú tính toàn vẹn: Các chỉ số định tính được mô tả dựa trên nội dung cấu hình. Không suy đoán hay phóng đại số liệu ngoài phạm vi kiểm chứng.
+              {isVerified
+                ? 'Trạng thái: nội dung đã được xác minh theo hồ sơ hiện có.'
+                : 'Trạng thái: nội dung mô tả thiết kế và quy trình tham chiếu; không thể hiện kết quả vận hành đã được xác minh.'}
             </div>
           </div>
 
           <!-- Capabilities Used -->
           <div class="space-y-3">
             <h3 class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold">
-              Năng lực chuyên môn đã ứng dụng:
+              Năng lực chuyên môn liên quan:
             </h3>
             <div class="flex flex-wrap gap-2">
               {caseStudy.capabilities.map((cap) => (
@@ -279,7 +292,9 @@ const jsonLd = {
                   <div class="p-3 bg-ivs-gray-50 rounded border border-ivs-gray-100 space-y-1">
                     <div class="flex items-center justify-between">
                       <h4 class="text-sm font-bold text-ivs-gray-900">{ent.name}</h4>
-                      <span class="text-[10px] font-mono text-ivs-gray-400">{ent.status}</span>
+                      <span class="text-[10px] font-mono text-ivs-gray-400">
+                        {isVerified ? ent.status : 'Mô hình cấu hình'}
+                      </span>
                     </div>
                     <p class="text-xs text-ivs-gray-600 line-clamp-2">{ent.shortDescription}</p>
                     <a
@@ -296,9 +311,9 @@ const jsonLd = {
 
           <!-- Quick Return Action -->
           <div class="p-6 bg-ivs-navy-950 rounded-lg text-white space-y-3 shadow-sm">
-            <h4 class="text-sm font-bold text-white">Xem thêm các dự án khác</h4>
+            <h4 class="text-sm font-bold text-white">Xem thêm các mô hình khác</h4>
             <p class="text-xs text-ivs-gray-300 leading-relaxed">
-              Khám phá danh mục các sáng kiến và trường hợp nghiên cứu trong hệ sinh thái.
+              Khám phá các cấu hình tham chiếu và trường hợp nghiên cứu trong hệ sinh thái.
             </p>
             <a
               href={getLocalizedPath('/impact', lang)}
@@ -319,7 +334,7 @@ const jsonLd = {
         <div class="flex items-center justify-between mb-8">
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-400 font-bold block">
-              Dự án liên quan
+              Mô hình liên quan
             </span>
             <h2 class="text-2xl font-bold text-ivs-gray-900 mt-1">Các trường hợp nghiên cứu khác</h2>
           </div>

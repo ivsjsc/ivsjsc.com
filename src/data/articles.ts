@@ -24,14 +24,14 @@ export const articlesData: Record<Locale, Article[]> = {
           heading: 'Mục tiêu chiến lược và nền tảng cốt lõi',
           paragraphs: [
             'Bước sang năm 2026, IVS JSC xác định mục tiêu trọng tâm là tăng cường tính tương tác và bổ trợ lẫn nhau giữa hai đơn vị nòng cốt: IVS Academy và IVS Tech. Mô hình này giúp rút ngắn khoảng cách giữa môi trường đào tạo công nghệ và nhu cầu thực tế của thị trường sản xuất phần mềm.',
-            'Việc đồng bộ hóa nền tảng cho phép học viên tại IVS Academy được tiếp cận sớm với các tiêu chuẩn kỹ thuật thực tế, trong khi IVS Tech có nguồn nhân lực được chuẩn bị kỹ lưỡng về tác phong kỹ thuật và phương pháp làm việc.'
+            'Định hướng đồng bộ hóa nền tảng nhằm hỗ trợ học viên tiếp cận sớm các tiêu chuẩn kỹ thuật và giúp hai đơn vị phối hợp nội dung đào tạo với phương pháp làm việc trong lĩnh vực phần mềm.'
           ]
         },
         {
           heading: 'Định hình các trụ cột công nghệ trọng điểm',
           paragraphs: [
             'Hệ sinh thái sản phẩm tập trung vào ba hướng chính: hệ thống quản lý học vụ và cơ sở (CenterCare, LearningCare), nền tảng xác thực văn bằng số (QRVerified), và các giải pháp học tập tích hợp công nghệ hỗ trợ người học.',
-            'Tất cả các sản phẩm đều được phát triển dựa trên nguyên tắc kiến trúc bền vững, khả năng mở rộng linh hoạt và tuân thủ chặt chẽ các quy chuẩn kỹ thuật an toàn thông tin.'
+            'Các sản phẩm được định hướng thiết kế theo nguyên tắc kiến trúc bền vững, khả năng mở rộng linh hoạt và các yêu cầu kỹ thuật về an toàn thông tin.'
           ]
         },
         {
@@ -70,14 +70,14 @@ export const articlesData: Record<Locale, Article[]> = {
           heading: 'Yêu cầu chuyển đổi từ lý thuyết sang năng lực thực hành',
           paragraphs: [
             'Thị trường công nghệ hiện nay đòi hỏi kỹ sư không chỉ nắm vững cú pháp ngôn ngữ lập trình mà phải có khả năng hiểu rõ kiến trúc hệ thống, tư duy thiết kế phần mềm và văn hóa cộng tác nhóm.',
-            'Tại IVS Academy, chương trình học được thiết kế xoay quanh các dự án thực chiến. Học viên được trực tiếp rèn luyện kỹ năng phân tích bài toán, thiết kế cơ sở dữ liệu và triển khai sản phẩm theo quy trình kỹ thuật chuẩn mực.'
+            'Tại IVS Academy, chương trình học được thiết kế xoay quanh bài tập và đồ án mô phỏng. Mô hình này hỗ trợ người học rèn luyện kỹ năng phân tích bài toán, thiết kế cơ sở dữ liệu và làm quen với quy trình kỹ thuật.'
           ]
         },
         {
           heading: 'Vai trò của phản hồi liên tục và đánh giá định lượng',
           paragraphs: [
-            'Thông qua nền tảng LearningCare, tiến trình hoàn thiện bài tập và đồ án của học viên được cập nhật liên tục. Giảng viên và cố vấn chuyên môn có thể nắm bắt ngay những điểm nghẽn của từng cá nhân để hỗ trợ kịp thời.',
-            'Cách tiếp cận này giúp học viên tự đánh giá được năng lực của bản thân, từ đó nâng cao sự tự tin khi bước vào môi trường làm việc chuyên nghiệp.'
+            'Mô hình LearningCare hỗ trợ ghi nhận tiến trình bài tập và đồ án theo các mốc đã cấu hình để giảng viên, cố vấn và người học cùng tham khảo.',
+            'Cách tiếp cận này hướng tới việc giúp người học tự rà soát năng lực và xác định các kỹ năng cần tiếp tục phát triển.'
           ]
         }
       ],
@@ -95,7 +95,7 @@ export const articlesData: Record<Locale, Article[]> = {
       slug: 'digital-operations-in-education',
       locale: 'vi',
       title: 'Ứng dụng công nghệ quản trị tinh gọn trong vận hành cơ sở đào tạo hiện đại',
-      summary: 'Chia sẻ kinh nghiệm triển khai các công cụ số hóa quy trình điểm danh, điều phối tài nguyên và theo dõi tiến độ đào tạo.',
+      summary: 'Giới thiệu mô hình cấu hình cho các công cụ hỗ trợ số hóa điểm danh, điều phối tài nguyên và theo dõi tiến độ đào tạo.',
       category: 'Technology',
       verificationState: 'configured',
       publicationState: 'published',
@@ -103,7 +103,7 @@ export const articlesData: Record<Locale, Article[]> = {
       hero: {
         src: '/media/news/digital-operations.webp',
         alt: 'Ứng dụng công nghệ quản trị cơ sở đào tạo',
-        caption: 'Giải pháp CenterCare giúp tối ưu hóa điều phối lớp học và sĩ số trên toàn hệ thống.'
+        caption: 'Mô hình CenterCare được thiết kế để hỗ trợ điều phối lớp học và theo dõi sĩ số.'
       },
       contentSections: [
         {
@@ -116,8 +116,8 @@ export const articlesData: Record<Locale, Article[]> = {
         {
           heading: 'Tối ưu hóa quy trình với CenterCare',
           paragraphs: [
-            'CenterCare được thiết kế nhằm hợp nhất toàn bộ thông tin vận hành trên một nền tảng tập trung. Hệ thống cung cấp công cụ điểm danh nhanh trên thiết bị di động, tự động phân bổ phòng học phù hợp với sĩ số và tạo báo cáo tổng hợp theo thời gian thực.',
-            'Nhờ đó, ban quản lý cơ sở có thể chủ động theo dõi tình trạng lớp học và nâng cao chất lượng phục vụ học viên.'
+            'CenterCare được thiết kế nhằm hỗ trợ quản lý thông tin học vụ trên một nền tảng tập trung. Cấu hình tham chiếu gồm công cụ điểm danh trên thiết bị di động, kiểm tra phân bổ phòng học và lập báo cáo từ dữ liệu được cập nhật.',
+            'Mô hình hướng tới việc giúp ban quản lý cơ sở theo dõi tình trạng lớp học và có thêm dữ liệu tham khảo khi hỗ trợ học viên.'
           ]
         }
       ],
@@ -153,14 +153,14 @@ export const articlesData: Record<Locale, Article[]> = {
           heading: 'Strategic Objectives and Foundational Principles',
           paragraphs: [
             'Entering 2026, IVS JSC prioritizes mutual synergy between its core operational divisions: IVS Academy and IVS Tech. This bilateral structure closes the gap between technical classroom instruction and contemporary software production workflows.',
-            'Synchronizing foundational platforms ensures learners at IVS Academy encounter authentic engineering standards early, while IVS Tech gains access to practitioners well-versed in systematic architecture and team delivery practices.'
+            'The platform-alignment strategy is intended to introduce learners to engineering standards while helping both divisions coordinate training content with software delivery practices.'
           ]
         },
         {
           heading: 'Focusing Core Technology Pillars',
           paragraphs: [
-            'The ecosystem roadmap is organized around three strategic vectors: campus and academic workflow platforms (CenterCare, LearningCare), tamper-evident digital credential verification (QRVerified), and learner-support applications.',
-            'Every component is designed on architectural resilience, deterministic execution, and adherence to transparent information security specifications.'
+            'The ecosystem roadmap is organized around three strategic vectors: campus and academic workflow platforms (CenterCare, LearningCare), a credential-information validation model (QRVerified), and learner-support applications.',
+            'Each component is intended to follow resilient architecture, predictable workflows, and documented information-security requirements.'
           ]
         },
         {
@@ -184,7 +184,7 @@ export const articlesData: Record<Locale, Article[]> = {
       slug: 'tech-education-trends-vietnam',
       locale: 'en',
       title: 'Aligning Technology Education with Contemporary Production Requirements',
-      summary: 'Analysis on shifting from purely conceptual programming instruction toward hands-on architectural problem solving in live engineering workflows.',
+      summary: 'Analysis of a shift from conceptual programming instruction toward hands-on architectural problem solving in simulated engineering workflows.',
       category: 'Education',
       verificationState: 'configured',
       publicationState: 'published',
@@ -192,21 +192,21 @@ export const articlesData: Record<Locale, Article[]> = {
       hero: {
         src: '/media/news/tech-education.webp',
         alt: 'Applied Tech Education Methodology at IVS Academy',
-        caption: 'Students directly engage in engineering capstones simulating real software production cycles.'
+        caption: 'The learning model uses engineering capstones that simulate software production cycles.'
       },
       contentSections: [
         {
           heading: 'Transitioning from Theory to Production Capabilities',
           paragraphs: [
             'Modern software engineering environments require developers who understand more than syntax—they must grasp system architectures, database design trade-offs, and disciplined version control workflows.',
-            'At IVS Academy, curricula center on hands-on project execution. Learners build real solutions from scratch, learning to solve edge cases, structure clean APIs, and work collaboratively.'
+            'The IVS Academy curriculum model centers on hands-on project exercises. It is designed to help learners practice edge-case analysis, API structure, and collaborative workflows.'
           ]
         },
         {
           heading: 'The Impact of Continuous Pedagogical Feedback',
           paragraphs: [
-            'Supported by LearningCare, student milestones are tracked transparently. Mentors and instructors can immediately observe individual blockers and provide targeted technical assistance.',
-            'This feedback rhythm empowers students to gauge their own progression objectively, developing the confidence necessary for modern technical careers.'
+            'The LearningCare reference workflow supports transparent milestone records that learners, mentors, and instructors can review together.',
+            'This feedback model is intended to help learners assess their progression and identify areas for further practice.'
           ]
         }
       ],
@@ -224,7 +224,7 @@ export const articlesData: Record<Locale, Article[]> = {
       slug: 'digital-operations-in-education',
       locale: 'en',
       title: 'Applying Modern Operations Architecture in Educational Administration',
-      summary: 'Engineering insights on deploying automated attendance synchronization, classroom resource allocation, and progress tracking.',
+      summary: 'Engineering insights on a configured model for attendance records, classroom resource allocation, and progress tracking.',
       category: 'Technology',
       verificationState: 'configured',
       publicationState: 'published',
@@ -232,7 +232,7 @@ export const articlesData: Record<Locale, Article[]> = {
       hero: {
         src: '/media/news/digital-operations.webp',
         alt: 'Educational Operations Technology Application',
-        caption: 'CenterCare optimizes attendance tracking and facility resource distribution across campuses.'
+        caption: 'CenterCare is designed to support attendance tracking and facility resource planning.'
       },
       contentSections: [
         {
@@ -245,8 +245,8 @@ export const articlesData: Record<Locale, Article[]> = {
         {
           heading: 'Operational Streamlining with CenterCare',
           paragraphs: [
-            'CenterCare consolidates operational coordination into a single, unified system. It offers rapid attendance verification on mobile devices, resolves classroom scheduling conflicts deterministically, and generates real-time operational summaries.',
-            'Campus administrative teams gain dependable visibility into facility utilization, improving support quality for students and faculty alike.'
+            'CenterCare is designed to support operational coordination through a unified interface. The configured model includes mobile attendance review, classroom conflict checks, and summaries built from updated records.',
+            'The model is intended to give administrative teams a clearer reference view of facility utilization when planning support for learners and instructors.'
           ]
         }
       ],
