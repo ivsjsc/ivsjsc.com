@@ -10,7 +10,7 @@ export const articlesData: Record<Locale, Article[]> = {
       title: 'Định hướng phát triển hệ sinh thái IVS: Đồng bộ đào tạo thực chiến và giải pháp phần mềm',
       summary: 'IVS JSC củng cố mô hình kết hợp song hành giữa đào tạo nhân lực thực tiễn tại IVS Academy và nghiên cứu giải pháp số tại IVS Tech.',
       category: 'Corporate',
-      author: 'Ban Biên tập IVS',
+      author: 'IVS JSC',
       publishedAt: '2026-02-01',
       updatedAt: '2026-02-15',
       hero: {
@@ -55,7 +55,7 @@ export const articlesData: Record<Locale, Article[]> = {
       title: 'Thực tiễn đào tạo công nghệ gắn liền với đòi hỏi thực tế của môi trường sản xuất số',
       summary: 'Những phân tích thực tế về việc chuyển dịch từ học lập trình thuần lý thuyết sang rèn luyện tư duy kỹ thuật và tham gia các dự án thực tế.',
       category: 'Education',
-      author: 'Ban Biên tập IVS',
+      author: 'IVS JSC',
       publishedAt: '2026-01-18',
       hero: {
         alt: 'Phương pháp đào tạo công nghệ thực chiến tại IVS Academy',
@@ -93,7 +93,7 @@ export const articlesData: Record<Locale, Article[]> = {
       title: 'Ứng dụng công nghệ quản trị tinh gọn trong vận hành cơ sở đào tạo hiện đại',
       summary: 'Chia sẻ kinh nghiệm triển khai các công cụ số hóa quy trình điểm danh, điều phối tài nguyên và theo dõi tiến độ đào tạo.',
       category: 'Technology',
-      author: 'Ban Biên tập IVS',
+      author: 'IVS JSC',
       publishedAt: '2025-12-28',
       hero: {
         alt: 'Ứng dụng công nghệ quản trị cơ sở đào tạo',
@@ -133,7 +133,7 @@ export const articlesData: Record<Locale, Article[]> = {
       title: 'IVS Ecosystem Strategy: Harmonizing Applied Training and Software Engineering',
       summary: 'IVS JSC reinforces the bilateral synergy between practitioner workforce training at IVS Academy and specialized software engineering at IVS Tech.',
       category: 'Corporate',
-      author: 'IVS Editorial Team',
+      author: 'IVS JSC',
       publishedAt: '2026-02-01',
       updatedAt: '2026-02-15',
       hero: {
@@ -178,7 +178,7 @@ export const articlesData: Record<Locale, Article[]> = {
       title: 'Aligning Technology Education with Contemporary Production Requirements',
       summary: 'Analysis on shifting from purely conceptual programming instruction toward hands-on architectural problem solving in live engineering workflows.',
       category: 'Education',
-      author: 'IVS Editorial Team',
+      author: 'IVS JSC',
       publishedAt: '2026-01-18',
       hero: {
         alt: 'Applied Tech Education Methodology at IVS Academy',
@@ -216,7 +216,7 @@ export const articlesData: Record<Locale, Article[]> = {
       title: 'Applying Modern Operations Architecture in Educational Administration',
       summary: 'Engineering insights on deploying automated attendance synchronization, classroom resource allocation, and progress tracking.',
       category: 'Technology',
-      author: 'IVS Editorial Team',
+      author: 'IVS JSC',
       publishedAt: '2025-12-28',
       hero: {
         alt: 'Educational Operations Technology Application',
