@@ -140,13 +140,13 @@ Production routes are classified using strict quality accounting:
 | `/ecosystem`, `/en/ecosystem` | `06_ecosystem` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 6 entity classifications, client filtering |
 | `/ecosystem/[slug]`, `/en/ecosystem/[slug]` | `07_ecosystem_detail` | **IMPLEMENTED & ACCEPTED** | Phase 1 Complete | 6 configured ecosystem entities detail views |
 | `/impact`, `/en/impact` | `08_impact` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Category filtering, qualitative outcomes, enterprise CTA |
-| `/impact/[slug]`, `/en/impact/[slug]` | `09_case_study_detail` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | 3 verified case studies, static generation, BreadcrumbList |
+| `/impact/[slug]`, `/en/impact/[slug]` | `09_case_study_detail` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | 3 configured case studies (structural models), static generation, BreadcrumbList |
 | `/news`, `/en/news` | `10_newsroom` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Featured story, category scroll, lightweight search, year archive |
-| `/news/[slug]`, `/en/news/[slug]` | `11_news_article` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | 3 verified articles, institutional attribution, NewsArticle schema |
-| `/careers`, `/en/careers` | `12_careers` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Why IVS, areas of work, sample roles, Expression of Interest |
-| `/careers/[slug]`, `/en/careers/[slug]` | `13_job_detail` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Sample role specifications, NO JobPosting schema, email CTA |
+| `/news/[slug]`, `/en/news/[slug]` | `11_news_article` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | 3 configured articles, corporate attribution, NewsArticle schema |
+| `/careers`, `/en/careers` | `12_careers` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Why IVS, areas of work, compliant empty state, Expression of Interest |
+| `/careers/[slug]`, `/en/careers/[slug]` | `13_job_detail` | **IMPLEMENTED & ACCEPTED** | Phase 2 Complete | Safety-gated route (0 public vacancies active, sample profiles strictly quarantined) |
 | `/contact`, `/en/contact` | `14_contact` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Form inactive pending Phase 3 verification |
-| `/company-information`, `/en/company-information` | `15_corporate_information` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Holding template pending Phase 3 statutory verification |
+| `/company-information`, `/en/company-information` | `15_corporate_information` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Corporate disclosures template pending Phase 3 statutory verification |
 | `/search`, `/en/search` | `16_search` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Stub pending Phase 3 client search island |
 | `/privacy`, `/en/privacy`, `/terms`, `/en/terms` | `18_legal` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Policy shells pending Phase 3 legal review |
 | `/404` | `17_404` | **SCAFFOLDED ONLY** | NOT PHASE-ACCEPTED | Custom error template pending Phase 3 acceptance |

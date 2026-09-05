@@ -303,41 +303,45 @@ const jsonLd = {
     </Container>
   </Section>
 
-  <!-- Section 4: Open Roles & Expression of Interest -->
+  <!-- Section 4: Official Vacancies & Expression of Interest -->
   <Section variant="white" className="py-16 sm:py-20" id="open-roles-registry">
     <Container>
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold block">
-            PORTAL DIRECTORY & SPECIFICATION MODELS
+            OFFICIAL VACANCIES
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 mt-1">
-            Role Profiles & Expressions of Interest
+            Current Openings & Talent Network
           </h2>
         </div>
       </div>
 
-      <!-- Compliance Notice Banner -->
-      <div class="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
-        <span class="font-bold text-base">&#9888;</span>
-        <div class="space-y-1">
-          <span class="font-bold block">Public Recruitment Policy Notice:</span>
-          <p class="text-amber-800 leading-relaxed">
-            IVS JSC is not conducting broad public recruitment cycles at this time. The profiles presented below represent <strong>internal structural competency models (Sample Roles)</strong> illustrating technical expectations. Interested practitioners may submit an <strong>Expression of Interest</strong> via our official corporate email channel.
+      <!-- Valid Empty State when no verified openings -->
+      {careers.length === 0 ? (
+        <div class="p-8 sm:p-12 rounded-xl bg-ivs-gray-50 border border-ivs-gray-200 text-center max-w-3xl mx-auto space-y-4">
+          <div class="w-12 h-12 rounded-full bg-ivs-gray-200 text-ivs-gray-600 flex items-center justify-center mx-auto text-xl font-bold font-mono">
+            0
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-ivs-gray-900">
+            No verified openings currently published
+          </h3>
+          <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed max-w-xl mx-auto">
+            IVS JSC does not have active public recruitment campaigns at this time. All official opportunities will be published transparently on this portal upon formal corporate authorization. We maintain an open Talent Network to connect with seasoned professionals.
           </p>
         </div>
-      </div>
-
-      <!-- Careers List -->
-      <div class="space-y-6">
-        {careers.map((career) => (
-          <CareerCard career={career} lang={lang} />
-        ))}
-      </div>
+      ) : (
+        <div class="space-y-6">
+          {careers.map((career) => (
+            <CareerCard career={career} lang={lang} />
+          ))}
+        </div>
+      )}
 
       <!-- Expression of Interest Box -->
       <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-mono text-ivs-blue-400 font-bold uppercase tracking-wider block">TALENT NETWORK</span>
           <h3 class="text-lg sm:text-xl font-bold text-white">Submit an Expression of Interest</h3>
           <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
             If you are an experienced software engineer, systems architect, or educational specialist interested in collaborating on future initiatives at IVS Academy or IVS Tech, we welcome your profile.

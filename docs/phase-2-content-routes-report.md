@@ -9,50 +9,62 @@
 
 ### 1. Tổng quan triển khai (Implemented Routes)
 
-Toàn bộ 6 tuyến nội dung trong phạm vi Giai đoạn 2 đã được hiện thực hóa đầy đủ trên nền tảng kiến trúc tĩnh (SSG), hỗ trợ song ngữ Tiếng Việt (`/`) và Tiếng Anh (`/en/`), tuân thủ chuẩn thiết kế Design System và Content Policy:
+Toàn bộ 6 tuyến nội dung trong phạm vi Giai đoạn 2 đã được hiện thực hóa đầy đủ trên nền tảng kiến trúc tĩnh (SSG), hỗ trợ song ngữ Tiếng Việt (`/`) và Tiếng Anh (`/en/`), tuân thủ chuẩn thiết kế Design System và Content Governance Policy:
 
 | Tuyến (Route ID & Tên) | Đường dẫn Tiếng Việt | Đường dẫn Tiếng Anh | Trạng thái Nghiệm thu |
 | :--- | :--- | :--- | :--- |
 | **08_impact** (Tác động & Điển hình) | `/impact` | `/en/impact` | **ACCEPTED** |
-| **09_case_study_detail** (Chi tiết điển hình) | `/impact/[slug]` | `/en/impact/[slug]` | **ACCEPTED** (3 case studies) |
-| **10_newsroom** (Trung tâm báo chí) | `/news` | `/en/news` | **ACCEPTED** |
-| **11_news_article** (Chi tiết tin tức) | `/news/[slug]` | `/en/news/[slug]` | **ACCEPTED** (3 bài viết) |
-| **12_careers** (Cơ hội nghề nghiệp) | `/careers` | `/en/careers` | **ACCEPTED** |
-| **13_job_detail** (Mô tả vị trí mẫu) | `/careers/[slug]` | `/en/careers/[slug]` | **ACCEPTED** (2 hồ sơ năng lực mẫu) |
+| **09_case_study_detail** (Chi tiết điển hình) | `/impact/[slug]` | `/en/impact/[slug]` | **ACCEPTED** (3 mô hình điển hình cấu hình) |
+| **10_newsroom** (Trung tâm tin tức) | `/news` | `/en/news` | **ACCEPTED** |
+| **11_news_article** (Chi tiết tin tức) | `/news/[slug]` | `/en/news/[slug]` | **ACCEPTED** (3 bài viết cấu hình) |
+| **12_careers** (Môi trường nghề nghiệp) | `/careers` | `/en/careers` | **ACCEPTED** (Trạng thái rỗng chuẩn mực & Mạng lưới nhân tài) |
+| **13_job_detail** (Chi tiết vị trí) | `/careers/[slug]` | `/en/careers/[slug]` | **ACCEPTED** (Cổng an toàn: 0 trang công khai khi chưa có vị trí xác thực) |
 
 *Ghi chú:* Các tuyến thuộc Phase 3 (`14_contact`, `15_corporate_information`, `16_search`, `17_404`, `18_legal`) tiếp tục duy trì trạng thái **SCAFFOLDED ONLY**, không kích hoạt form sản xuất hay serverless endpoint.
 
 ---
 
-### 2. Mô hình Content Collections & Dữ liệu Định kiểu (Typed Data)
+### 2. Mô hình Quản trị Nội dung (Content Governance Architecture)
 
 Hệ thống quản lý nội dung được tách biệt hoàn toàn khỏi logic giao diện thông qua định nghĩa TypeScript tại `src/types/content.ts` và các tập tin cấu hình tại `src/data/`:
 
-#### A. CaseStudy (`src/data/caseStudies.ts`)
-- **Trường dữ liệu:** `id`, `slug`, `locale`, `title`, `summary`, `category`, `businessUnit`, `context`, `challenge`, `approach`, `solution`, `capabilities`, `implementation`, `outcome`, `relatedBusinessUnit`, `relatedEcosystemEntities`, `featured`, `publishedAt`, `seo`.
-- **Dữ liệu thực tế:** 
-  1. `campus-operations-modernization`: Hiện đại hóa hạ tầng vận hành học đường số.
-  2. `competency-based-pedagogy`: Nền tảng đánh giá năng lực tích hợp cho hệ thống đào tạo.
-  3. `cryptographic-credential-verification`: Nền tảng đối soát chứng chỉ số mật mã bảo an.
-- **Tính toàn vẹn số liệu:** Không bịa đặt chỉ số định lượng giả lập từ Stitch; toàn bộ kết quả thể hiện trung lập dưới góc độ cải tiến quy trình và nâng cao năng lực định tính.
+#### A. Chuẩn hóa thuật ngữ pháp nhân (Master Brand Governance)
+- **Tuyệt đối không sử dụng:** "Tập đoàn", "Tập đoàn IVS", "Holding", "Holding Company", "Corporate Group".
+- **Chuẩn mực định danh áp dụng:** 
+  - Tiếng Việt: `Website doanh nghiệp chính thức IVS JSC`, `Đơn vị chủ quản: IVS JSC`, `Đơn vị trực thuộc IVS JSC`.
+  - Tiếng Anh: `IVS JSC Corporate Website`, `Corporate / Master Brand`, `Integrated education and technology enterprise`.
 
-#### B. Article (`src/data/articles.ts`)
-- **Trường dữ liệu:** `id`, `slug`, `locale`, `title`, `summary`, `category` (Corporate, Education, Technology, Research, Product Updates, Community), `author`, `publishedAt`, `updatedAt`, `hero`, `body`, `relatedArticles`, `seo`.
-- **Dữ liệu thực tế:**
-  1. `ivs-corporate-strategy-2026`: Định hướng chiến lược phát triển hệ sinh thái IVS 2026.
-  2. `tech-education-trends-vietnam`: Xu hướng đào tạo công nghệ gắn liền nhu cầu doanh nghiệp tại Việt Nam.
-  3. `digital-operations-in-education`: Tối ưu hóa mô hình vận hành số trong tổ chức giáo dục.
-- **Định danh tác giả:** Không phát minh nhân sự hư cấu. Sử dụng xác nhận trách nhiệm cơ quan: *"Ban Biên tập IVS"* / *"IVS Editorial Team"*.
+#### B. CaseStudy (`src/data/caseStudies.ts`)
+- **Trường dữ liệu:** `id`, `slug`, `locale`, `title`, `summary`, `category`, `businessUnit`, `context`, `challenge`, `approach`, `solution`, `capabilities`, `implementation`, `outcome`, `relatedBusinessUnit`, `relatedEcosystemEntities`, `featured`, `publishedAt`, `verificationState`, `seo`.
+- **Trạng thái xác thực:** Toàn bộ 3 nghiên cứu điển hình được gán trường `verificationState: 'configured'` (mô hình kiến trúc cấu hình, không gọi là "điển hình thực tế" hay "real-world deployment" khi chưa có kiểm toán độc lập):
+  1. `campus-operations-modernization`: Hiện đại hóa vận hành cơ sở & Quản lý điểm danh tập trung.
+  2. `competency-based-pedagogy`: Đổi mới phương pháp đánh giá năng lực học viên theo chuẩn thực chiến.
+  3. `cryptographic-credential-verification`: Bảo vệ tính toàn vẹn chứng chỉ đào tạo bằng giải pháp xác thực số.
+- **Tính toàn vẹn số liệu:** Không sử dụng chỉ số định lượng giả lập; kết quả thể hiện trung lập theo góc độ cải tiến quy trình và tối ưu vận hành định tính.
 
-#### C. Career (`src/data/careers.ts`)
-- **Trường dữ liệu:** `id`, `slug`, `locale`, `title`, `department`, `employmentType`, `location`, `summary`, `responsibilities`, `requirements`, `preferredQualifications`, `applicationStatus`, `publishedAt`, `seo`, `isSample`.
-- **Hồ sơ năng lực tham chiếu:**
-  1. `senior-fullstack-engineer`: Kỹ sư Công nghệ Phần mềm Cấp cao (Mẫu tiêu chuẩn năng lực).
-  2. `curriculum-specialist`: Chuyên viên Phát triển Chương trình Đào tạo (Mẫu tiêu chuẩn năng lực).
-- **Quy tắc bảo vệ người dùng:**
-  - Được đánh dấu rõ ràng `isSample: true` và hiển thị nhãn cảnh báo *"Hồ sơ vị trí tham khảo năng lực (Không phải tin tuyển dụng tuyển dụng trực tiếp)"*.
-  - **TUYỆT ĐỐI KHÔNG phát sinh schema `JobPosting`** vào mã nguồn trang.
-  - Nút ứng tuyển hiển thị trạng thái chuẩn mực, không kích hoạt cơ chế thu thập dữ liệu trái phép.
+#### C. Article (`src/data/articles.ts`)
+- **Trường dữ liệu:** `id`, `slug`, `locale`, `title`, `summary`, `category` (Corporate, Education, Technology, Research, Product Updates, Community), `author` (tùy chọn), `verificationState: 'configured'`, `publishedAt`, `updatedAt`, `hero`, `body`, `relatedArticles`, `seo`.
+- **Quản trị định danh tác giả:**
+  - Không tự ý giả lập hoặc phát minh ban biên tập hư cấu ("Ban Biên tập IVS" / "IVS Editorial Team").
+  - Thuộc tính `author` để tùy chọn; khi không có tác giả xác thực, hệ thống hiển thị thông tin phát hành doanh nghiệp hoặc tổ chức đại diện `IVS JSC`.
+- **Dữ liệu bài viết cấu hình:**
+  1. `ivs-corporate-strategy-2026`: Định hướng phát triển hệ sinh thái IVS.
+  2. `tech-education-trends-vietnam`: Thực tiễn đào tạo công nghệ gắn liền với đòi hỏi thực tế của môi trường sản xuất số.
+  3. `digital-operations-in-education`: Ứng dụng công nghệ quản trị tinh gọn trong vận hành cơ sở đào tạo hiện đại.
+
+#### D. Career & Tuyển dụng (`src/data/careers.ts` & `src/data/fixtures/careers.ts`)
+- **Trường dữ liệu:** `id`, `slug`, `locale`, `title`, `department`, `employmentType`, `location`, `summary`, `responsibilities`, `requirements`, `preferredQualifications`, `applicationStatus`, `publishedAt`, `isSample`, `isPublic`, `verificationState`, `division`, `seo`.
+- **Quy tắc bảo vệ người dùng và ngăn chặn vị trí tuyển dụng ảo:**
+  - `src/data/careers.ts` trong môi trường sản xuất hiện có **0 vị trí tuyển dụng công khai** (`careersData.vi: []`, `careersData.en: []`).
+  - Các hồ sơ năng lực tham chiếu (`senior-fullstack-engineer`, `curriculum-specialist`) được lưu trữ cách ly hoàn toàn tại `src/data/fixtures/careers.ts` và **TUYỆT ĐỐI KHÔNG sinh ra các trang công khai `/careers/[slug]`**.
+  - Tuyến `/careers` và `/en/careers` hiển thị trạng thái rỗng hợp thức:
+    - VI: *"Hiện chưa có vị trí tuyển dụng chính thức nào được công bố"*.
+    - EN: *"No verified openings currently published"*.
+    - Không bịa đặt số lượng vị trí mở, mức lương, hay địa điểm ảo.
+    - Duy trì khu vực Mạng lưới nhân tài & Bày tỏ quan tâm (*Expression of Interest*) tiếp nhận thông tin ứng viên qua thư chính thức.
+- **An toàn Structured Data (JobPosting Safety Gate):**
+  - Schema `JobPosting` chỉ được phép kích hoạt khi đồng thời thỏa mãn: `career.verificationState === 'verified' && career.applicationStatus === 'open' && career.isPublic === true`.
+  - Do chưa có vị trí tuyển dụng thỏa mãn, 100% trang web không phát sinh schema `JobPosting`.
 
 ---
 
@@ -60,17 +72,17 @@ Hệ thống quản lý nội dung được tách biệt hoàn toàn khỏi logi
 
 - **Bilingual Parity:** Đầy đủ thẻ `canonical`, `hreflang="vi"`, `hreflang="en"`, và `hreflang="x-default"`.
 - **Structured Data JSON-LD:**
-  - Tin tức bài viết: Tích hợp chuẩn `NewsArticle` / `Article` với thông tin xuất bản và tác giả hợp thức.
+  - Tin tức bài viết: Tích hợp chuẩn `NewsArticle` / `Article` với thông tin xuất bản `IVS JSC`.
   - Các trang chi tiết: Tích hợp `BreadcrumbList` định vị ngữ cảnh danh mục.
-  - Tuyệt đối không có schema `JobPosting` giả mạo.
+  - Tuyệt đối không có schema `JobPosting` giả mạo trên toàn bộ trang.
 
 ---
 
 ### 4. Thiết kế Responsive & Trải nghiệm Người dùng (UX/UI)
 
 - Đã xác thực giao diện qua công cụ Browser Subagent trên các độ phân giải tiêu chuẩn:
-  - Mobile: `390 × 844` (iPhone 12/13/14)
-  - Tablet: `768 × 1024` (iPad)
+  - Mobile: `390 × 844`
+  - Tablet: `768 × 1024`
   - Desktop: `1440 × 900` & `1920 × 1080`
 - Bộ lọc danh mục trên trang Impact và Newsroom hoạt động mượt mà bằng Vanilla JavaScript, giữ trang tĩnh 100%, không yêu cầu tải nặng framework runtime.
 - Kiểu chữ hiển thị rõ ràng, ngắt dòng tiếng Việt chuẩn xác, hỗ trợ độ tương phản cao đạt chuẩn WCAG AA.
@@ -79,14 +91,17 @@ Hệ thống quản lý nội dung được tách biệt hoàn toàn khỏi logi
 
 ### 5. Cổng kiểm soát toàn vẹn nội dung & Hạn chế rủi ro (Quality Gates)
 
-Hệ thống kiểm thử tự động `tests/quality-gates.test.mjs` mở rộng 9 nhóm kiểm tra:
-1. **SSG Generation**: 57 trang HTML tĩnh biên dịch đầy đủ trong `dist/`.
-2. **Factual Integrity Scrub**: Quét hồi quy toàn bộ thư mục `dist/` nhằm triệt tiêu các từ khóa bị cấm:
+Hệ thống kiểm thử tự động `tests/quality-gates.test.mjs` đạt 10/10 bài kiểm tra:
+1. **SSG Generation**: 53 trang HTML tĩnh biên dịch đầy đủ trong `dist/`.
+2. **NO Sample Career Routes Emitted**: Khẳng định các file `careers/senior-fullstack-engineer/index.html` v.v. hoàn toàn không tồn tại trong `dist/`.
+3. **Content Integrity & Governance Scrub**: Quét hồi quy toàn bộ `dist/` xác nhận không có các từ khóa bị cấm:
    - Không có Deloitte, Bureau Veritas, ISO, Cambridge/MOET credentials giả lập.
-   - Không có RBAC specifications, corporate audit notices hoặc statutory registry hư cấu.
-3. **No Fake JobPosting Schema**: Khẳng định 100% không phát sinh `"@type": "JobPosting"`.
-4. **Sample Role Transparency**: Bắt buộc mọi trang chi tiết tuyển dụng mẫu đều chứa thông báo minh bạch.
-5. **Zero Regression Routes 01–07**: Các tuyến Homepage, About, Leadership, Business Units, Ecosystem, Governance, Education duy trì nguyên vẹn cấu trúc và hoạt động.
+   - Không có "Tập đoàn", "IVS Group", "Holding Company".
+   - Không có "real case study", "verified case", "điển hình thực tế".
+   - Không có "Ban Biên tập", "IVS Editorial Team".
+4. **No Unverified JobPosting Schema**: Khẳng định 100% không phát sinh `"@type": "JobPosting"`.
+5. **Career Empty State & Expression of Interest Compliant**: Xác thực trạng thái rỗng chuẩn mực và khối tiếp nhận hồ sơ quan tâm.
+6. **Zero Regression Routes 01–07**: Các tuyến Phase 1 duy trì nguyên vẹn cấu trúc và hoạt động.
 
 ---
 
@@ -94,4 +109,4 @@ Hệ thống kiểm thử tự động `tests/quality-gates.test.mjs` mở rộn
 
 1. **Bộ lọc tìm kiếm phía máy khách:** Bộ lọc tin tức hiện tại sử dụng DOM Vanilla JS với quy mô bài viết mẫu. Khi số lượng bài viết vượt quá 100, cần xem xét sinh file chỉ mục tĩnh dạng `.json` để tìm kiếm tức thì.
 2. **Form liên hệ và tiếp nhận hồ sơ:** Cần chuẩn bị kiến trúc xử lý form không lưu trữ trực tiếp (stateless webhook hoặc Cloudflare Turnstile + Worker) khi bước sang Phase 3.
-3. **Phase 3 Scope:** Sẵn sàng tiếp nhận nghiệm thu cho các tuyến còn lại: `14_contact`, `15_corporate_information`, `16_search`, `17_404`, `18_legal`.
+3. **Phase 3 Scope:** Sẵn sàng tiếp nhận triển khai cho các tuyến bổ trợ còn lại: `14_contact`, `15_corporate_information`, `16_search`, `17_404`, `18_legal`.

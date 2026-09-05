@@ -63,9 +63,12 @@ const jsonLd = {
   'description': article.summary,
   'datePublished': article.publishedAt,
   'dateModified': article.updatedAt || article.publishedAt,
-  'author': {
-    '@type': 'Organization',
+  'author': article.author ? {
+    '@type': 'Person',
     'name': article.author,
+  } : {
+    '@type': 'Organization',
+    'name': 'IVS JSC',
     'url': 'https://ivsjsc.com',
   },
   'publisher': {
@@ -130,8 +133,8 @@ const jsonLd = {
               IVS
             </div>
             <div>
-              <span class="font-bold text-ivs-gray-900 block">{article.author}</span>
-              <span class="text-ivs-gray-500 font-mono">Ban phát ngôn và truyền thông doanh nghiệp</span>
+              <span class="font-bold text-ivs-gray-900 block">{article.author || 'IVS JSC'}</span>
+              <span class="text-ivs-gray-500 font-mono">Cổng thông tin doanh nghiệp chính thức</span>
             </div>
           </div>
 

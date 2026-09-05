@@ -303,51 +303,55 @@ const jsonLd = {
     </Container>
   </Section>
 
-  <!-- Section 4: Open Roles & Expression of Interest -->
+  <!-- Section 4: Official Vacancies & Expression of Interest -->
   <Section variant="white" className="py-16 sm:py-20" id="open-roles-registry">
     <Container>
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold block">
-            THÔNG TIN TUYỂN DỤNG & VỊ TRÍ MẪU
+            VỊ TRÍ TUYỂN DỤNG CHÍNH THỨC
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 mt-1">
-            Danh mục vị trí & Tiếp nhận hồ sơ
+            Vị trí mở & Tiếp nhận hồ sơ
           </h2>
         </div>
       </div>
 
-      <!-- Compliance Notice Banner -->
-      <div class="mb-8 p-4 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
-        <span class="font-bold text-base">&#9888;</span>
-        <div class="space-y-1">
-          <span class="font-bold block">Thông báo về tình trạng tuyển dụng công khai:</span>
-          <p class="text-amber-800 leading-relaxed">
-            Hiện tại, IVS JSC không mở đợt tuyển dụng công khai quy mô lớn. Các bản mô tả vị trí dưới đây là <strong>khung năng lực tham khảo (Sample Roles)</strong> nhằm mục đích mô tả cấu trúc nhân sự kỹ thuật. Ứng viên có nguyện vọng hợp tác có thể gửi <strong>hồ sơ quan tâm (Expression of Interest)</strong> về địa chỉ thư chính thức của công ty.
+      <!-- Valid Empty State when no verified openings -->
+      {careers.length === 0 ? (
+        <div class="p-8 sm:p-12 rounded-xl bg-ivs-gray-50 border border-ivs-gray-200 text-center max-w-3xl mx-auto space-y-4">
+          <div class="w-12 h-12 rounded-full bg-ivs-gray-200 text-ivs-gray-600 flex items-center justify-center mx-auto text-xl font-bold font-mono">
+            0
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-ivs-gray-900">
+            Hiện chưa có vị trí tuyển dụng chính thức nào được công bố
+          </h3>
+          <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed max-w-xl mx-auto">
+            IVS JSC hiện không mở các đợt tuyển dụng công khai quy mô lớn. Toàn bộ thông tin tuyển dụng được công bố minh bạch tại chuyên mục này khi có quyết định tiếp nhận chính thức. Chúng tôi duy trì kênh kết nối nhân tài để tiếp nhận hồ sơ quan tâm hợp tác chuyên môn.
           </p>
         </div>
-      </div>
-
-      <!-- Careers List -->
-      <div class="space-y-6">
-        {careers.map((career) => (
-          <CareerCard career={career} lang={lang} />
-        ))}
-      </div>
+      ) : (
+        <div class="space-y-6">
+          {careers.map((career) => (
+            <CareerCard career={career} lang={lang} />
+          ))}
+        </div>
+      )}
 
       <!-- Expression of Interest Box -->
       <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-mono text-ivs-blue-400 font-bold uppercase tracking-wider block">KẾT NỐI CHUYÊN MÔN</span>
           <h3 class="text-lg sm:text-xl font-bold text-white">Gửi hồ sơ bày tỏ quan tâm (Expression of Interest)</h3>
           <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
-            Nếu bạn là kỹ sư giàu kinh nghiệm hoặc chuyên gia sư phạm muốn đồng hành cùng các dự án tại IVS Academy / IVS Tech, vui lòng gửi CV và hồ sơ năng lực về ban tuyển dụng.
+            Chúng tôi luôn chào đón các chuyên gia, giảng viên và kỹ sư quan tâm đến định hướng phát triển giáo dục và công nghệ của IVS JSC. Vui lòng gửi thông tin quan tâm và hồ sơ năng lực qua kênh tiếp nhận chính thức.
           </p>
         </div>
         <a
           href="mailto:contact@ivsjsc.com?subject=Ho%20so%20quan%20tam%20hop%20tac%20-%20IVS%20JSC"
           class="px-6 py-3 rounded bg-ivs-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-700 transition-colors shrink-0"
         >
-          Gửi hồ sơ qua email &rarr;
+          Gửi hồ sơ quan tâm qua email &rarr;
         </a>
       </div>
     </Container>

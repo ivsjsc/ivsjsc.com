@@ -76,7 +76,7 @@ const years = ['all', '2026', '2025'];
             10
           </div>
           <div class="space-y-0.5">
-            <span class="text-xs font-bold text-ivs-gray-900 block">Ban Biên tập IVS JSC</span>
+            <span class="text-xs font-bold text-ivs-gray-900 block">Thông tin Doanh nghiệp IVS JSC</span>
             <span class="text-[11px] font-mono text-ivs-gray-500 block">Xuất bản định kỳ</span>
           </div>
         </div>
@@ -171,7 +171,7 @@ const years = ['all', '2026', '2025'];
 
                 <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-ivs-gray-400">
                   <div class="flex items-center gap-2">
-                    <span class="text-white font-semibold">{featuredArticle.author}</span>
+                    <span class="text-white font-semibold">{featuredArticle.author || 'IVS JSC'}</span>
                     <span>•</span>
                     <span>{featuredArticle.publishedAt}</span>
                   </div>

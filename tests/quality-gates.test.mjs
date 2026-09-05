@@ -56,12 +56,7 @@ test('Phase 1 & Phase 2 Routes generated in dist', () => {
     'en/news/digital-operations-in-education/index.html',
     // Phase 2 Routes: 12 Careers
     'careers/index.html',
-    'en/careers/index.html',
-    // Phase 2 Routes: 13 Job Detail
-    'careers/senior-fullstack-engineer/index.html',
-    'en/careers/senior-fullstack-engineer/index.html',
-    'careers/curriculum-specialist/index.html',
-    'en/careers/curriculum-specialist/index.html'
+    'en/careers/index.html'
   ];
 
   for (const route of expectedRoutes) {
@@ -72,7 +67,28 @@ test('Phase 1 & Phase 2 Routes generated in dist', () => {
   }
 });
 
-test('Content Integrity Gate - No fabricated claims in dist', () => {
+test('MANDATORY GATE - NO sample/demo career vacancy routes emitted in dist', () => {
+  const prohibitedPaths = [
+    'careers/senior-fullstack-engineer/index.html',
+    'en/careers/senior-fullstack-engineer/index.html',
+    'careers/curriculum-specialist/index.html',
+    'en/careers/curriculum-specialist/index.html',
+    'careers/senior-fullstack-engineer',
+    'en/careers/senior-fullstack-engineer',
+    'careers/curriculum-specialist',
+    'en/careers/curriculum-specialist'
+  ];
+
+  for (const prohibited of prohibitedPaths) {
+    const fullPath = path.join(distDir, prohibited);
+    assert.ok(
+      !fs.existsSync(fullPath),
+      `Prohibited sample career route must NOT exist in production build: ${prohibited}`
+    );
+  }
+});
+
+test('Content Integrity Gate - No fabricated claims or prohibited governance wording in dist', () => {
   const forbiddenPatterns = [
     /ISO\s*(?:9001|27001)/i,
     /Bureau\s*Veritas/i,
@@ -87,7 +103,16 @@ test('Content Integrity Gate - No fabricated claims in dist', () => {
     /Sarah\s*Jenkins/i,
     /Michael\s*Chang/i,
     /Cambridge\s*(?:Assessment|benchmark)/i,
-    /MOET\s*(?:framework|instructional)/i
+    /MOET\s*(?:framework|instructional)/i,
+    // Content Governance Pass rules:
+    /Tập\s+đoàn(?:\s+IVS)?/i,
+    /IVS\s+Group/i,
+    /Holding\s+Company/i,
+    /real\s+case\s+study/i,
+    /verified\s+case/i,
+    /điển\s+hình\s+thực\s+tế/i,
+    /Ban\s+Biên\s+tập/i,
+    /IVS\s+Editorial\s+Team/i
   ];
 
   function checkDir(dir) {
@@ -122,8 +147,7 @@ test('SEO & Hreflang Canonical Tags in Phase 2 Routes', () => {
     ['news/index.html', 'en/news/index.html'],
     ['careers/index.html', 'en/careers/index.html'],
     ['impact/campus-operations-modernization/index.html', 'en/impact/campus-operations-modernization/index.html'],
-    ['news/ivs-corporate-strategy-2026/index.html', 'en/news/ivs-corporate-strategy-2026/index.html'],
-    ['careers/senior-fullstack-engineer/index.html', 'en/careers/senior-fullstack-engineer/index.html']
+    ['news/ivs-corporate-strategy-2026/index.html', 'en/news/ivs-corporate-strategy-2026/index.html']
   ];
 
   for (const [viRel, enRel] of testPairs) {
@@ -142,26 +166,25 @@ test('SEO & Hreflang Canonical Tags in Phase 2 Routes', () => {
   }
 });
 
-test('MANDATORY GATE - Absolutely NO JobPosting Structured Data in Career Routes', () => {
-  const careerFiles = [
-    'careers/index.html',
-    'en/careers/index.html',
-    'careers/senior-fullstack-engineer/index.html',
-    'en/careers/senior-fullstack-engineer/index.html',
-    'careers/curriculum-specialist/index.html',
-    'en/careers/curriculum-specialist/index.html'
-  ];
-
-  for (const file of careerFiles) {
-    const filePath = path.join(distDir, file);
-    assert.ok(fs.existsSync(filePath), `File should exist: ${file}`);
-    const content = fs.readFileSync(filePath, 'utf-8');
-    assert.ok(
-      !content.includes('"@type":"JobPosting"') &&
-      !content.includes('"@type": "JobPosting"'),
-      `Mandatory Gate Failed: Career page ${file} must NOT emit JobPosting structured data!`
-    );
+test('MANDATORY GATE - Absolutely NO JobPosting Structured Data in Any Route', () => {
+  function checkDirForJobPosting(dir) {
+    const files = fs.readdirSync(dir, { withFileTypes: true });
+    for (const file of files) {
+      const fullPath = path.join(dir, file.name);
+      if (file.isDirectory()) {
+        checkDirForJobPosting(fullPath);
+      } else if (file.name.endsWith('.html')) {
+        const content = fs.readFileSync(fullPath, 'utf-8');
+        assert.ok(
+          !content.includes('"@type":"JobPosting"') &&
+          !content.includes('"@type": "JobPosting"'),
+          `Mandatory Safety Rule Failed: File ${fullPath} must NOT emit JobPosting structured data!`
+        );
+      }
+    }
   }
+
+  checkDirForJobPosting(distDir);
 });
 
 test('Structured Data - News Articles have Article/NewsArticle schema', () => {
@@ -190,9 +213,7 @@ test('BreadcrumbList Schema present on Detail Routes', () => {
     'impact/campus-operations-modernization/index.html',
     'en/impact/campus-operations-modernization/index.html',
     'news/ivs-corporate-strategy-2026/index.html',
-    'en/news/ivs-corporate-strategy-2026/index.html',
-    'careers/senior-fullstack-engineer/index.html',
-    'en/careers/senior-fullstack-engineer/index.html'
+    'en/news/ivs-corporate-strategy-2026/index.html'
   ];
 
   for (const file of detailFiles) {
@@ -206,15 +227,29 @@ test('BreadcrumbList Schema present on Detail Routes', () => {
   }
 });
 
-test('Career demo vacancies clearly identified as sample roles', () => {
+test('Career empty state and expression of interest compliant', () => {
   const viCareers = fs.readFileSync(path.join(distDir, 'careers/index.html'), 'utf-8');
   const enCareers = fs.readFileSync(path.join(distDir, 'en/careers/index.html'), 'utf-8');
 
-  // Must contain sample role indicators and expression of interest
-  assert.ok(viCareers.includes('Bản mẫu cấu trúc') || viCareers.includes('Khung tham khảo'), 'VI Careers must have sample indicator');
-  assert.ok(enCareers.includes('Sample Role') || enCareers.includes('Reference Spec'), 'EN Careers must have sample indicator');
-  assert.ok(viCareers.includes('Expression of Interest') || viCareers.includes('hồ sơ quan tâm'), 'VI Careers must have expression of interest');
-  assert.ok(enCareers.includes('Expression of Interest'), 'EN Careers must have expression of interest');
+  // Must contain compliant empty state
+  assert.ok(
+    viCareers.includes('Hiện chưa có vị trí tuyển dụng chính thức nào được công bố'),
+    'VI Careers must have clear empty state message'
+  );
+  assert.ok(
+    enCareers.includes('No verified openings currently published'),
+    'EN Careers must have clear empty state message'
+  );
+
+  // Must contain Expression of Interest / Talent Network
+  assert.ok(
+    viCareers.includes('Expression of Interest') || viCareers.includes('bày tỏ quan tâm'),
+    'VI Careers must have Expression of Interest section'
+  );
+  assert.ok(
+    enCareers.includes('Expression of Interest') || enCareers.includes('TALENT NETWORK'),
+    'EN Careers must have Expression of Interest section'
+  );
 });
 
 test('Regression Gate - Phase 1 Routes (01-07) intact with full navigation', () => {

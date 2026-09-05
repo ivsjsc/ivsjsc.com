@@ -11,7 +11,12 @@ import { getLocalizedPath } from '../../i18n/utils';
 import type { Career } from '../../types/content';
 
 export function getStaticPaths() {
-  const careers = careersData.vi;
+  const careers = (careersData.vi || []).filter(
+    (career) =>
+      career.verificationState === 'verified' &&
+      career.isPublic === true &&
+      career.applicationStatus === 'open'
+  );
   return careers.map((career) => ({
     params: { slug: career.slug },
     props: { career },
@@ -35,18 +40,46 @@ const isAcademy = career.division === 'IVS Academy';
 const isTech = career.division === 'IVS Tech';
 const badgeVariant = isAcademy ? 'teal' : isTech ? 'blue' : 'gray';
 
-// MANDATORY QUALITY GATE: Career routes must NOT emit JobPosting structured data.
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  'name': `${career.title} (Khung năng lực mẫu) — IVS JSC`,
-  'description': career.summary,
-  'publisher': {
-    '@type': 'Organization',
-    'name': 'IVS JSC',
-    'url': 'https://ivsjsc.com',
-  },
-};
+// MANDATORY SAFETY RULE: JobPosting structured data may only exist when ALL are true:
+// career.verificationState === 'verified' && career.applicationStatus === 'open' && career.isPublic === true
+const isEligibleForJobPosting =
+  career.verificationState === 'verified' &&
+  career.applicationStatus === 'open' &&
+  career.isPublic === true;
+
+const jsonLd = isEligibleForJobPosting
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      'title': career.title,
+      'description': career.summary,
+      'datePosted': career.publishedAt,
+      'employmentType': career.employmentType,
+      'hiringOrganization': {
+        '@type': 'Organization',
+        'name': 'IVS JSC',
+        'sameAs': 'https://ivsjsc.com',
+      },
+      'jobLocation': {
+        '@type': 'Place',
+        'address': {
+          '@type': 'PostalAddress',
+          'addressLocality': career.location,
+          'addressCountry': 'VN',
+        },
+      },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      'name': `${career.title} — IVS JSC`,
+      'description': career.summary,
+      'publisher': {
+        '@type': 'Organization',
+        'name': 'IVS JSC',
+        'url': 'https://ivsjsc.com',
+      },
+    };
 ---
 
 <CorporateLayout

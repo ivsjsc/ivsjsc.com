@@ -69,6 +69,7 @@ export interface CaseStudy {
   relatedEcosystemEntities?: string[];
   featured: boolean;
   publishedAt: string;
+  verificationState: 'verified' | 'configured' | 'draft';
   seo?: {
     title: string;
     description: string;
@@ -91,7 +92,8 @@ export interface Article {
   title: string;
   summary: string;
   category: 'Corporate' | 'Education' | 'Technology' | 'Research' | 'Product Updates' | 'Community';
-  author: string;
+  author?: string;
+  verificationState?: 'verified' | 'configured' | 'draft';
   publishedAt: string;
   updatedAt?: string;
   hero?: {
@@ -130,7 +132,9 @@ export interface Career {
   applicationStatus: 'sample' | 'expression-of-interest' | 'closed' | 'open';
   publishedAt: string;
   isSample: boolean;
-  division?: 'Corporate Holding' | 'IVS Academy' | 'IVS Tech';
+  isPublic: boolean;
+  verificationState: 'verified' | 'configured' | 'draft';
+  division?: 'Corporate / Master Brand' | 'IVS Academy' | 'IVS Tech';
   seo?: {
     title: string;
     description: string;

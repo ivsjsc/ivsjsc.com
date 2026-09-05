@@ -53,7 +53,7 @@ const getBadgeVariant = (category: string) => {
 
   <div class="pt-4 border-t border-ivs-gray-100 flex items-center justify-between text-xs text-ivs-gray-500">
     <span class="font-medium text-ivs-gray-700 truncate max-w-[200px]">
-      {article.author}
+      {article.author || 'IVS JSC'}
     </span>
     <span class="font-mono text-[11px] text-ivs-gray-400 flex-shrink-0">
       {article.readingTimeMinutes || 4} {lang === 'vi' ? 'phút đọc' : 'min read'}

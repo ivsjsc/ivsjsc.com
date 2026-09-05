@@ -95,19 +95,19 @@ Implementation follows a strict multi-phase methodology designed to ensure desig
 ### Phase 2 — Core Routes & Structured Content Collections (COMPLETE)
 - [x] Implement typed content models in `src/types/content.ts`:
   - `CaseStudy`, `Article`, and `Career` with bilingual support and backward-compatible properties.
-- [x] Author verified Vietnamese and English seed content with zero fabricated claims:
-  - `src/data/caseStudies.ts` (3 verified case studies, qualitative outcomes, zero unverified metrics).
-  - `src/data/articles.ts` (3 verified articles, institutional attribution "Ban Biên tập IVS" / "IVS Editorial Team").
-  - `src/data/careers.ts` (2 verified competency specifications, labeled internally as sample roles, zero fake open vacancies).
+- [x] Author verified and configured Vietnamese and English content with zero fabricated claims:
+  - `src/data/caseStudies.ts` (3 configured case studies, neutral qualitative outcomes, zero unverified metrics).
+  - `src/data/articles.ts` (3 configured articles, corporate attribution without invented editorial identities).
+  - `src/data/careers.ts` (0 active public vacancies; sample competency profiles quarantined in `src/data/fixtures/careers.ts`).
 - [x] Implement and accept canonical routes 08–13 with full VI/EN bilingual parity:
   - Route 08: `/impact` & `/en/impact` (Case study directory, category filtering, qualitative outcomes, corporate CTA).
-  - Route 09: `/impact/[slug]` & `/en/impact/[slug]` (Static generation for 3 case studies, 5 narrative sections, BreadcrumbList schema).
+  - Route 09: `/impact/[slug]` & `/en/impact/[slug]` (Static generation for 3 configured case studies, 5 narrative sections, BreadcrumbList schema).
   - Route 10: `/news` & `/en/news` (Newsroom directory, featured story, lightweight client search, category scroll, year archive).
   - Route 11: `/news/[slug]` & `/en/news/[slug]` (Static generation for 3 articles, reading progress bar, index, share actions, NewsArticle schema).
-  - Route 12: `/careers` & `/en/careers` (Why IVS, 6 areas of work, 4 working principles, open roles directory with sample role banner, 4 recruitment stages).
-  - Route 13: `/careers/[slug]` & `/en/careers/[slug]` (Static generation for configured roles, prominent sample role notice, informational CTA, MANDATORY: ZERO JobPosting schema).
+  - Route 12: `/careers` & `/en/careers` (Why IVS, 6 areas of work, 4 working principles, compliant empty state for verified openings, Talent Network & Expression of Interest).
+  - Route 13: `/careers/[slug]` & `/en/careers/[slug]` (Safety-gated route: emits 0 public pages when no verified vacancies exist; sample profiles excluded from production generation; zero unverified JobPosting schema).
 - [x] Regression testing: verified routes 01–07 remain completely functional and intact.
-- [x] Quality Gates validated: Build, Typecheck, Lint, Tests, No fake careers, SEO, Accessibility pass.
+- [x] Quality Gates validated: Build (53 pages), Typecheck, Lint, Tests, No fake careers, SEO, Accessibility pass.
 
 ### Phase 3 — Remaining Supporting Routes & Client Search Island
 - [ ] Route 14: `/contact` & `/en/contact` (Contact channels, form validation, disabled state if destination unconfigured).
@@ -135,7 +135,7 @@ Every gate must achieve `PASS` status before production sign-off:
 
 | Quality Gate | Pass Criteria | Validation Method | Phase 2 Status |
 |---|---|---|---|
-| **GATE 1: BUILD** | Zero compile errors, zero missing assets, clean static bundle. | `npm run build` (57 pages built) | **PASS** |
+| **GATE 1: BUILD** | Zero compile errors, zero missing assets, clean static bundle. | `npm run build` (53 pages built) | **PASS** |
 | **GATE 2: TYPECHECK** | Zero TypeScript errors across all `.astro`, `.ts`, `.tsx` files. | `npm run typecheck` (`tsc --noEmit`) & `npm run check` (`astro check`) | **PASS** |
 | **GATE 3: LINT** | Real ESLint linting with `eslint-plugin-astro` and `typescript-eslint`. | `npm run lint` (`eslint .`) | **PASS** |
 | **GATE 4: 20 REFERENCES** | All canonical designs reviewed and mapped to components. | Screen-by-screen compliance | **PASS** |
