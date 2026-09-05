@@ -3,7 +3,6 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const sourceRoot = 'd:/IVS/Website/ivs.github.io';
-const imagesDir = path.join(sourceRoot, 'images');
 
 const candidatePaths = [
   'images/pages/ivs_solutions.jpg',

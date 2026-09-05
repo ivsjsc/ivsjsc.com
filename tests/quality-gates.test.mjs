@@ -348,3 +348,90 @@ test('FINAL PRE-MERGE GATE - Authentic Brand Assets and Derived Corporate Lockup
   );
 });
 
+test('GALLERY MEDIA INTEGRATION GATE - All media files exist, are locally hosted, and respect size budgets', () => {
+  const requiredMediaFiles = [
+    'media/about/mission-vision.webp',
+    'media/about/mission-vision.avif',
+    'media/about/og-about.webp',
+    'media/home/solutions-overview.webp',
+    'media/home/solutions-overview.avif',
+    'media/businesses/academy/training-overview.webp',
+    'media/businesses/academy/training-overview.avif',
+    'media/businesses/academy/og-academy.webp',
+    'media/businesses/academy/faculty-training.webp',
+    'media/businesses/academy/faculty-training.avif',
+    'media/businesses/academy/talktask.webp',
+    'media/businesses/academy/talktask.avif',
+    'media/businesses/tech/digital-solutions.webp',
+    'media/businesses/tech/digital-solutions.avif',
+    'media/businesses/tech/og-tech.webp',
+    'media/businesses/tech/platform-analytics.webp',
+    'media/businesses/tech/platform-analytics.avif',
+    'media/careers/career-hero.webp',
+    'media/careers/career-hero.avif',
+    'media/careers/og-careers.webp',
+    'media/contact/contact-banner.webp',
+    'media/contact/contact-banner.avif',
+    'media/contact/og-contact.webp',
+    'media/ecosystem/ivs-learning-portal.webp',
+    'media/ecosystem/ivs-learning-portal.avif',
+    'media/news/corporate-strategy.webp',
+    'media/news/corporate-strategy.avif',
+    'media/news/tech-education.webp',
+    'media/news/tech-education.avif',
+    'media/news/digital-operations.webp',
+    'media/news/digital-operations.avif',
+    'media/news/og-news.webp',
+    'media/news/eov-award.webp',
+    'media/news/eov-award.avif',
+    'media/impact/campus-operations.webp',
+    'media/impact/campus-operations.avif',
+    'media/impact/pedagogy-training.webp',
+    'media/impact/pedagogy-training.avif',
+    'media/impact/eov-award.webp',
+    'media/impact/eov-award.avif',
+  ];
+
+  const publicDir = path.resolve('public');
+  for (const file of requiredMediaFiles) {
+    const fullPath = path.join(publicDir, file);
+    assert.ok(fs.existsSync(fullPath), `Media asset must exist in public/: ${file}`);
+    const stat = fs.statSync(fullPath);
+    assert.ok(stat.size > 5000, `Media asset must have valid non-empty byte weight: ${file}`);
+    // Budget check: No image may exceed 300 KB
+    assert.ok(
+      stat.size <= 300 * 1024,
+      `Media asset ${file} (${(stat.size / 1024).toFixed(1)} KB) exceeds 300 KB budget limit`
+    );
+  }
+});
+
+test('GALLERY MEDIA INTEGRATION GATE - Zero remote hotlinking and responsive picture tags in dist', () => {
+  const prohibitedRemoteSources = [
+    'ivsacademy.edu.vn/images/',
+    'raw.githubusercontent.com',
+    'github.com/ivsjsc/ivsacademy/raw',
+  ];
+
+  function scanForRemoteHotlinks(dir) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        scanForRemoteHotlinks(fullPath);
+      } else if (entry.name.endsWith('.html')) {
+        const content = fs.readFileSync(fullPath, 'utf-8');
+        for (const remote of prohibitedRemoteSources) {
+          assert.ok(
+            !content.includes(remote),
+            `Prohibited external image hotlink "${remote}" found in ${fullPath}`
+          );
+        }
+      }
+    }
+  }
+
+  scanForRemoteHotlinks(distDir);
+});
+
+

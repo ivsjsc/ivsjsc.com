@@ -29,6 +29,24 @@ const caseStudyUrl = getLocalizedPath(`/impact/${caseStudy.slug}`, lang);
       </span>
     </div>
 
+    {caseStudy.image && (
+      <div class="mb-4 overflow-hidden rounded-md border border-ivs-gray-100 aspect-[16/9] bg-ivs-gray-50">
+        <picture>
+          <source srcset={caseStudy.image.replace('.webp', '.avif')} type="image/avif" />
+          <source srcset={caseStudy.image} type="image/webp" />
+          <img
+            src={caseStudy.image}
+            alt={caseStudy.title}
+            width="600"
+            height="338"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </div>
+    )}
+
     <h3 class="text-lg font-bold text-ivs-gray-900 group-hover:text-ivs-blue-600 transition-colors mb-3 leading-snug">
       <a href={caseStudyUrl} class="focus-visible:outline-none">
         {caseStudy.title}

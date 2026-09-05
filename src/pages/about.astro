@@ -21,6 +21,7 @@ const breadcrumbs = [
   description="Tìm hiểu về mô hình tổ chức, triết lý vận hành và kiến trúc trục kép kết nối giáo dục thực chiến và nghiên cứu công nghệ của IVS JSC."
   lang={lang}
   breadcrumbs={breadcrumbs}
+  image="/media/about/og-about.webp"
 >
   <!-- Page Header & Breadcrumbs -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
@@ -58,6 +59,26 @@ const breadcrumbs = [
         </div>
 
         <div class="lg:col-span-7 space-y-6 text-base sm:text-lg text-ivs-gray-600 leading-relaxed">
+          <div class="overflow-hidden rounded-xl border border-ivs-gray-200 shadow-subtle bg-ivs-gray-50">
+            <picture>
+              <source srcset="/media/about/mission-vision.avif" type="image/avif" />
+              <source srcset="/media/about/mission-vision.webp" type="image/webp" />
+              <img
+                src="/media/about/mission-vision.webp"
+                alt="Biểu trưng Sứ mệnh và Tầm nhìn của Công ty Cổ phần IVS"
+                width="1200"
+                height="800"
+                class="w-full h-64 sm:h-72 object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <div class="p-3 bg-ivs-gray-50 border-t border-ivs-gray-100 text-xs text-ivs-gray-500 font-mono flex items-center justify-between">
+              <span>HỒ SƠ ĐỊNH HƯỚNG CHIẾN LƯỢC</span>
+              <span>IVS JSC CORPORATE</span>
+            </div>
+          </div>
+
           <p class="font-medium text-ivs-gray-900 text-lg sm:text-xl leading-snug">
             Công ty Cổ phần IVS (IVS JSC) được xây dựng trên một nguyên tắc kiên định: nền tảng công nghệ số và công tác đào tạo nhân lực không thể tiếp tục hoạt động như hai thực thể tách rời.
           </p>

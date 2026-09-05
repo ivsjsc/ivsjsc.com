@@ -135,6 +135,7 @@ const jsonLd = {
   lang={lang}
   breadcrumbs={breadcrumbs}
   structuredData={jsonLd}
+  image="/media/careers/og-careers.webp"
 >
   <!-- Top Meta Ledger Bar -->
   <div class="bg-ivs-gray-50 border-b border-ivs-gray-200">
@@ -180,15 +181,33 @@ const jsonLd = {
           </div>
         </div>
 
-        <div class="lg:col-span-4 bg-ivs-gray-50 border border-ivs-gray-200 p-6 rounded-lg space-y-4">
-          <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold block">
-            Nguyên tắc tiếp nhận nhân sự
-          </span>
-          <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
-            Mọi vị trí tại IVS JSC đều gắn liền với kế hoạch phát triển thực chất. Chúng tôi không đăng tải tin tuyển dụng ảo và luôn phản hồi minh bạch tới các ứng viên gửi hồ sơ quan tâm.
-          </p>
-          <div class="pt-2 border-t border-ivs-gray-200 text-xs font-mono text-ivs-blue-600 font-semibold">
-            IVS ACADEMY • IVS TECH
+        <div class="lg:col-span-4 space-y-4">
+          <div class="overflow-hidden rounded-lg border border-ivs-gray-200 shadow-subtle bg-white">
+            <picture>
+              <source srcset="/media/careers/career-hero.avif" type="image/avif" />
+              <source srcset="/media/careers/career-hero.webp" type="image/webp" />
+              <img
+                src="/media/careers/career-hero.webp"
+                alt="Không gian làm việc và hoạt động phát triển nghề nghiệp tại IVS JSC"
+                width="1024"
+                height="624"
+                class="w-full h-48 object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+
+          <div class="bg-ivs-gray-50 border border-ivs-gray-200 p-6 rounded-lg space-y-4">
+            <span class="text-xs font-mono uppercase tracking-wider text-ivs-gray-500 font-bold block">
+              Nguyên tắc tiếp nhận nhân sự
+            </span>
+            <p class="text-xs sm:text-sm text-ivs-gray-600 leading-relaxed">
+              Mọi vị trí tại IVS JSC đều gắn liền với kế hoạch phát triển thực chất. Chúng tôi không đăng tải tin tuyển dụng ảo và luôn phản hồi minh bạch tới các ứng viên gửi hồ sơ quan tâm.
+            </p>
+            <div class="pt-2 border-t border-ivs-gray-200 text-xs font-mono text-ivs-blue-600 font-semibold">
+              IVS ACADEMY • IVS TECH
+            </div>
           </div>
         </div>
       </div>

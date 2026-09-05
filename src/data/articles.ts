@@ -14,6 +14,7 @@ export const articlesData: Record<Locale, Article[]> = {
       publishedAt: '2026-02-01',
       updatedAt: '2026-02-15',
       hero: {
+        src: '/media/news/corporate-strategy.webp',
         alt: 'Định hướng chiến lược phát triển hệ sinh thái IVS JSC',
         caption: 'Mô hình phát triển kết nối chặt chẽ giữa đào tạo nhân lực và kỹ thuật phần mềm doanh nghiệp.'
       },
@@ -58,6 +59,7 @@ export const articlesData: Record<Locale, Article[]> = {
       verificationState: 'configured',
       publishedAt: '2026-01-18',
       hero: {
+        src: '/media/news/tech-education.webp',
         alt: 'Phương pháp đào tạo công nghệ thực chiến tại IVS Academy',
         caption: 'Học viên trực tiếp tham gia đồ án kỹ thuật mô phỏng quy trình sản xuất phần mềm thực tế.'
       },
@@ -96,6 +98,7 @@ export const articlesData: Record<Locale, Article[]> = {
       verificationState: 'configured',
       publishedAt: '2025-12-28',
       hero: {
+        src: '/media/news/digital-operations.webp',
         alt: 'Ứng dụng công nghệ quản trị cơ sở đào tạo',
         caption: 'Giải pháp CenterCare giúp tối ưu hóa điều phối lớp học và sĩ số trên toàn hệ thống.'
       },
@@ -137,6 +140,7 @@ export const articlesData: Record<Locale, Article[]> = {
       publishedAt: '2026-02-01',
       updatedAt: '2026-02-15',
       hero: {
+        src: '/media/news/corporate-strategy.webp',
         alt: 'IVS JSC Ecosystem Strategic Direction',
         caption: 'A coordinated model bridging technical workforce cultivation with enterprise software engineering.'
       },
@@ -181,6 +185,7 @@ export const articlesData: Record<Locale, Article[]> = {
       verificationState: 'configured',
       publishedAt: '2026-01-18',
       hero: {
+        src: '/media/news/tech-education.webp',
         alt: 'Applied Tech Education Methodology at IVS Academy',
         caption: 'Students directly engage in engineering capstones simulating real software production cycles.'
       },
@@ -219,6 +224,7 @@ export const articlesData: Record<Locale, Article[]> = {
       verificationState: 'configured',
       publishedAt: '2025-12-28',
       hero: {
+        src: '/media/news/digital-operations.webp',
         alt: 'Educational Operations Technology Application',
         caption: 'CenterCare optimizes attendance tracking and facility resource distribution across campuses.'
       },
