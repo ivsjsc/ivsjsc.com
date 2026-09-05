@@ -49,7 +49,7 @@ export const ui = {
     'ui.back': 'Quay lại',
     'ui.verifiedBadge': 'Đơn vị thành viên IVS',
     'ui.contactPrompt': 'Hợp tác cùng IVS',
-    'ui.contactDescription': 'Kết nối với Hội đồng quản trị và các khối chức năng IVS JSC.',
+    'ui.contactDescription': 'Kết nối với đội ngũ phụ trách IVS JSC.',
   },
   en: {
     // Navigation
@@ -97,7 +97,7 @@ export const ui = {
     'ui.back': 'Back',
     'ui.verifiedBadge': 'IVS Operating Entity',
     'ui.contactPrompt': 'Partner with IVS',
-    'ui.contactDescription': 'Connect with IVS JSC corporate leadership and specialized teams.',
+    'ui.contactDescription': 'Connect with IVS JSC teams.',
   },
 } as const;
 
