@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "secondary": "#0051d5", "error": "#ba1a1a", "on-background": "#0b1c30", "on-error": "#ffffff", "on-primary-fixed-variant": "#3e4660", "surface-tint": "#565d79", "on-tertiary-container": "#0c9488", "surface-container-highest": "#d3e4fe", "on-secondary-fixed": "#00174b", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#131a33", "tertiary-fixed": "#89f5e7", "outline-variant": "#c6c6ce", "tertiary-fixed-dim": "#6bd8cb", "surface-container-high": "#dce9ff", "on-primary": "#ffffff", "primary-fixed": "#dbe1ff", "on-tertiary-fixed-variant": "#005049", "on-secondary-fixed-variant": "#003ea8", "primary-fixed-dim": "#bec5e5", "surface-variant": "#d3e4fe", "secondary-fixed-dim": "#b4c5ff", "surface-bright": "#f8f9ff", "inverse-primary": "#bec5e5", "tertiary": "#000000", "on-tertiary": "#ffffff", "inverse-surface": "#213145", "on-surface": "#0b1c30", "secondary-fixed": "#dbe1ff", "on-error-container": "#93000a", "primary-container": "#131a33", "primary": "#000000", "on-secondary-container": "#fefcff", "inverse-on-surface": "#eaf1ff", "surface-dim": "#cbdbf5", "on-tertiary-fixed": "#00201d", "background": "#f8f9ff", "secondary-container": "#316bf3", "surface": "#f8f9ff", "on-secondary": "#ffffff", "surface-container-low": "#eff4ff", "on-surface-variant": "#45464d", "on-primary-container": "#7b83a0", "tertiary-container": "#00201d", "outline": "#76767e", "surface-container": "#e5eeff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.5rem", "space-xl": "2rem", "space-4xl": "6rem", "space-lg": "1.5rem", "gutter-tablet": "1.5rem", "gutter-mobile": "1rem", "gutter-desktop": "2rem", "space-2xl": "3rem", "max-content-width": "80rem", "space-md": "1rem", "space-2xs": "0.25rem", "space-3xl": "4.5rem", "space-3xs": "0.125rem", "space-sm": "0.75rem" }, "fontFamily": { "headline-lg": [ "Plus Jakarta Sans" ], "label-sm": [ "Manrope" ], "body-lg": [ "Manrope" ], "headline-display-mobile": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "metadata-mono": [ "Courier Prime" ], "headline-display": [ "Plus Jakarta Sans" ], "body-md": [ "Manrope" ], "headline-sm": [ "Plus Jakarta Sans" ], "body-sm": [ "Manrope" ], "label-md": [ "Manrope" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ] }, "fontSize": { "headline-lg": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-sm": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "headline-display-mobile": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "headline-md": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "metadata-mono": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "400" } ], "headline-display": [ "3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-sm": [ "1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-sm": [ "0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.005em", "fontWeight": "400" } ], "label-md": [ "0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-lg-mobile": [ "1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-max-content-width mx-auto px-gutter-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm" data-path="overview" href="#"><img alt="IVS JSC Master Corporate Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><div class="hidden sm:flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">IVS JSC</span><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant">Joint Stock Company</span></div></a></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold rounded-lg"><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-surface-container-high text-on-surface font-semibold rounded-lg" data-path="overview" href="#">About</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="businesses" href="#">Businesses</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="ecosystem" href="#">Ecosystem</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="impact" href="#">Impact</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="news" href="#">News</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="careers" href="#">Careers</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container p-space-3xs rounded-full font-metadata-mono text-metadata-mono"><button class="px-space-xs py-space-3xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button><span class="text-outline-variant">|</span><button class="px-space-xs py-space-3xs rounded bg-surface-container-lowest font-bold text-on-surface shadow-sm" type="button">EN</button></div><button aria-label="Search Archive" class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><a class="hidden sm:inline-flex items-center px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all" data-path="contact" href="#">Contact IVS</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<div class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center gap-space-3xs px-space-xs py-space-3xs rounded bg-surface-container font-metadata-mono text-metadata-mono text-secondary font-bold tracking-wider uppercase">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              SPEC-2025-V2.4
+            </span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">DESIGN.MD AUDIT PASSED</span>
+</div>
+<h1 class="font-headline-display text-headline-display text-on-surface tracking-tight">Component Library</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Canonical design tokens, interactive component states, and layout primitives for the IVS Joint Stock Company enterprise ecosystem.</p>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-space-xs rounded-lg shadow-sm">
+<div class="flex flex-col items-end pr-space-sm border-r border-outline-variant/30">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant">WCAG Target</span>
+<span class="font-label-md text-label-md font-bold text-on-surface">AA Conformance</span>
+</div>
+<div class="flex flex-col items-end pl-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant">Base Grid</span>
+<span class="font-label-md text-label-md font-bold text-secondary">4pt Subdivision</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-max-content-width mx-auto px-gutter-desktop py-space-2xl flex flex-col gap-space-3xl w-full">
+<!-- SECTION 1: HEADER & NAVIGATION -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">01</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Header &amp; Global Shell Navigation</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">SPECIFICATION RUNTIME</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Desktop Navigation Header (Simulated Sandbox)</span>
+<span class="px-space-xs py-space-3xs rounded bg-surface-container font-metadata-mono text-metadata-mono text-on-surface-variant">Viewport &gt;= 1200px</span>
+</div>
+<div class="w-full rounded-lg bg-surface-container-lowest p-space-md shadow-sm">
+<div class="w-full flex items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-sm">
+<img alt="IVS JSC Master Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">IVS JSC</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">Corporate</span>
+</div>
+</div>
+</div>
+<nav class="hidden lg:flex items-center gap-space-xs">
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded" href="#">About</a>
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface bg-surface-container font-semibold rounded" href="#">Businesses</a>
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded" href="#">Ecosystem</a>
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded" href="#">Impact</a>
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded" href="#">News</a>
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded" href="#">Careers</a>
+<a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors rounded" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center bg-surface-container p-space-3xs rounded font-metadata-mono text-metadata-mono">
+<button class="px-space-xs py-space-3xs rounded text-on-surface-variant hover:text-on-surface" type="button">VI</button>
+<span class="text-outline-variant">|</span>
+<button class="px-space-xs py-space-3xs rounded bg-surface-container-lowest font-bold text-on-surface shadow-sm" type="button">EN</button>
+</div>
+<button aria-label="Search" class="p-space-xs text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="px-space-md py-space-xs rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container" type="button">Contact IVS</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: MOBILE HEADER & DRAWER -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">02</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Mobile Header &amp; Drawer Preview</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">RESPONSIVE OVERLAY</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Mobile Header State</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">360px - 768px</span>
+</div>
+<div class="w-full rounded-lg bg-surface p-space-sm shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<img alt="IVS Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">IVS JSC</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Search" class="p-space-xs text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button aria-label="Menu" class="p-space-xs bg-surface-container rounded text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Active Off-Canvas Drawer View</span>
+<span class="px-space-xs py-space-3xs rounded bg-surface-container font-metadata-mono text-metadata-mono text-secondary font-bold">OPEN STATE</span>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-lg shadow-md p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
+<div class="flex items-center gap-space-xs">
+<img alt="IVS JSC" class="h-5 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/>
+<span class="font-label-md text-label-md font-bold text-on-surface">Navigation</span>
+</div>
+<button aria-label="Close" class="p-space-2xs text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-2xs font-label-md text-label-md">
+<a class="px-space-sm py-space-xs bg-surface-container text-on-surface rounded font-bold flex items-center justify-between" href="#">
+<span>Businesses</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<a class="px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded transition-colors flex items-center justify-between" href="#">
+<span>Ecosystem</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<a class="px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded transition-colors flex items-center justify-between" href="#">
+<span>Impact &amp; Governance</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+<a class="px-space-sm py-space-xs text-on-surface-variant hover:text-on-surface hover:bg-surface-container rounded transition-colors flex items-center justify-between" href="#">
+<span>Careers</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="pt-space-xs border-t border-surface-container flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">LOCALE</span>
+<div class="flex items-center gap-space-xs font-metadata-mono text-metadata-mono">
+<span class="font-bold text-on-surface">EN (English)</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant">VI</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: BUTTONS & INTERACTIVE STATES -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">03</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Buttons &amp; Interactive States</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">ALL REQUIRED VARIANTS</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl flex flex-col gap-space-xl overflow-x-auto">
+<div class="grid grid-cols-6 gap-space-md items-center font-metadata-mono text-metadata-mono uppercase text-on-surface-variant border-b border-surface-container pb-space-xs min-w-[700px]">
+<div>Variant</div>
+<div>Default</div>
+<div>Hover</div>
+<div>Focus (2px Ring)</div>
+<div>Active</div>
+<div>Disabled</div>
+</div>
+<!-- Primary Button -->
+<div class="grid grid-cols-6 gap-space-md items-center min-w-[700px]">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Primary</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">#0B132B / Black</span>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Action</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-primary-container text-on-primary font-label-md text-label-md transition-colors shadow-sm" type="button">Hover</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-primary text-on-primary font-label-md text-label-md ring-2 ring-offset-2 ring-secondary" type="button">Focus</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-on-background text-on-primary font-label-md text-label-md scale-95 transition-transform" type="button">Active</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-high text-on-surface-variant/50 font-label-md text-label-md cursor-not-allowed" disabled="" type="button">Disabled</button>
+</div>
+</div>
+<!-- Secondary Button (Outline) -->
+<div class="grid grid-cols-6 gap-space-md items-center min-w-[700px]">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Secondary</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Outline / Framed</span>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-lowest shadow-sm text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-colors" type="button">Secondary</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-low shadow-sm text-on-surface font-label-md text-label-md" type="button">Hover</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-lowest text-on-surface font-label-md text-label-md ring-2 ring-offset-2 ring-secondary" type="button">Focus</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container text-on-surface font-label-md text-label-md scale-95" type="button">Active</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-lowest text-on-surface-variant/40 font-label-md text-label-md cursor-not-allowed shadow-none" disabled="" type="button">Disabled</button>
+</div>
+</div>
+<!-- Ghost Button -->
+<div class="grid grid-cols-6 gap-space-md items-center min-w-[700px]">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Ghost</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Border-free</span>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" type="button">Ghost</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container text-on-surface font-label-md text-label-md" type="button">Hover</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded text-on-surface font-label-md text-label-md ring-2 ring-offset-2 ring-secondary" type="button">Focus</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded bg-surface-container-high text-on-surface font-label-md text-label-md scale-95" type="button">Active</button>
+</div>
+<div>
+<button class="px-space-md py-space-xs rounded text-on-surface-variant/40 font-label-md text-label-md cursor-not-allowed" disabled="" type="button">Disabled</button>
+</div>
+</div>
+<!-- External Link Button -->
+<div class="grid grid-cols-6 gap-space-md items-center min-w-[700px]">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">External Link</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Inline / Icon Arrow</span>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-2xs text-secondary font-label-md text-label-md hover:underline" href="#">
+<span>Portal</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-2xs text-secondary-container font-label-md text-label-md underline" href="#">
+<span>Portal</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-2xs text-secondary font-label-md text-label-md ring-2 ring-offset-2 ring-secondary rounded-sm" href="#">
+<span>Portal</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+<div>
+<a class="inline-flex items-center gap-space-2xs text-on-secondary-fixed font-label-md text-label-md scale-95" href="#">
+<span>Portal</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-2xs text-on-surface-variant/40 font-label-md text-label-md cursor-not-allowed">
+<span>Portal</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: CARDS CATALOG -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">04</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Architectural Cards Suite</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">STANDARDIZED BLUEPRINTS</span>
+</div>
+<!-- Business Unit Cards (Equal Weight) -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">A. Business Unit Cards (Equal Weight Topology)</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- IVS Academy Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container text-on-tertiary-container font-metadata-mono text-metadata-mono font-bold">DIVISION 01</span>
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">IVS Academy</h3>
+<p class="font-metadata-mono text-metadata-mono text-on-surface-variant mt-space-3xs">ACADEMIC EXCELLENCE &amp; WORKFORCE TRAINING</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Global educational leadership delivering accredited curricula, vocational upskilling, and institutional workforce transformation initiatives worldwide.</p>
+<div class="flex items-center gap-space-xs font-metadata-mono text-metadata-mono text-on-surface-variant pt-space-2xs">
+<span>Domain: ivsacademy.edu.vn</span>
+<span>•</span>
+<span>Tier 1 Accredited</span>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between border-t border-surface-container">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-on-tertiary-container font-bold hover:underline" href="https://ivsacademy.edu.vn/" rel="noopener" target="_blank">
+<span>Visit Academy Portal</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">EDU-GLOBAL</span>
+</div>
+</div>
+<!-- IVS Tech Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container text-secondary font-metadata-mono text-metadata-mono font-bold">DIVISION 02</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">IVS Tech</h3>
+<p class="font-metadata-mono text-metadata-mono text-on-surface-variant mt-space-3xs">SYSTEMS ENGINEERING &amp; COMMERCE</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Hardware distribution, custom software pipelines, secure edge hardware integration, and enterprise-scale IT infrastructure deployments.</p>
+<div class="flex items-center gap-space-xs font-metadata-mono text-metadata-mono text-on-surface-variant pt-space-2xs">
+<span>Domain: ivstech.store</span>
+<span>•</span>
+<span>Authorized Distributor</span>
+</div>
+</div>
+<div class="pt-space-md flex items-center justify-between border-t border-surface-container">
+<a class="inline-flex items-center gap-space-xs font-label-md text-label-md text-secondary font-bold hover:underline" href="https://ivstech.store/" rel="noopener" target="_blank">
+<span>Visit Tech Store</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">TECH-SOL</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Capability, Ecosystem, Case Study, Article, Career Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Capability Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">CAPABILITY SPEC</span>
+<div class="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">dataset</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Distributed Cloud LMS</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Multi-tenant institutional infrastructure capable of 99.99% uptime under high concurrency educational loads.</p>
+</div>
+<div class="pt-space-sm border-t border-surface-container flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Latency: &lt;45ms</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">check_circle</span>
+</div>
+</div>
+<!-- Ecosystem Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container-high text-on-surface-variant font-metadata-mono text-metadata-mono">LMS / EDTECH</span>
+<span class="px-space-xs py-space-3xs rounded bg-surface-container text-on-tertiary-container font-metadata-mono text-metadata-mono font-bold">ACTIVE DEPLOYMENT</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">CenterCare</h4>
+<span class="font-metadata-mono text-metadata-mono text-secondary font-semibold">UNIT: IVS TECH</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comprehensive institutional operations suite governing student lifecycles, attendance, and fee processing.</p>
+</div>
+<div class="pt-space-sm border-t border-surface-container flex items-center justify-between font-label-md text-label-md text-secondary">
+<a class="hover:underline flex items-center gap-space-3xs" href="#">
+<span>Inspect Topology</span>
+<span class="material-symbols-outlined text-[16px]">arrow_right_alt</span>
+</a>
+</div>
+</div>
+<!-- Career Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container font-metadata-mono text-metadata-mono text-on-surface">ENGINEERING</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">HANOI (HYBRID)</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Senior Infrastructure Architect</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lead Kubernetes deployment architectures and high-density database synchronization across national nodes.</p>
+</div>
+<div class="pt-space-sm border-t border-surface-container flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Full-time • Tech Division</span>
+<button class="px-space-sm py-space-2xs rounded bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface transition-colors" type="button">Apply</button>
+</div>
+</div>
+</div>
+<!-- Case Study & Article Full Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Case Study Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase tracking-wider text-secondary font-bold">CASE STUDY AUDIT</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">ID: CS-2024-88</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Digital Assessment Migration for 45,000 Concurrent Learners</h3>
+<div class="grid grid-cols-2 gap-space-sm font-body-sm text-body-sm pt-space-xs">
+<div class="p-space-xs bg-surface-container-low rounded">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant block">Context</span>
+<p class="text-on-surface mt-space-3xs">National examinations testing pipeline requiring zero packet loss.</p>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant block">Challenge</span>
+<p class="text-on-surface mt-space-3xs">Legacy database deadlocks during 08:00 UTC peak authentication bursts.</p>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant block">Approach</span>
+<p class="text-on-surface mt-space-3xs">Deployed IVS Aivy Assessment engine with automated edge routing.</p>
+</div>
+<div class="p-space-xs bg-surface-container-low rounded">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant block">Outcome</span>
+<p class="text-on-surface mt-space-3xs">100% test completion with 0 transaction aborts and 280ms average p99.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-surface-container">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Validated: Q4 2024</span>
+<a class="font-label-md text-label-md text-secondary font-bold hover:underline" href="#">Download Whitepaper →</a>
+</div>
+</div>
+<!-- Article Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container font-metadata-mono text-metadata-mono text-on-surface">INSTITUTIONAL INSIGHTS</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">OCTOBER 14, 2024</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Standardizing Pedagogical Governance in Accelerated AI Learning Contexts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">An editorial treatise on credential validation, tamper-evident certificate hashes, and maintaining academic provenance across secondary institutions.</p>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-label-sm">IVS</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Editorial Standards Board</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">IVS JSC Research Group</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-surface-container">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Read Time: 6 min</span>
+<a class="font-label-md text-label-md text-secondary font-bold hover:underline" href="#">Read Analysis →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: NAVIGATION COMPONENTS -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">05</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Navigation Components &amp; Filtering</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">INTERACTIVE CONTROLS</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<!-- Tabs & Breadcrumbs -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-lg flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Breadcrumbs</span>
+<nav class="flex items-center gap-space-2xs font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" href="#">Home</a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-on-surface transition-colors" href="#">Enterprises</a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-on-surface transition-colors" href="#">Ecosystem</a>
+<span class="text-outline-variant">/</span>
+<span class="font-semibold text-on-surface">CenterCare</span>
+</nav>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Tab Navigation</span>
+<div class="flex items-center gap-space-xs border-b border-surface-container">
+<button class="pb-space-xs px-space-xs font-label-md text-label-md font-bold text-secondary border-b-2 border-secondary" type="button">All Divisions</button>
+<button class="pb-space-xs px-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">IVS Academy</button>
+<button class="pb-space-xs px-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">IVS Tech</button>
+<button class="pb-space-xs px-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Ecosystem R&amp;D</button>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Filter Chips</span>
+<div class="flex flex-wrap gap-space-xs">
+<span class="inline-flex items-center gap-space-3xs px-space-sm py-space-3xs rounded-full bg-primary text-on-primary font-metadata-mono text-metadata-mono cursor-pointer">
+<span>Active: All Solutions</span>
+<span class="material-symbols-outlined text-[14px]">close</span>
+</span>
+<span class="inline-flex items-center px-space-sm py-space-3xs rounded-full bg-surface-container text-on-surface font-metadata-mono text-metadata-mono cursor-pointer hover:bg-surface-container-high transition-colors">
+                LMS Framework
+              </span>
+<span class="inline-flex items-center px-space-sm py-space-3xs rounded-full bg-surface-container text-on-surface font-metadata-mono text-metadata-mono cursor-pointer hover:bg-surface-container-high transition-colors">
+                K-12 Accreditation
+              </span>
+<span class="inline-flex items-center px-space-sm py-space-3xs rounded-full bg-surface-container text-on-surface font-metadata-mono text-metadata-mono cursor-pointer hover:bg-surface-container-high transition-colors">
+                Infrastructure
+              </span>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-lg flex flex-col justify-between gap-space-lg">
+<div class="flex flex-col gap-space-md">
+<span class="font-label-md text-label-md font-bold text-on-surface">Pagination Suite</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deterministic ledger navigation with discrete accessibility labels and high-contrast bounding boxes.</p>
+<div class="flex items-center justify-between border-t border-b border-surface-container py-space-md">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Showing 1-10 of 48 results</span>
+<div class="flex items-center gap-space-2xs">
+<button aria-label="Previous page" class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-metadata-mono text-metadata-mono font-bold flex items-center justify-center" type="button">1</button>
+<button class="w-8 h-8 rounded bg-surface-container text-on-surface font-metadata-mono text-metadata-mono flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded bg-surface-container text-on-surface font-metadata-mono text-metadata-mono flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">3</button>
+<span class="font-metadata-mono text-metadata-mono px-space-2xs text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded bg-surface-container text-on-surface font-metadata-mono text-metadata-mono flex items-center justify-center hover:bg-surface-container-high transition-colors" type="button">5</button>
+<button aria-label="Next page" class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between font-metadata-mono text-metadata-mono text-on-surface-variant">
+<span>PER_PAGE: 10</span>
+<span class="text-secondary font-semibold cursor-pointer hover:underline">Export Full Dataset JSON</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: FORM CONTROLS WITH EXPLICIT STATES -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">06</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Form Controls &amp; Explicit Validation</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">WCAG 2.2 AA FORM MATRIX</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl grid grid-cols-1 md:grid-cols-4 gap-space-lg">
+<!-- Default State -->
+<div class="flex flex-col gap-space-sm">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container font-metadata-mono text-metadata-mono font-bold text-on-surface text-center">DEFAULT STATE</span>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface">Corporate Email</label>
+<input class="w-full h-10 px-space-sm rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" placeholder="name@ivsjsc.com" type="text"/>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">Institutional domain required</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface">Division Selection</label>
+<select class="w-full h-10 px-space-sm rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none">
+<option>Select division...</option>
+<option>IVS Academy</option>
+<option>IVS Tech</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface">Inquiry Message</label>
+<textarea class="w-full p-space-sm rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none resize-none" placeholder="State operational scope..." rows="3"></textarea>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<input class="w-4 h-4 rounded text-primary" id="chk-def" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface" for="chk-def">Receive dispatch ledger</label>
+</div>
+</div>
+<!-- Focus State -->
+<div class="flex flex-col gap-space-sm">
+<span class="px-space-xs py-space-3xs rounded bg-secondary/10 font-metadata-mono text-metadata-mono font-bold text-secondary text-center">FOCUS (2PX RING)</span>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface font-bold">Corporate Email</label>
+<input class="w-full h-10 px-space-sm rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm ring-2 ring-secondary ring-offset-1 focus:outline-none" type="text" value="partner@domain.com"/>
+<span class="font-metadata-mono text-metadata-mono text-secondary">Active field input</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface font-bold">Division Selection</label>
+<select class="w-full h-10 px-space-sm rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm ring-2 ring-secondary ring-offset-1 focus:outline-none">
+<option selected="">IVS Tech Enterprise</option>
+<option>IVS Academy</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface font-bold">Inquiry Message</label>
+<textarea class="w-full p-space-sm rounded bg-surface-container-lowest text-on-surface font-body-sm text-body-sm ring-2 ring-secondary ring-offset-1 focus:outline-none resize-none" rows="3">Requesting multi-node API evaluation credentials...</textarea>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<input checked="" class="w-4 h-4 rounded text-secondary ring-2 ring-secondary ring-offset-1" id="chk-foc" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface font-semibold" for="chk-foc">Focused interactive control</label>
+</div>
+</div>
+<!-- Error State -->
+<div class="flex flex-col gap-space-sm">
+<span class="px-space-xs py-space-3xs rounded bg-error-container font-metadata-mono text-metadata-mono font-bold text-error text-center">ERROR STATE</span>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-error font-semibold">Corporate Email</label>
+<input class="w-full h-10 px-space-sm rounded bg-error-container/30 text-error font-body-sm text-body-sm ring-2 ring-error ring-offset-1 focus:outline-none" type="text" value="invalid-email-format"/>
+<div class="flex items-center gap-space-3xs text-error font-metadata-mono text-metadata-mono">
+<span class="material-symbols-outlined text-[14px]">error</span>
+<span>Valid institutional address required</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-error font-semibold">Division Selection</label>
+<select class="w-full h-10 px-space-sm rounded bg-error-container/30 text-error font-body-sm text-body-sm ring-2 ring-error ring-offset-1 focus:outline-none">
+<option>-- Required selection missing --</option>
+</select>
+<span class="text-error font-metadata-mono text-metadata-mono">Selection cannot be blank</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-error font-semibold">Inquiry Message</label>
+<textarea class="w-full p-space-sm rounded bg-error-container/30 text-error font-body-sm text-body-sm ring-2 ring-error ring-offset-1 focus:outline-none resize-none" rows="3"></textarea>
+<span class="text-error font-metadata-mono text-metadata-mono">Minimum 20 characters required</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<input class="w-4 h-4 rounded text-error ring-1 ring-error" id="chk-err" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-error" for="chk-err">Mandatory consent missing</label>
+</div>
+</div>
+<!-- Success State -->
+<div class="flex flex-col gap-space-sm">
+<span class="px-space-xs py-space-3xs rounded bg-tertiary-fixed font-metadata-mono text-metadata-mono font-bold text-on-tertiary-fixed text-center">SUCCESS STATE</span>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface">Corporate Email</label>
+<div class="relative w-full">
+<input class="w-full h-10 pl-space-sm pr-space-xl rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" readonly="" type="text" value="exec@governance.edu.vn"/>
+<span class="material-symbols-outlined absolute right-2 top-2.5 text-on-tertiary-container text-[18px]">check_circle</span>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-tertiary-container">Verified active MX record</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface">Division Selection</label>
+<div class="relative w-full">
+<select class="w-full h-10 px-space-sm rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" disabled="">
+<option>IVS Academy (Approved)</option>
+</select>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-tertiary-container">Routing authorized</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<label class="font-label-sm text-label-sm text-on-surface">Inquiry Message</label>
+<textarea class="w-full p-space-sm rounded bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none resize-none" readonly="" rows="3">Procurement audit completed for Q1 2025.</textarea>
+<span class="font-metadata-mono text-metadata-mono text-on-tertiary-container">Payload cryptographically staged</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<input checked="" class="w-4 h-4 rounded text-secondary" disabled="" id="chk-succ" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface" for="chk-succ">Compliance acknowledgment signed</label>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: SYSTEM FEEDBACK STATES -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">07</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">System Feedback &amp; Fallbacks</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">SYSTEM RUNTIME NOTIFICATIONS</span>
+</div>
+<!-- Success Confirmation Banner -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-container flex-shrink-0">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Dispatch Transmission Confirmed</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">The requested operational payload was signed and delivered to the IVS Corporate Registry. Ticket #T-8092 created.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<button class="px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface" type="button">View Ticket</button>
+<button aria-label="Dismiss" class="p-space-xs text-on-surface-variant hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Empty State -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl flex flex-col items-center justify-center text-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">folder_off</span>
+</div>
+<div class="flex flex-col gap-space-3xs">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">No Records Found</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">There are no institutional filings matching the current query parameters for fiscal cycle 2024.</p>
+</div>
+<button class="px-space-md py-space-xs rounded bg-primary text-on-primary font-label-md text-label-md" type="button">Reset Ledger Filters</button>
+</div>
+<!-- 404 Preview Block -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl flex flex-col items-center justify-center text-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-secondary font-metadata-mono text-headline-sm font-bold">
+            404
+          </div>
+<div class="flex flex-col gap-space-3xs">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Resource Relocated</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">The requested division node or document endpoint does not exist on this cluster route.</p>
+</div>
+<button class="px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high font-label-md text-label-md text-on-surface" type="button">Return to Gateway</button>
+</div>
+<!-- Loading State Skeleton -->
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">SYNCHRONIZING REPOSITORY</span>
+<div class="w-4 h-4 rounded-full border-2 border-secondary border-t-transparent animate-spin"></div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="h-4 bg-surface-container rounded animate-pulse w-3/4"></div>
+<div class="h-3 bg-surface-container rounded animate-pulse w-full"></div>
+<div class="h-3 bg-surface-container rounded animate-pulse w-5/6"></div>
+<div class="h-3 bg-surface-container rounded animate-pulse w-2/3"></div>
+</div>
+<div class="pt-space-sm border-t border-surface-container flex items-center justify-between">
+<div class="h-3 bg-surface-container rounded animate-pulse w-1/3"></div>
+<div class="h-6 bg-surface-container rounded animate-pulse w-16"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 8: FOOTER COMPONENT PREVIEW -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-metadata-mono text-metadata-mono font-bold">08</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Footer Component Preview</h2>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">INSTITUTIONAL BASE CLOSURE</span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg shadow-sm p-space-xl flex flex-col gap-space-2xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-xl">
+<div class="flex flex-col gap-space-sm md:col-span-1">
+<div class="flex items-center gap-space-xs">
+<img alt="IVS Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">IVS JSC</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Joint Stock Company managing technology and educational divisions under unified institutional governance standards.</p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Divisions</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-tertiary-container" href="https://ivsacademy.edu.vn/" rel="noopener" target="_blank">IVS Academy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-secondary" href="https://ivstech.store/" rel="noopener" target="_blank">IVS Tech</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">Enterprise Solutions</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">Global Research</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Ecosystem Platforms</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">CenterCare</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">LearningCare</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">TeacherMatch</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">QRVerified Engine</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Corporate Governance</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">Board of Directors</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">Statutory Compliance</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">Investor Relations</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" href="#">Audited Disclosures</a>
+</div>
+</div>
+<div class="pt-space-md border-t border-surface-container flex flex-col md:flex-row items-center justify-between gap-space-sm font-metadata-mono text-metadata-mono text-on-surface-variant">
+<div>© 2025 IVS Joint Stock Company (IVS JSC). All rights reserved.</div>
+<div class="flex items-center gap-space-sm">
+<a class="hover:text-on-surface" href="#">Privacy Statement</a>
+<span>•</span>
+<a class="hover:text-on-surface" href="#">Terms of Governance</a>
+<span>•</span>
+<a class="hover:text-on-surface" href="#">Security Attestation</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)]"><div class="max-w-max-content-width mx-auto px-gutter-desktop py-space-3xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-2xl"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="IVS JSC Master Corporate Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><span class="font-headline-sm text-headline-sm text-on-surface">IVS Joint Stock Company</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">High-end corporate enterprise managing institutional educational infrastructures and advanced technology divisions across global markets.</p><div class="flex flex-col gap-space-2xs font-metadata-mono text-metadata-mono text-on-surface-variant pt-space-xs"><div>Headquarters: Hanoi, Vietnam</div><div>Email: <a class="text-secondary hover:underline" href="mailto:contact@ivsjsc.com">contact@ivsjsc.com</a></div><div>Corporate Phone: +84 (0) 24 0000 0000</div></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Business Units</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://ivsacademy.edu.vn/" rel="noopener" target="_blank">IVS Academy (Education)</a><a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://ivstech.store/" rel="noopener" target="_blank">IVS Tech (Technology Store)</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="businesses" href="#">Divisional Overview</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="businesses" href="#">Enterprise Solutions</a></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Ecosystem</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">IVS Learn</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">CenterCare</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">LearningCare</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">LMS Platforms</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">TeacherMatch</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">Aivy Assessment</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">QRVerified</a></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Governance</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Leadership &amp; Board</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Compliance &amp; Standards</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="investor-relations" href="#">Investor &amp; Shareholders</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Annual Audited Reports</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Corporate Charter</a></div></div></div><div class="mt-space-3xl pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-metadata-mono text-metadata-mono text-on-surface-variant"><div class="text-center md:text-left">Copyright © 2025 IVS JSC (IVS Joint Stock Company). All rights reserved.</div><div class="flex flex-wrap items-center justify-center gap-space-md"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="security-and-compliance" href="#">Security &amp; Compliance</a><span class="text-outline-variant">•</span><button class="hover:text-on-surface transition-colors" type="button">Cookie Settings</button></div></div></div></footer></body></html>

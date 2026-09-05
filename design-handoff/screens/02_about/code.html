@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "secondary": "#0051d5", "error": "#ba1a1a", "on-background": "#0b1c30", "on-error": "#ffffff", "on-primary-fixed-variant": "#3e4660", "surface-tint": "#565d79", "on-tertiary-container": "#0c9488", "surface-container-highest": "#d3e4fe", "on-secondary-fixed": "#00174b", "surface-container-lowest": "#ffffff", "on-primary-fixed": "#131a33", "tertiary-fixed": "#89f5e7", "outline-variant": "#c6c6ce", "tertiary-fixed-dim": "#6bd8cb", "surface-container-high": "#dce9ff", "on-primary": "#ffffff", "primary-fixed": "#dbe1ff", "on-tertiary-fixed-variant": "#005049", "on-secondary-fixed-variant": "#003ea8", "primary-fixed-dim": "#bec5e5", "surface-variant": "#d3e4fe", "secondary-fixed-dim": "#b4c5ff", "surface-bright": "#f8f9ff", "inverse-primary": "#bec5e5", "tertiary": "#000000", "on-tertiary": "#ffffff", "inverse-surface": "#213145", "on-surface": "#0b1c30", "secondary-fixed": "#dbe1ff", "on-error-container": "#93000a", "primary-container": "#131a33", "primary": "#000000", "on-secondary-container": "#fefcff", "inverse-on-surface": "#eaf1ff", "surface-dim": "#cbdbf5", "on-tertiary-fixed": "#00201d", "background": "#f8f9ff", "secondary-container": "#316bf3", "surface": "#f8f9ff", "on-secondary": "#ffffff", "surface-container-low": "#eff4ff", "on-surface-variant": "#45464d", "on-primary-container": "#7b83a0", "tertiary-container": "#00201d", "outline": "#76767e", "surface-container": "#e5eeff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.5rem", "space-xl": "2rem", "space-4xl": "6rem", "space-lg": "1.5rem", "gutter-tablet": "1.5rem", "gutter-mobile": "1rem", "gutter-desktop": "2rem", "space-2xl": "3rem", "max-content-width": "80rem", "space-md": "1rem", "space-2xs": "0.25rem", "space-3xl": "4.5rem", "space-3xs": "0.125rem", "space-sm": "0.75rem" }, "fontFamily": { "headline-lg": [ "Plus Jakarta Sans" ], "label-sm": [ "Manrope" ], "body-lg": [ "Manrope" ], "headline-display-mobile": [ "Plus Jakarta Sans" ], "headline-md": [ "Plus Jakarta Sans" ], "metadata-mono": [ "Courier Prime" ], "headline-display": [ "Plus Jakarta Sans" ], "body-md": [ "Manrope" ], "headline-sm": [ "Plus Jakarta Sans" ], "body-sm": [ "Manrope" ], "label-md": [ "Manrope" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ] }, "fontSize": { "headline-lg": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-sm": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" } ], "body-lg": [ "1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "headline-display-mobile": [ "2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "headline-md": [ "1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "metadata-mono": [ "0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.05em", "fontWeight": "400" } ], "headline-display": [ "3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-sm": [ "1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-sm": [ "0.8125rem", { "lineHeight": "1.25rem", "letterSpacing": "0.005em", "fontWeight": "400" } ], "label-md": [ "0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" } ], "headline-lg-mobile": [ "1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-max-content-width mx-auto px-gutter-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm" data-path="overview" href="#"><img alt="IVS JSC Master Corporate Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><div class="hidden sm:flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">IVS JSC</span><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant">Joint Stock Company</span></div></a></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold rounded-lg"><a aria-current="page" class="px-space-sm py-space-xs transition-colors bg-surface-container-high text-on-surface font-semibold rounded-lg" data-path="overview" href="#">About</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="businesses" href="#">Businesses</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="ecosystem" href="#">Ecosystem</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="impact" href="#">Impact</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="news" href="#">News</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="careers" href="#">Careers</a><a class="px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container p-space-3xs rounded-full font-metadata-mono text-metadata-mono"><button class="px-space-xs py-space-3xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button><span class="text-outline-variant">|</span><button class="px-space-xs py-space-3xs rounded bg-surface-container-lowest font-bold text-on-surface shadow-sm" type="button">EN</button></div><button aria-label="Search Archive" class="p-space-xs text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">search</span></button><a class="hidden sm:inline-flex items-center px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all" data-path="contact" href="#">Contact IVS</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full">
+<!-- Breadcrumb & Editorial Page Header -->
+<section class="relative w-full bg-surface-container-low py-space-3xl overflow-hidden">
+<div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-surface-container-high/40 to-transparent pointer-events-none"></div>
+<div class="max-w-max-content-width mx-auto px-gutter-desktop w-full relative z-10">
+<div class="flex flex-col gap-space-sm">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-metadata-mono text-metadata-mono text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" data-path="overview" href="#">Home</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-bold">About IVS</span>
+</nav>
+<div class="mt-space-md max-w-4xl">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-3xs rounded-full bg-surface-container-highest text-secondary font-metadata-mono text-metadata-mono mb-space-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            INSTITUTIONAL DOSSIER • EST. 2018
+          </div>
+<h1 class="font-headline-display text-headline-display text-on-surface tracking-tight leading-none">
+            About IVS JSC
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-md max-w-3xl leading-relaxed">
+            An organization dedicated to engineering practical systems connecting education, technology, and organizational operations across Southeast Asia and global partner networks.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 1: Who We Are (Detailed Corporate Narrative & Asymmetric Layout) -->
+<section class="w-full py-space-4xl bg-surface">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl items-start">
+<!-- Left Column: Context & Metadata Matrix -->
+<div class="lg:col-span-4 flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs">
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Corporate Narrative</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Architecting Institutional Permanence</h2>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">ENTITY TYPE</span>
+<span class="font-label-md text-label-md text-on-surface">Joint Stock Company (JSC)</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">REGISTERED HQ</span>
+<span class="font-label-md text-label-md text-on-surface">Hanoi, Vietnam</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">ACTIVE AUDIT</span>
+<span class="font-label-md text-label-md text-secondary">Deloitte Vietnam / Annual</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant">PRIMARY COUNCILS</span>
+<span class="font-label-md text-label-md text-on-surface">Education &amp; Tech Systems</span>
+</div>
+</div>
+<!-- Image Component 1: Enterprise Headquarters / Architectural Permanence -->
+<div class="relative w-full h-80 rounded-xl overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="An editorial high-angle photograph of the modernist high-ceiling corporate boardroom of IVS JSC with monolithic slate stone tables, clean architectural floor-to-ceiling windows overlooking Hanoi skyline, ambient warm architectural light, minimal and authoritative aesthetic in deep navy and concrete tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0xHu-CQt8iRek6iFmiv2W9aVMwkuhpiEKRWcJgBeKsV2O6lzHbb9AihI2GzIkYK0rOLOE32bb6bU2siIyA19NERfJ48_lgnWpdjg_aEWlnp9xKWToeoJSgwmHVGZIWXiutzkV03HfB5sIKjNgtWn6JaYQZN28U8QgC5FEsPz5CLNhgB9TyRf1jtGMKF7wd6F3DWd1r2_MpJOQTbvxxxrrOr0a7j-nDOd4UZv3CdSgQ2gKtmwaLoJUzw"/>
+<div class="absolute bottom-0 inset-x-0 p-space-md bg-gradient-to-t from-primary/80 to-transparent">
+<p class="font-metadata-mono text-metadata-mono text-on-primary">IVS EXECUTIVE CAMPUS • HANOI ARCHITECTURAL WING</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Rich Editorial Essay -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg font-body-lg text-body-lg text-on-surface leading-relaxed">
+<p class="text-on-surface font-medium text-headline-sm leading-snug">
+            IVS Joint Stock Company was founded on an uncompromising principle: digital platforms and institutional learning can no longer exist as siloed endeavors.
+          </p>
+<p class="text-on-surface-variant">
+            Historically, educational institutions struggled to adapt to accelerated software lifecycles, while commercial technology enterprises produced rigid tools disconnected from cognitive realities. Incorporated as an integrated holding and operating structure, IVS JSC systematically eliminates this divide. We combine the scholarly depth of an academic institution with the rapid deployment capabilities of an advanced systems engineering division.
+          </p>
+<p class="text-on-surface-variant">
+            Over the past decade, our operations expanded from regional curriculum design into large-scale computational infrastructure. Today, we govern dual tier-one operating divisions: <strong class="text-on-surface">IVS Academy</strong>, which sets accredited academic and professional benchmark pathways, and <strong class="text-on-surface">IVS Tech</strong>, which engineers the high-availability learning management systems, verifiable credential protocols, and operational intelligence suites utilized by educational systems and sovereign enterprise partners.
+          </p>
+<!-- Analytical Callout Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-md">
+<div class="p-space-lg bg-surface-container rounded-xl shadow-sm">
+<div class="font-metadata-mono text-metadata-mono text-secondary">ACTIVE SCALE</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">350,000+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Learners and professionals verified across regional platforms.</p>
+</div>
+<div class="p-space-lg bg-surface-container rounded-xl shadow-sm">
+<div class="font-metadata-mono text-metadata-mono text-secondary">ENTERPRISE NODES</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">420+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Deployed campus centers, corporate training wings, and tech portals.</p>
+</div>
+<div class="p-space-lg bg-surface-container rounded-xl shadow-sm">
+<div class="font-metadata-mono text-metadata-mono text-secondary">SYSTEM UPTIME</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">99.98%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Across IVS Core LMS cloud fabrics and testing engines.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Vision, Mission & Operating Philosophy -->
+<section class="w-full py-space-4xl bg-primary text-on-primary">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop flex flex-col gap-space-3xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="max-w-2xl">
+<span class="font-metadata-mono text-metadata-mono text-secondary-fixed uppercase">Foundation &amp; Directive</span>
+<h2 class="font-headline-lg text-headline-lg text-on-primary mt-space-2xs">Strategic Vision &amp; Philosophy</h2>
+</div>
+<div class="font-metadata-mono text-metadata-mono text-on-primary-container">
+          FRAMEWORK VERSION // 2025–2030 STRATEGY
+        </div>
+</div>
+<!-- Vision & Mission Dual Blocks -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<div class="p-space-2xl bg-surface-container-lowest/10 rounded-xl backdrop-blur-sm flex flex-col justify-between shadow-xl">
+<div class="flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-[24px]">visibility</span>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-secondary-fixed mt-space-xs">OUR VISION</span>
+<h3 class="font-headline-md text-headline-md text-on-primary">The Foremost Institutional Bridge</h3>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim leading-relaxed">
+              To be Southeast Asia's foremost institutional group bridging pedagogical excellence with scalable digital engineering—setting the standard for verified knowledge transfer and enterprise resilience.
+            </p>
+</div>
+<div class="mt-space-xl pt-space-md flex items-center gap-space-xs font-metadata-mono text-metadata-mono text-on-primary-container">
+<span class="material-symbols-outlined text-[16px]">verified</span> PAN-ASEAN DEPLOYMENT ACCREDITED
+          </div>
+</div>
+<div class="p-space-2xl bg-surface-container-lowest/10 rounded-xl backdrop-blur-sm flex flex-col justify-between shadow-xl">
+<div class="flex flex-col gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">flag</span>
+</div>
+<span class="font-metadata-mono text-metadata-mono text-secondary-fixed mt-space-xs">OUR MISSION</span>
+<h3 class="font-headline-md text-headline-md text-on-primary">Enduring Operational Frameworks</h3>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim leading-relaxed">
+              To build enduring platforms and operational frameworks that empower learners, educators, and enterprise institutions with uncompromised software integrity and pedagogical efficacy.
+            </p>
+</div>
+<div class="mt-space-xl pt-space-md flex items-center gap-space-xs font-metadata-mono text-metadata-mono text-on-primary-container">
+<span class="material-symbols-outlined text-[16px]">assured_workload</span> INSTITUTIONAL MANDATE
+          </div>
+</div>
+</div>
+<!-- Operating Philosophy Quadrant -->
+<div class="flex flex-col gap-space-lg pt-space-xl">
+<span class="font-metadata-mono text-metadata-mono text-secondary-fixed uppercase">Operating Tenets</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<div class="p-space-lg bg-surface-container-lowest/5 rounded-lg flex flex-col gap-space-sm">
+<span class="font-metadata-mono text-metadata-mono text-on-primary-container">01 / DISCIPLINE</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary">Pragmatic Innovation</h4>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim leading-relaxed">
+              We reject technological vanity projects. Every tool, portal, and protocol built must solve clear institutional inefficiencies.
+            </p>
+</div>
+<div class="p-space-lg bg-surface-container-lowest/5 rounded-lg flex flex-col gap-space-sm">
+<span class="font-metadata-mono text-metadata-mono text-on-primary-container">02 / ARCHITECTURE</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary">Engineering Rigor</h4>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim leading-relaxed">
+              Resilient codebases, fault-tolerant infrastructure, and strict modularity govern our distributed technology ecosystems.
+            </p>
+</div>
+<div class="p-space-lg bg-surface-container-lowest/5 rounded-lg flex flex-col gap-space-sm">
+<span class="font-metadata-mono text-metadata-mono text-on-primary-container">03 / RESPONSIBILITY</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary">Pedagogical Ethics</h4>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim leading-relaxed">
+              Content and curricula are structured for genuine human mastery and long-term capability, never predatory engagement metrics.
+            </p>
+</div>
+<div class="p-space-lg bg-surface-container-lowest/5 rounded-lg flex flex-col gap-space-sm">
+<span class="font-metadata-mono text-metadata-mono text-on-primary-container">04 / VALIDATION</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary">Verified Outcomes</h4>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim leading-relaxed">
+              Metrics driven by verifiable skill retention, corporate productivity gains, and audit-grade credential attestations.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Corporate Structure & Governance (Organogram) -->
+<section class="w-full py-space-4xl bg-surface-container-low">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop flex flex-col gap-space-2xl">
+<div class="max-w-3xl">
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Corporate Architecture</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">Divisional Governance Structure</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          IVS JSC functions as an executive holding and steering council maintaining equal parity between our pedagogical operations and technology production divisions.
+        </p>
+</div>
+<!-- Diagram Tree Container -->
+<div class="w-full p-space-xl md:p-space-2xl bg-surface-container-lowest rounded-2xl shadow-sm flex flex-col items-center">
+<!-- Node Level 1: Board of Directors & Corporate HQ -->
+<div class="w-full max-w-md p-space-lg bg-primary text-on-primary rounded-xl shadow-md text-center flex flex-col items-center gap-space-2xs">
+<span class="font-metadata-mono text-metadata-mono text-secondary-fixed">PARENT HOLDING &amp; OVERSIGHT</span>
+<h3 class="font-headline-md text-headline-md text-on-primary">IVS JSC Corporate Headquarters</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Board of Directors • Audit Council • Strategic Capital Allocation</p>
+</div>
+<!-- Connector Stem -->
+<div class="w-0.5 h-10 bg-secondary/30"></div>
+<!-- Horizontal Distribution Bar -->
+<div class="relative w-full max-w-4xl flex items-center justify-center">
+<div class="w-2/3 h-0.5 bg-secondary/30"></div>
+</div>
+<!-- Connector Stems Down -->
+<div class="w-full max-w-4xl grid grid-cols-2">
+<div class="flex justify-center"><div class="w-0.5 h-8 bg-secondary/30"></div></div>
+<div class="flex justify-center"><div class="w-0.5 h-8 bg-secondary/30"></div></div>
+</div>
+<!-- Node Level 2: Dual Equal Operating Business Units -->
+<div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<!-- Unit 1: IVS Academy -->
+<div class="p-space-xl bg-surface-container rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-space-3xs rounded-full bg-surface-container-high font-metadata-mono text-metadata-mono text-on-tertiary-container">
+                OPERATIONAL DIVISION A
+              </span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[24px]">school</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">IVS Academy</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs">
+                Pedagogical leadership, tertiary academic frameworks, vocational pipelines, and institutional curriculum design.
+              </p>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Academic Credentialing &amp; Testing</div>
+<div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Teacher Development Institute</div>
+<div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Vocational Corporate Partnerships</div>
+</div>
+<a class="mt-space-sm inline-flex items-center gap-space-2xs font-label-md text-label-md text-secondary hover:underline" href="https://ivsacademy.edu.vn/" rel="noopener" target="_blank">
+              ivsacademy.edu.vn <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+<!-- Unit 2: IVS Tech -->
+<div class="p-space-xl bg-surface-container rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-space-3xs rounded-full bg-surface-container-high font-metadata-mono text-metadata-mono text-secondary">
+                OPERATIONAL DIVISION B
+              </span>
+<span class="material-symbols-outlined text-secondary text-[24px]">developer_board</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface">IVS Tech</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-2xs">
+                Cloud infrastructure, enterprise educational hardware supply, high-availability software architecture, and API delivery.
+              </p>
+</div>
+<div class="flex flex-col gap-space-xs pt-space-xs font-body-sm text-body-sm text-on-surface">
+<div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> High-Scale LMS SaaS Frameworks</div>
+<div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Enterprise Hardware Provisioning</div>
+<div class="flex items-center gap-space-xs"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Applied AI Evaluation Engines</div>
+</div>
+<a class="mt-space-sm inline-flex items-center gap-space-2xs font-label-md text-label-md text-secondary hover:underline" href="https://ivstech.store/" rel="noopener" target="_blank">
+              ivstech.store <span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- Node Level 3: Cross-Division Ventures & Digital Ecosystem -->
+<div class="w-full max-w-5xl mt-space-xl pt-space-xl flex flex-col items-center">
+<div class="w-0.5 h-8 bg-secondary/30 -mt-space-xl mb-space-md"></div>
+<div class="w-full p-space-lg bg-surface-container-high rounded-xl text-center">
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">UNIFIED DIGITAL PRODUCT PLATFORMS</span>
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-space-xs mt-space-md text-center">
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">IVS Learn</div>
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">CenterCare</div>
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">LearningCare</div>
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">IVS LMS</div>
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">TeacherMatch</div>
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">Aivy AI</div>
+<div class="p-space-xs bg-surface-container-lowest rounded shadow-xs font-label-md text-label-md text-on-surface">QRVerified</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Milestones & Corporate Timeline -->
+<section class="w-full py-space-4xl bg-surface">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-3xl">
+<div>
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Historical Record</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">Corporate Milestones</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          A systematic record of incorporation, institutional accreditations, and generational technological releases.
+        </p>
+</div>
+<!-- Timeline Rail -->
+<div class="relative flex flex-col gap-space-2xl">
+<!-- Milestone 1 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-start relative">
+<div class="md:col-span-3 flex md:flex-col justify-between md:justify-start items-baseline">
+<span class="font-headline-display text-headline-display text-secondary tracking-tight">2018</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">Q1 / FORMATION</span>
+</div>
+<div class="md:col-span-9 p-space-xl bg-surface-container-low rounded-xl shadow-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Official Incorporation of IVS JSC</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Founded in Hanoi with private equity backing and an institutional steering committee. Established original research lab combining educational curriculum design with nascent distributed cloud computing stacks.
+            </p>
+<div class="mt-space-xs flex items-center gap-space-md font-metadata-mono text-metadata-mono text-secondary">
+<span>LEGAL STATUTE • VIETNAMESE ENTERPRISE CODE</span>
+<span>•</span>
+<span>FOUNDING CHARTER AUDIT</span>
+</div>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-start relative">
+<div class="md:col-span-3 flex md:flex-col justify-between md:justify-start items-baseline">
+<span class="font-headline-display text-headline-display text-secondary tracking-tight">2020</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">Q3 / EXPANSION</span>
+</div>
+<div class="md:col-span-9 p-space-xl bg-surface-container-low rounded-xl shadow-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Establishment of IVS Academy &amp; Academic Governance Board</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Consolidated higher-education partnership initiatives under the unified IVS Academy flag. Formalized international curriculum translation protocols and secured regional vocational accreditation charters across northern regional hubs.
+            </p>
+<div class="mt-space-xs flex items-center gap-space-md font-metadata-mono text-metadata-mono text-secondary">
+<span>ACCREDITATION BENCHMARK ISO 9001</span>
+<span>•</span>
+<span>10,000+ ENROLLED STUDENTS</span>
+</div>
+</div>
+</div>
+<!-- Milestone 3 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-start relative">
+<div class="md:col-span-3 flex md:flex-col justify-between md:justify-start items-baseline">
+<span class="font-headline-display text-headline-display text-secondary tracking-tight">2022</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">Q2 / SPINOUT</span>
+</div>
+<div class="md:col-span-9 p-space-xl bg-surface-container-low rounded-xl shadow-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Chartering of IVS Tech &amp; LMS Cloud Architecture Launch</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Engineered and spun out IVS Tech as an autonomous commercial software and hardware unit. Deployed CenterCare and LearningCare to coordinate multi-campus administration across 120 institutions concurrently.
+            </p>
+<div class="mt-space-xs flex items-center gap-space-md font-metadata-mono text-metadata-mono text-secondary">
+<span>SOC2 TYPE II COMPLIANT</span>
+<span>•</span>
+<span>100K CONCURRENT SEATS</span>
+</div>
+</div>
+</div>
+<!-- Milestone 4 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-start relative">
+<div class="md:col-span-3 flex md:flex-col justify-between md:justify-start items-baseline">
+<span class="font-headline-display text-headline-display text-secondary tracking-tight">2024</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase">Q4 / MATURATION</span>
+</div>
+<div class="md:col-span-9 p-space-xl bg-surface-container-low rounded-xl shadow-sm flex flex-col gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-on-surface">Pan-ASEAN Rollout: Aivy Assessment &amp; QRVerified Protocol</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Introduced cryptographically verified credential ledger QRVerified alongside Aivy Assessment algorithms. Reached comprehensive adoption spanning public academic consortia, technology polytechnics, and corporate training entities.
+            </p>
+<div class="mt-space-xs flex items-center gap-space-md font-metadata-mono text-metadata-mono text-secondary">
+<span>SOVEREIGN CLOUD READINESS</span>
+<span>•</span>
+<span>350K+ CERTIFICATES ATTESTED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Executive Leadership & Advisory Board -->
+<section class="w-full py-space-4xl bg-surface-container-low">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-3xl">
+<div>
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Executive Steering</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">Leadership &amp; Advisory Council</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Seasoned leadership combining institutional academic governance with senior systems engineering disciplines.
+        </p>
+</div>
+<!-- Leaders Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-xl">
+<!-- Leader 1: Chairman -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<!-- Portrait Placeholder 2 -->
+<div class="w-full aspect-square rounded-lg overflow-hidden relative shadow-xs">
+<img class="w-full h-full object-cover" data-alt="Monochrome studio executive portrait of a distinguished Vietnamese male Chairman in a dark tailored bespoke suit, confident and calm gaze, neutral architectural background, cinematic corporate lighting, high dynamic range." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb3dD9jVOif06rAwsH5zYF9b0CIIoiwT84VS9rxFmjrljFOzCVo2Qd_voFBariZ0w1u_E6aF7fluyLb7eAhk3H7u0ig2ZCxPS62BavZgE8P_1I1WY4Spx2QgvAoXhXmpBl-JxjBUh1wYzwvKrjfCZv5Nqd6qC_GrrNPZEEl6jlJDF2bxmSJ7bBVP97P0iH4wrN_Cj0Mw0PUoQLvkDdxSsLxPu8ojRncFjGN2sE5FbRIavYYqpIyjOdTQ"/>
+</div>
+<div>
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Board Chairman</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-space-3xs">Dr. Nguyen Van Hai</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                Former senior advisor to regional educational councils; over 25 years governing institutional transformations and capital expansion.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between font-metadata-mono text-metadata-mono text-on-surface-variant">
+<span>CHAIR / STRATEGY</span>
+<span class="text-secondary font-bold">EXCOM</span>
+</div>
+</div>
+<!-- Leader 2: MD Academy -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<!-- Portrait Placeholder 3 -->
+<div class="w-full aspect-square rounded-lg overflow-hidden relative shadow-xs">
+<img class="w-full h-full object-cover" data-alt="Polished corporate headshot of an accomplished Southeast Asian female Managing Director, professional blazer, poised demeanor, softly lit contemporary office background, authoritative institutional presence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhUxRuVPYkTkk5icZ0HUSVH9vsMlRlyCXtV1tU1iyG7llN1H0z_CZTswbp6W1i95TnfwU1tLmLYBxcXAvJGBeOE2WXcDtYGD6XpuXDanVwqm-_ThWgeLp9EnDMEIV1h1ZLLjq-tuuQs9CsJqcDe2nB5nxjQqmgtTC1etPtDT52bn4ggPhX77xHlfrPO1iadbsKSyGwFPb4Rca040aFQeePATktWCl8zEU2iBeyUYqpah8rmnF9SJhHrw"/>
+</div>
+<div>
+<span class="font-metadata-mono text-metadata-mono text-on-tertiary-container uppercase">Managing Director, Academy</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-space-3xs">Tran Thi Mai Anh</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                Specialist in competency-based curriculum development, teacher accreditation frameworks, and bilingual university partnerships.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between font-metadata-mono text-metadata-mono text-on-surface-variant">
+<span>IVS ACADEMY</span>
+<span class="text-on-tertiary-container font-bold">OPERATIONS</span>
+</div>
+</div>
+<!-- Leader 3: MD Tech -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<!-- Portrait Placeholder 4 -->
+<div class="w-full aspect-square rounded-lg overflow-hidden relative shadow-xs">
+<img class="w-full h-full object-cover" data-alt="Editorial portrait of an experienced Asian male Technology Executive, wearing structured minimal charcoal knitwear, sharp and discerning expression, modern high-tech research facility background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0-DzY1UX5on768539jiQoAR5AhfXBPBW74kHCVgQLsIf1m7WncTm2aEaRX6O9OHjOSCVvTtFaOkzUhyi-2PeX0dAiyUdHfNEDwvEa3cE-_EplDR0c_ugwPKOJTWA2U4Yo0TmOCXzoJYeN1NOPa8YA2yq49B3_-rWLXlXvBQS-t99jZrmdGOSlfVjaKkF0x7Tjtt2BP8iHdY8MZaEehJy6GTpUtStp_Ch-ktOIAaRQM5ELtUCMrSB-Qg"/>
+</div>
+<div>
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Managing Director, Tech</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-space-3xs">Pham Minh Tuan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                Veteran systems architect who previously led core infrastructure initiatives for enterprise tier-one telecom and cloud providers.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between font-metadata-mono text-metadata-mono text-on-surface-variant">
+<span>IVS TECH</span>
+<span class="text-secondary font-bold">ENGINEERING</span>
+</div>
+</div>
+<!-- Leader 4: Chief Technology Architect -->
+<div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-md">
+<!-- Portrait Placeholder 5 -->
+<div class="w-full aspect-square rounded-lg overflow-hidden relative shadow-xs">
+<img class="w-full h-full object-cover" data-alt="Corporate headshot of a senior software architect with wireframe glasses and minimal dark attire, standing in an engineering server architecture lab, quiet confidence, clean professional illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB66YkvOTXb-k_fXF30tSFBONLGCMYOdUPETOM5L9BcXJJ3FziO8boSmXzKa-oV3gN2dV4MCqtnpLLGNfp2rMCRsY2tmbHGbD_D8lpLpP7pWMKLTlu6d1cq0IEPtKo2FiW8DPL5zXkgefDAMyPVn2UpjYFyzDK6mwNVznd1WJ2Q2NXsmLruCJxP9rpyKpI86x3gK9itHV7TuBvg2Ml02I_ecLFa301Lo_1Z3lJooKiWeDqBopVweWL57A"/>
+</div>
+<div>
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Chief Architect, R&amp;D</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-space-3xs">Le Quoc Bao</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                Directs the Core Research Laboratory; pioneer in verified ledger implementations and adaptive automated pedagogical testing.
+              </p>
+</div>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between font-metadata-mono text-metadata-mono text-on-surface-variant">
+<span>R&amp;D COUNCIL</span>
+<span class="text-secondary font-bold">RESEARCH</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Corporate Governance, Quality Standards & Compliance -->
+<section class="w-full py-space-4xl bg-surface">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<span class="font-metadata-mono text-metadata-mono text-secondary uppercase">Assurance &amp; Standards</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Institutional Integrity &amp; Compliance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            IVS JSC executes all educational deployments and data processing pipelines under internationally audited compliance frameworks. We adhere strictly to regional data sovereignty and international privacy doctrines.
+          </p>
+<!-- SVG Donut Chart: Compliance Audit Metric -->
+<div class="p-space-lg bg-surface-container-low rounded-xl flex items-center gap-space-md mt-space-sm">
+<div class="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+<svg class="w-20 h-20 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="98.4, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">98.4</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Annual Compliance Score</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Independent 2024 Audit by Bureau Veritas Group.</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-space-lg">
+<div class="p-space-xl bg-surface-container-low rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+<span class="font-metadata-mono text-metadata-mono font-bold">ISO 27001:2022</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Information Security Management</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Complete encryption-at-rest and in-transit protocols for all hosted learning records, academic evaluations, and credential verification networks.
+            </p>
+</div>
+<div class="p-space-xl bg-surface-container-low rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-tertiary-container">
+<span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+<span class="font-metadata-mono text-metadata-mono font-bold">ISO 9001:2015</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Quality Management Quality Control</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Standardized pedagogical procedures governing curriculum qualification, instructor verification, examination staging, and transcript authenticity.
+            </p>
+</div>
+<div class="p-space-xl bg-surface-container-low rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[24px]">policy</span>
+<span class="font-metadata-mono text-metadata-mono font-bold">GDPR &amp; DECREE 13 PDPD</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Data Privacy &amp; Protection</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Stringent user consent frameworks, data minimization regimes, and student record protection fully compliant with Vietnam's Decree 13 and EU GDPR standards.
+            </p>
+</div>
+<div class="p-space-xl bg-surface-container-low rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<span class="font-metadata-mono text-metadata-mono font-bold">ANNUAL EXTERNAL AUDIT</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Statutory Fiscal Accountability</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              Transparent balance sheet governance, clear separation of holding and division capitals, and regulatory disclosures published annually for stakeholder review.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 7: Corporate Profile Download (Institutional Dossier Banner) -->
+<section class="w-full py-space-3xl bg-surface-container-high">
+<div class="max-w-max-content-width mx-auto px-gutter-desktop">
+<div class="p-space-2xl bg-primary text-on-primary rounded-2xl shadow-xl flex flex-col lg:flex-row items-center justify-between gap-space-xl">
+<div class="flex flex-col gap-space-xs max-w-2xl text-center lg:text-left">
+<div class="inline-flex items-center justify-center lg:justify-start gap-space-xs text-secondary-fixed font-metadata-mono text-metadata-mono">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span>OFFICIAL PUBLICATION • 2025 EDITION</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-primary tracking-tight">
+            Download the IVS JSC Institutional Dossier
+          </h2>
+<p class="font-body-md text-body-md text-primary-fixed-dim mt-space-2xs">
+            Review detailed executive governance structures, operational methodologies, technological frameworks, and comprehensive audited financial summaries (PDF, 42 Pages, 8.4 MB).
+          </p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm flex-shrink-0 w-full sm:w-auto">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-xl py-space-md rounded-lg bg-surface text-on-surface font-label-md text-label-md hover:bg-surface-bright transition-all shadow-md active:scale-95" onclick="alert('Initiating download: IVS_JSC_Institutional_Dossier_2025.pdf')" type="button">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span>Download Dossier (PDF)</span>
+</button>
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-lg py-space-md rounded-lg bg-surface-container-lowest/10 text-on-primary font-label-md text-label-md hover:bg-surface-container-lowest/20 transition-colors" data-path="contact" href="#">
+<span>Investor Inquiries</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)]"><div class="max-w-max-content-width mx-auto px-gutter-desktop py-space-3xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-2xl"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-sm"><img alt="IVS JSC Master Corporate Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><span class="font-headline-sm text-headline-sm text-on-surface">IVS Joint Stock Company</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">High-end corporate enterprise managing institutional educational infrastructures and advanced technology divisions across global markets.</p><div class="flex flex-col gap-space-2xs font-metadata-mono text-metadata-mono text-on-surface-variant pt-space-xs"><div>Headquarters: Hanoi, Vietnam</div><div>Email: <a class="text-secondary hover:underline" href="mailto:contact@ivsjsc.com">contact@ivsjsc.com</a></div><div>Corporate Phone: +84 (0) 24 0000 0000</div></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Business Units</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://ivsacademy.edu.vn/" rel="noopener" target="_blank">IVS Academy (Education)</a><a class="text-on-surface-variant hover:text-secondary transition-colors" href="https://ivstech.store/" rel="noopener" target="_blank">IVS Tech (Technology Store)</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="businesses" href="#">Divisional Overview</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="businesses" href="#">Enterprise Solutions</a></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Ecosystem</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">IVS Learn</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">CenterCare</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">LearningCare</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">LMS Platforms</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">TeacherMatch</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">Aivy Assessment</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">QRVerified</a></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Governance</span><div class="flex flex-col gap-space-xs font-body-sm text-body-sm"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Leadership &amp; Board</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Compliance &amp; Standards</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="investor-relations" href="#">Investor &amp; Shareholders</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Annual Audited Reports</a><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="governance" href="#">Corporate Charter</a></div></div></div><div class="mt-space-3xl pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md font-metadata-mono text-metadata-mono text-on-surface-variant"><div class="text-center md:text-left">Copyright © 2025 IVS JSC (IVS Joint Stock Company). All rights reserved.</div><div class="flex flex-wrap items-center justify-center gap-space-md"><a class="hover:text-on-surface transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="security-and-compliance" href="#">Security &amp; Compliance</a><span class="text-outline-variant">•</span><button class="hover:text-on-surface transition-colors" type="button">Cookie Settings</button></div></div></div></footer></body></html>
