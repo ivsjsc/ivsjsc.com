@@ -1,100 +1,74 @@
-# IVS JSC Production Asset Plan
+# IVS JSC Production Brand Asset Plan
 
-## Current state
+## 1. Executive Summary & Brand Foundation
 
-Production currently has a working corporate brand foundation:
+The corporate brand identity of **IVS JSC (Công ty Cổ phần IVS)** is derived directly from the authoritative brand artwork established by the operating business units (IVS Academy and IVS Tech):
 
-- `/public/logos/ivs-jsc.svg` — full corporate lockup.
-- `/public/logos/ivs-mark.svg` — compact mark for mobile/dark surfaces.
-- `/public/favicon.svg` — favicon derived from the corporate mark.
+- **Master Monogram Mark**: The stylized, interconnected letterforms **I-V-S** (corporate navy `#004C8C` / `#024F93` / `#053D75`) with an embedded central **Lightbulb & Network Constellation Globe** (innovation orange `#F36F21` / `#E47105` / `#D44F11`) symbolizing the synthesis of education, technical rigor, and digital connectivity.
+- **Outer Contrast Badge**: An integrated oval boundary (`#EEEEEE`) that preserves legibility and high contrast across both light backgrounds (header/white content) and dark navy surfaces (`#07111F` in footer and drawer).
+- **Core Principle**: No synthetic or reconstructed artwork. The corporate identity preserves the official vector geometry from production sources (`ivsacademy.edu.vn/images/logo/logo.svg` and `ivstech.store`), optimized for modern web performance without external dependencies or remote hotlinking.
 
-Before this optimization, production had no real `public/logos/`, `public/images/`, `public/icons/`, or `public/social/` asset system; the header/footer used text placeholders and structured data referenced a missing logo path.
+---
 
-## Asset directory contract
+## 2. Asset Directory Contract
+
+Production assets are served locally from `public/`:
 
 ```text
 public/
 ├── logos/
-│   ├── ivs-jsc.svg
-│   ├── ivs-mark.svg
-│   ├── ivs-academy.svg        # pending optimized verified source
-│   └── ivs-tech.svg           # pending optimized verified source
+│   ├── ivs-jsc.svg             # Corporate horizontal lockup (authentic mark + IVS JSC + descriptors)
+│   ├── ivs-mark.svg            # Standalone authentic IVS master monogram mark
+│   ├── ivs-academy.svg         # Authentic IVS Academy brand lockup
+│   ├── ivs-tech.svg            # Authentic IVS Tech brand lockup
+│   └── ivs-tech.webp           # Optimized high-res business-unit raster mark (512x512)
 ├── ecosystem/
-│   ├── centercare.*
-│   ├── learningcare.*
-│   ├── teachermatch.*
-│   ├── ivs-learn.*
-│   ├── aivy.*
-│   └── qrverified.*
-├── media/
-│   ├── home/
-│   ├── about/
-│   ├── impact/
-│   ├── news/
-│   └── careers/
-├── social/
-│   └── og-default.png
-└── icons/
-    └── ui/
+│   ├── centercare.webp         # Verified CenterCare platform mark (optimized from IVS Tech)
+│   ├── qrverified.webp         # Verified QRVerified cryptographic mark (optimized from IVS Tech)
+│   ├── learningcare.*          # [Pending verified vector artwork]
+│   ├── teachermatch.*          # [Pending verified vector artwork]
+│   ├── ivs-learn.*             # [Pending verified vector artwork]
+│   └── aivy.*                  # [Pending verified vector artwork]
+├── favicon.svg                 # Vector favicon derived from authentic IVS mark
+├── favicon-32x32.png           # 32×32 raster favicon fallback
+├── apple-touch-icon.png        # 180×180 iOS home-screen touch icon
+└── social/
+    └── og-default.png          # [Pending corporate creative; 1200×630]
 ```
 
-Do not hotlink production assets from `ivsacademy.edu.vn`, `ivstech.store`, GitHub raw URLs, or another IVS repository. Import a verified source, optimize it, and serve it locally.
+---
 
-## Placement inventory
+## 3. Comprehensive Placement Audit
 
-| Area | Asset | Priority | Recommended production spec |
-|---|---|---:|---|
-| Desktop header | IVS JSC full lockup | P0 | SVG, rendered height 32–36px |
-| Mobile/tablet header | IVS compact mark + text | P0 | SVG mark, 32px visual width |
-| Mobile drawer | IVS compact mark | P0 | SVG, 28–32px |
-| Footer | IVS compact mark + HTML text | P0 | SVG; avoid dark text full lockup on navy |
-| Favicon | IVS mark | P0 | SVG + optional 32×32 PNG fallback |
-| Schema.org Organization | IVS JSC logo | P0 | Absolute URL to `/logos/ivs-jsc.svg` |
-| IVS Academy cards/detail | Verified IVS Academy logo | P1 | Optimized SVG preferred, 40–56px |
-| IVS Tech cards/detail | Verified IVS Tech logo | P1 | Optimized SVG preferred, 40–56px |
-| Homepage hero | Corporate brand visual/banner | P1 | Desktop 1600×900 AVIF/WebP <= 300KB; mobile art direction approx. 768×900 |
-| Homepage capabilities | Line icons | P1 | SVG, 24px, single visual language |
-| Ecosystem cards | Product/platform marks | P1 | SVG/WebP, 40–48px |
-| Ecosystem detail | Product hero/diagram | P2 | 1200×675 WebP/AVIF where useful |
-| Impact cards | Case-study thumbnail | P1 | 1200×675 WebP/AVIF |
-| Impact detail | Case-study hero | P1 | 1600×900 WebP/AVIF |
-| News cards | Article thumbnail | P1 | 1200×675 WebP/AVIF |
-| News article | Hero media | P1 | 1600×900 WebP/AVIF |
-| Careers | Real workplace/team or abstract branded visual | P2 | 1600×800 WebP/AVIF |
-| Contact | Routing icons only | P2 | SVG; do not publish a map before address verification |
-| Company/legal | No decorative hero required | P3 | Keep editorial/minimal |
-| 404 | Small branded illustration/mark | P2 | SVG/WebP |
-| Social sharing | Default OG card | P0/P1 | 1200×630 PNG/JPEG, ideally < 300KB |
-| Apple touch icon | IVS mark | P1 | 180×180 PNG |
+| Location | Current State | Source | Target File | Target Format | Target Dimension | Priority | Implemented / Pending |
+|---|---|---|---|---|---|:---:|:---:|
+| **Desktop Header** | Authentic IVS mark + HTML corporate typography (`IVS JSC` + bilingual positioning line) | `ivsacademy.edu.vn/images/logo/logo.svg` | `public/logos/ivs-mark.svg` | SVG | Height 36px (native 928×820) | P0 | **IMPLEMENTED** |
+| **Mobile Header** | Authentic compact IVS mark + text `IVS JSC` | `ivsacademy.edu.vn/images/logo/logo.svg` | `public/logos/ivs-mark.svg` | SVG | 32×32px (native 928×820) | P0 | **IMPLEMENTED** |
+| **Mobile Drawer** | Authentic compact IVS mark + `CORPORATE` badge | `ivsacademy.edu.vn/images/logo/logo.svg` | `public/logos/ivs-mark.svg` | SVG | 28×28px (native 928×820) | P0 | **IMPLEMENTED** |
+| **Footer** | Authentic compact IVS mark on `#07111F` navy with high-contrast oval badge | `ivsacademy.edu.vn/images/logo/logo.svg` | `public/logos/ivs-mark.svg` | SVG | 32×32px (native 928×820) | P0 | **IMPLEMENTED** |
+| **Favicon** | Authentic IVS monogram mark vector | `ivsacademy.edu.vn/images/logo/logo.svg` | `public/favicon.svg` | SVG | Scalable vector | P0 | **IMPLEMENTED** |
+| **Apple Touch Icon** | High-density raster touch icon | Authentic IVS mark rendered via `sharp` | `public/apple-touch-icon.png` | PNG | 180×180px | P0 | **IMPLEMENTED** |
+| **Organization Schema** | Absolute URL to authentic corporate lockup in JSON-LD | Derived from authentic mark + corporate typography | `public/logos/ivs-jsc.svg` | SVG | 280×48px | P0 | **IMPLEMENTED** |
+| **Homepage Hero** | Intentional architectural visual layout (image-free by corporate design) | N/A (do not reuse Academy/Tech promotional banners) | N/A | N/A | N/A | P1 | **PENDING CORPORATE CREATIVE** |
+| **IVS Academy Business Unit** | Authentic IVS Academy brand asset on card & detail | `images/logo/logo.svg` & `thumbnail.png` | `public/logos/ivs-academy.svg` | SVG | 280×48px (native) / 40×40px (card) | P0 | **IMPLEMENTED** |
+| **IVS Tech Business Unit** | Authentic IVS Tech brand artwork on card & detail | `ivstech` repo `ivs-tech.png` (1.6 MB) | `public/logos/ivs-tech.webp` & `ivs-tech.svg` | WebP / SVG | 512×512px / 280×48px | P0 | **IMPLEMENTED** |
+| **Capabilities** | Cohesive Lucide/Heroicon geometric vector line icons | Local inline SVGs | Inline SVG | SVG | 20×20px / 24×24px | P1 | **IMPLEMENTED** |
+| **Ecosystem** | Verified product marks for CenterCare & QRVerified; clean UI icons for remaining | `ivstech` repo `logo-centercare.png` & `qrverified.png` | `public/ecosystem/centercare.webp`, `qrverified.webp` | WebP | 256×256px | P1 | **IMPLEMENTED** (2 verified, 4 pending) |
+| **Impact Cards** | Case study contextual badges and data visualization metrics | Phase 2 architectural cards | N/A | N/A | N/A | P2 | **PENDING VERIFIED EDITORIAL MEDIA** |
+| **Impact Detail Hero** | Case study technical system architecture schematics | Phase 2 case studies | N/A | AVIF / WebP | 1600×900px | P2 | **PENDING VERIFIED EDITORIAL MEDIA** |
+| **News Cards** | Neutral corporate news category badges | Phase 2 news schema | N/A | N/A | N/A | P2 | **PENDING VERIFIED EDITORIAL MEDIA** |
+| **News Article Hero** | Corporate press release editorial visual | Phase 2 news schema | N/A | AVIF / WebP | 1600×900px | P2 | **PENDING VERIFIED EDITORIAL MEDIA** |
+| **Careers** | Corporate culture / institutional values representation | Phase 2 recruitment policy | N/A | AVIF / WebP | 1600×800px | P2 | **PENDING VERIFIED WORKPLACE MEDIA** |
+| **Contact** | Channel category routing indicators | Phase 2 contact routing | Inline SVG | SVG | 20×20px | P2 | **IMPLEMENTED** |
+| **404 Page** | Branded return-to-safety layout | Corporate layout | N/A | N/A | N/A | P2 | **IMPLEMENTED** |
+| **Social OG** | Route-level social card plumbing enabled; defaults cleanly to summary card | Conditional metadata in `SEO.astro` | `public/social/og-default.png` | PNG | 1200×630px | P1 | **PENDING CORPORATE CREATIVE** |
 
-## Verified upstream asset sources to review
+---
 
-- IVS Academy repository contains `images/logo/logo.svg` and existing banner/thumbnail assets.
-- IVS Tech repository contains `public/logo.svg`, `public/ivs-tech.png`, `public/logo-centercare.png`, `public/aivy-logo.png`, `public/qrverified.png`, and banner assets.
+## 4. Visual Governance & Rules
 
-These upstream files are source candidates only. Several are 400KB–1.6MB and should not be copied into production unchanged. Optimize SVG paths and convert large PNG/JPG assets to WebP/AVIF before use.
-
-## Visual rules
-
-1. Corporate IVS JSC identity always has visual priority.
-2. Academy teal and Tech blue remain subordinate accents.
-3. Do not place a full horizontal logo inside every card; use a compact mark where repeated.
-4. Do not use fake employee/office photography.
-5. Prefer real owned imagery; otherwise use branded abstract/system illustrations.
-6. Every meaningful image needs descriptive alt text. Decorative images use empty alt text.
-7. Always set intrinsic `width` and `height` to prevent CLS.
-8. Lazy-load below-the-fold images; do not lazy-load the LCP hero image.
-9. Do not add a hero banner purely to fill space. The current architectural hero may remain image-free until an approved visual exists.
-
-## Social SEO
-
-`SEO.astro` supports an optional page image. Until `public/social/og-default.png` exists, pages without verified social artwork intentionally use a normal summary card rather than pointing to a broken or placeholder image.
-
-When the default OG asset is approved, use:
-
-```text
-/social/og-default.png
-1200 × 630
-```
-
-and provide route-specific images for high-value case studies and news articles.
+1. **Master Identity Primacy**: The corporate IVS JSC identity always has visual precedence. Business units (Academy teal, Tech blue) remain subordinate accents within their respective contexts.
+2. **No Invented Visuals**: Never invent, redraw from memory, or autotrace a substitute IVS mark. All derived assets trace directly to the authentic IVS monogram emblem.
+3. **No Promotional Banner Reuse**: The IVS JSC corporate homepage must not borrow educational course banners or software retail banners from `ivsacademy.edu.vn` or `ivstech.store`. The corporate hero remains image-free until an official corporate visual is commissioned.
+4. **Social Card Integrity**: No fake or default social images are emitted. When a verified route image is provided via `image`, `og:image` and `twitter:image` are emitted; otherwise, the page gracefully emits `twitter:card = summary` without broken image references.
+5. **Zero Hotlinking**: All core brand assets are hosted locally in `public/` and served with immutable cache headers and explicit intrinsic width/height attributes to prevent Cumulative Layout Shift (CLS).
