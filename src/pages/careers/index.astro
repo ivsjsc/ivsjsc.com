@@ -11,7 +11,7 @@ import { careersData } from '../../data/careers';
 import { getLocalizedPath } from '../../i18n/utils';
 
 const lang = 'vi';
-const careers = careersData[lang];
+const careers = careersData[lang].filter((career) => !career.isSample && career.applicationStatus === 'open');
 
 const breadcrumbs = [
   { label: 'Trang chủ', href: getLocalizedPath('/', lang) },
@@ -223,7 +223,7 @@ const jsonLd = {
             <span class="text-xs font-mono uppercase text-ivs-gray-400 font-bold block">TÁC ĐỘNG GIÁO DỤC</span>
             <h3 class="text-lg font-bold text-ivs-gray-900">Tác động trực tiếp đến người học</h3>
             <p class="text-sm text-ivs-gray-600 leading-relaxed">
-              Các sản phẩm và chương trình giảng dạy của IVS Academy đồng hành trực tiếp cùng sự tiến bộ của hàng trăm học viên mỗi khóa, tạo giá trị nghề nghiệp thực chứng.
+              Các sản phẩm và chương trình giảng dạy của IVS Academy đồng hành cùng quá trình học tập và phát triển năng lực của người học.
             </p>
           </div>
           <span class="text-xs font-mono text-emerald-700 font-bold block">• Đào tạo gắn liền kết quả đầu ra</span>
@@ -309,10 +309,10 @@ const jsonLd = {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-wider text-ivs-blue-600 font-bold block">
-            THÔNG TIN TUYỂN DỤNG & VỊ TRÍ MẪU
+            THÔNG TIN TUYỂN DỤNG
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold text-ivs-gray-900 mt-1">
-            Danh mục vị trí & Tiếp nhận hồ sơ
+            Vị trí đang công bố
           </h2>
         </div>
       </div>
@@ -323,32 +323,30 @@ const jsonLd = {
         <div class="space-y-1">
           <span class="font-bold block">Thông báo về tình trạng tuyển dụng công khai:</span>
           <p class="text-amber-800 leading-relaxed">
-            Hiện tại, IVS JSC không mở đợt tuyển dụng công khai quy mô lớn. Các bản mô tả vị trí dưới đây là <strong>khung năng lực tham khảo (Sample Roles)</strong> nhằm mục đích mô tả cấu trúc nhân sự kỹ thuật. Ứng viên có nguyện vọng hợp tác có thể gửi <strong>hồ sơ quan tâm (Expression of Interest)</strong> về địa chỉ thư chính thức của công ty.
+            Hiện chưa có vị trí tuyển dụng nào được xác minh và công bố công khai. Khi có nhu cầu tuyển dụng chính thức, thông tin sẽ được đăng tại trang này.
           </p>
         </div>
       </div>
 
-      <!-- Careers List -->
-      <div class="space-y-6">
-        {careers.map((career) => (
-          <CareerCard career={career} lang={lang} />
-        ))}
-      </div>
-
-      <!-- Expression of Interest Box -->
-      <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <h3 class="text-lg sm:text-xl font-bold text-white">Gửi hồ sơ bày tỏ quan tâm (Expression of Interest)</h3>
-          <p class="text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
-            Nếu bạn là kỹ sư giàu kinh nghiệm hoặc chuyên gia sư phạm muốn đồng hành cùng các dự án tại IVS Academy / IVS Tech, vui lòng gửi CV và hồ sơ năng lực về ban tuyển dụng.
-          </p>
+      <!-- Careers List: only verified public openings are emitted -->
+      {careers.length > 0 ? (
+        <div class="space-y-6">
+          {careers.map((career) => (
+            <CareerCard career={career} lang={lang} />
+          ))}
         </div>
-        <a
-          href="mailto:contact@ivsjsc.com?subject=Ho%20so%20quan%20tam%20hop%20tac%20-%20IVS%20JSC"
-          class="px-6 py-3 rounded bg-ivs-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-ivs-blue-700 transition-colors shrink-0"
-        >
-          Gửi hồ sơ qua email &rarr;
-        </a>
+      ) : (
+        <div class="rounded-xl border border-ivs-gray-200 bg-ivs-gray-50 p-8 text-center">
+          <h3 class="text-lg font-bold text-ivs-gray-900">Chưa có vị trí tuyển dụng được công bố</h3>
+          <p class="mt-2 text-sm text-ivs-gray-600">Trang này sẽ được cập nhật khi IVS JSC có thông tin tuyển dụng đã được xác minh.</p>
+        </div>
+      )
+
+      <div class="mt-10 p-8 rounded-xl bg-ivs-navy-950 text-white">
+        <h3 class="text-lg sm:text-xl font-bold text-white">Kênh tiếp nhận hồ sơ</h3>
+        <p class="mt-2 text-xs sm:text-sm text-ivs-gray-300 leading-relaxed">
+          Kênh tiếp nhận hồ sơ sẽ được công bố cùng từng vị trí tuyển dụng chính thức. IVS JSC không công bố địa chỉ email tuyển dụng chưa được xác minh.
+        </p>
       </div>
     </Container>
   </Section>
