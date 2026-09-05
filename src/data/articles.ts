@@ -11,6 +11,7 @@ export const articlesData: Record<Locale, Article[]> = {
       summary: 'IVS JSC củng cố mô hình kết hợp song hành giữa đào tạo nhân lực thực tiễn tại IVS Academy và nghiên cứu giải pháp số tại IVS Tech.',
       category: 'Corporate',
       verificationState: 'configured',
+      publicationState: 'published',
       publishedAt: '2026-02-01',
       updatedAt: '2026-02-15',
       hero: {
@@ -57,6 +58,7 @@ export const articlesData: Record<Locale, Article[]> = {
       summary: 'Những phân tích thực tế về việc chuyển dịch từ học lập trình thuần lý thuyết sang rèn luyện tư duy kỹ thuật và tham gia các dự án thực tế.',
       category: 'Education',
       verificationState: 'configured',
+      publicationState: 'published',
       publishedAt: '2026-01-18',
       hero: {
         src: '/media/news/tech-education.webp',
@@ -96,6 +98,7 @@ export const articlesData: Record<Locale, Article[]> = {
       summary: 'Chia sẻ kinh nghiệm triển khai các công cụ số hóa quy trình điểm danh, điều phối tài nguyên và theo dõi tiến độ đào tạo.',
       category: 'Technology',
       verificationState: 'configured',
+      publicationState: 'published',
       publishedAt: '2025-12-28',
       hero: {
         src: '/media/news/digital-operations.webp',

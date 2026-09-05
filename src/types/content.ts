@@ -95,6 +95,7 @@ export interface Article {
   category: 'Corporate' | 'Education' | 'Technology' | 'Research' | 'Product Updates' | 'Community';
   author?: string;
   verificationState?: 'verified' | 'configured' | 'draft';
+  publicationState?: 'draft' | 'published';
   publishedAt: string;
   updatedAt?: string;
   hero?: {
