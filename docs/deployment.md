@@ -119,4 +119,4 @@ npm run validate
 npm run deploy:cloudflare
 ```
 
-If any step fails, deployment is aborted. The GitHub Actions workflow fetches full history and blocks deletions under `design-handoff/**` or `stitch-design-final/**` before Cloudflare deployment.
+If any step fails, deployment is aborted. The GitHub Actions workflow fetches full history and blocks deletions under `design-handoff/**` before Cloudflare deployment. `stitch-design-final/**` is not part of the production tree.

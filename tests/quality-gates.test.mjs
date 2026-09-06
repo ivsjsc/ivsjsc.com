@@ -628,7 +628,6 @@ test('PRODUCTION DEPLOYMENT GATE - infrastructure, crawler metadata, and recover
   for (const sentinel of [
     'design-handoff/docs/DESIGN.md',
     'design-handoff/screens/01_homepage/code.html',
-    'stitch-design-final/README.md',
   ]) {
     assert.ok(fs.existsSync(path.resolve(sentinel)), `Recovery sentinel missing: ${sentinel}`);
   }

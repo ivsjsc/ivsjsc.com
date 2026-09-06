@@ -41,7 +41,7 @@ jobs:
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         shell: bash
         run: |
-          deleted="$(git diff --name-only --diff-filter=D "${{ github.event.before }}" "${{ github.sha }}" -- design-handoff stitch-design-final)"
+          deleted="$(git diff --name-only --diff-filter=D "${{ github.event.before }}" "${{ github.sha }}" -- design-handoff)"
           if [ -n "$deleted" ]; then
             echo "::error::Critical design-handoff deletion detected. Deployment blocked."
             printf "%s\n" "$deleted"
