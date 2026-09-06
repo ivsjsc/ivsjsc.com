@@ -1,6 +1,6 @@
 # SEO & Metadata Architecture Specification
 
-> **Document Status:** Complete (Phase 0 SEO Strategy)  
+> **Document Status:** Production technical SEO active  
 > **Project:** Official IVS JSC Corporate Website (`ivsjsc.com`)  
 > **Target Production Domain:** `https://ivsjsc.com`  
 > **Lead Architect:** Lead Solutions Architect & Technical SEO Lead  
@@ -244,7 +244,11 @@ Sitemap: https://ivsjsc.com/sitemap-index.xml
 
 ### 6.2 XML Sitemap Integration
 
-The build pipeline automatically generates a localized XML sitemap via `@astrojs/sitemap`:
-- Automatically reflects every canonical route and its localized alternate.
-- Excludes 404 pages and internal development sandboxes (`/design-system`).
-- Accurately reports `<lastmod>` timestamps from Git commit histories.
+The production build generates native static sitemap endpoints without an additional runtime dependency:
+
+- `/sitemap-index.xml` references `/sitemap-pages.xml`.
+- `/sitemap-pages.xml` includes canonical Vietnamese and English routes plus reciprocal `hreflang` alternates.
+- News detail URLs are emitted only for records with `publicationState === 'published'`.
+- Career detail URLs are emitted only for verified, public, open vacancies.
+- Available editorial publication/update dates are used for `<lastmod>`; no fabricated Git-derived timestamps are generated.
+- Preview hosts such as `*.pages.dev` and `jsc.ivstech.store` are never emitted as canonical sitemap URLs.

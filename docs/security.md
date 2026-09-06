@@ -1,6 +1,6 @@
 # Security Architecture & Edge Hardening Specification
 
-> **Document Status:** Complete (Phase 0 Security Strategy)  
+> **Document Status:** Production edge hardening active  
 > **Project:** Official IVS JSC Corporate Website (`ivsjsc.com`)  
 > **Target Environment:** Cloudflare Pages + Edge Functions  
 > **Lead Architect:** Lead Solutions Architect & Security Systems Engineer  
@@ -14,17 +14,17 @@ As a prominent corporate portal, `ivsjsc.com` faces automated scraping, distribu
 - **No Server Runtimes or Containers:** Zero OS-level or container escape vulnerabilities.
 - **No Client Sessions or Stored Passwords:** Zero risk of session hijacking or database credential exfiltration.
 
-### Security Infrastructure Status (Phase 0)
+### Security Infrastructure Status
 
 > [!IMPORTANT]
-> **Phase 0 Documentation Status:**  
-> Phase 0 represents architecture and documentation only. No production files, infrastructure, or edge functions currently exist. All security mechanisms detailed below are **PLANNED** for execution in subsequent implementation phases.
+> **Production Baseline:**  
+> Static edge hardening is active through `public/_headers`, canonical redirects through `public/_redirects`, and guarded Cloudflare deployment through GitHub Actions. Dynamic form/API controls remain intentionally inactive until verified destinations and secrets are configured.
 
 | Security Component | Status | Target Phase | Verification Method |
 |---|---|---|---|
-| **Content Security Policy (CSP)** | **PLANNED** | Phase 4 | Cloudflare `_headers` validation |
-| **HTTP Security Headers (`_headers`)** | **PLANNED** | Phase 4 | Edge response header inspection |
-| **Domain Redirects (`_redirects`)** | **PLANNED** | Phase 4 | Apex canonicalization check |
+| **Content Security Policy (CSP)** | **IMPLEMENTED** | Production | `public/_headers` + edge response verification |
+| **HTTP Security Headers (`_headers`)** | **IMPLEMENTED** | Production | Edge response header inspection |
+| **Domain Redirects (`_redirects`)** | **IMPLEMENTED** | Production | Apex canonicalization check |
 | **Cloudflare Turnstile Challenge** | **PLANNED** | Phase 3 | Client widget & token verify check |
 | **Edge Rate Limiting** | **PLANNED** | Phase 3 | Sliding-window load testing |
 | **Cloudflare Pages Functions** | **PLANNED** | Phase 3 | Serverless API route testing |
@@ -33,34 +33,21 @@ As a prominent corporate portal, `ivsjsc.com` faces automated scraping, distribu
 
 ---
 
-## 2. HTTP Security Headers Specification (PLANNED — Phase 4)
+## 2. HTTP Security Headers — Production Baseline
 
-In production, Cloudflare Pages will inject security headers via the root `public/_headers` configuration file (to be created and tested in Phase 4):
+Cloudflare Pages applies the production security baseline through `public/_headers`.
+
+The current Astro output contains processed inline scripts/styles, so CSP currently permits `'unsafe-inline'` for those two directives while keeping all other origins tightly restricted. This is intentional compatibility, not a claim of nonce/hash CSP. If the rendering pipeline is later changed to guarantee nonces or hashes, this exception should be removed.
 
 ```text
 /*
-  # Enforce HTTPS with subdomains and HSTS preload
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-
-  # Prevent MIME-type sniffing
   X-Content-Type-Options: nosniff
-
-  # Prevent clickjacking by forbidding iframe framing
   X-Frame-Options: DENY
-
-  # Restrict referrer leakage to origin only
   Referrer-Policy: strict-origin-when-cross-origin
-
-  # Disable browser hardware APIs not required by a corporate portal
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
-
-  # Cross-Origin Protection
-  Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Resource-Policy: same-origin
-
-  # Content Security Policy (Strict Corporate Policy)
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' mailto:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; upgrade-insecure-requests
 ```
 
 ---

@@ -614,3 +614,39 @@ test('GALLERY MEDIA INTEGRATION GATE - Zero remote hotlinking and responsive pic
   scanForRemoteHotlinks(distDir);
 });
 
+
+
+test('PRODUCTION DEPLOYMENT GATE - infrastructure, crawler metadata, and recovery sentinels are intact', () => {
+  const packageJson = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf-8'));
+  const packageLock = JSON.parse(fs.readFileSync(path.resolve('package-lock.json'), 'utf-8'));
+  assert.equal(
+    packageLock.packages[''].dependencies.astro,
+    packageJson.dependencies.astro,
+    'package-lock root Astro range must match package.json',
+  );
+
+  for (const sentinel of [
+    'design-handoff/docs/DESIGN.md',
+    'design-handoff/screens/01_homepage/code.html',
+    'stitch-design-final/README.md',
+  ]) {
+    assert.ok(fs.existsSync(path.resolve(sentinel)), `Recovery sentinel missing: ${sentinel}`);
+  }
+
+  const headers = fs.readFileSync(path.resolve('public/_headers'), 'utf-8');
+  assert.match(headers, /Content-Security-Policy:/);
+  assert.match(headers, /Strict-Transport-Security:/);
+  assert.match(headers, /X-Content-Type-Options: nosniff/);
+  assert.match(headers, /frame-ancestors 'none'/);
+
+  const robots = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf-8');
+  assert.match(robots, /Sitemap: https:\/\/ivsjsc\.com\/sitemap-index\.xml/);
+
+  const sitemapIndex = fs.readFileSync(path.join(distDir, 'sitemap-index.xml'), 'utf-8');
+  const sitemapPages = fs.readFileSync(path.join(distDir, 'sitemap-pages.xml'), 'utf-8');
+  assert.match(sitemapIndex, /https:\/\/ivsjsc\.com\/sitemap-pages\.xml/);
+  assert.match(sitemapPages, /https:\/\/ivsjsc\.com\//);
+  assert.match(sitemapPages, /hreflang="vi"/);
+  assert.match(sitemapPages, /hreflang="en"/);
+  assert.ok(!/pages\.dev|jsc\.ivstech\.store/i.test(sitemapPages));
+});

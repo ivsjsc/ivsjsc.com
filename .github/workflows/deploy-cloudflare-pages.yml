@@ -11,12 +11,13 @@ permissions:
 
 concurrency:
   group: ivsjsc-cloudflare-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   validate-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: production
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -24,6 +25,8 @@ jobs:
     steps:
       - name: Checkout validated main commit
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Use Node.js 20
         uses: actions/setup-node@v4
@@ -38,7 +41,7 @@ jobs:
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         shell: bash
         run: |
-          deleted="$(git diff --name-only --diff-filter=D \"${{ github.event.before }}\" \"${{ github.sha }}\" -- design-handoff stitch-design-final)"
+          deleted="$(git diff --name-only --diff-filter=D "${{ github.event.before }}" "${{ github.sha }}" -- design-handoff stitch-design-final)"
           if [ -n "$deleted" ]; then
             echo "::error::Critical design-handoff deletion detected. Deployment blocked."
             printf "%s\n" "$deleted"
