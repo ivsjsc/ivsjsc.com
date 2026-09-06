@@ -66,6 +66,54 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=ivs-website --branch=main
 
+      - name: Ensure production custom domains
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/ivs-website/domains"
+          auth=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
+
+          current="$(curl --fail --silent --show-error "${auth[@]}" "$api")"
+
+          for domain in ivsjsc.com www.ivsjsc.com
+          do
+            if jq -e --arg name "$domain" '.result[]? | select(.name == $name)' <<<"$current" >/dev/null; then
+              echo "$domain is already associated with ivs-website."
+              continue
+            fi
+
+            echo "Associating $domain with ivs-website..."
+            response="$(curl --silent --show-error -X POST "${auth[@]}" "$api" --data "{\"name\":\"$domain\"}")"
+
+            if ! jq -e '.success == true' <<<"$response" >/dev/null; then
+              echo "::error::Cloudflare could not associate $domain with ivs-website."
+              jq '{success, errors, messages}' <<<"$response"
+              exit 1
+            fi
+          done
+
+      - name: Verify custom-domain DNS
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          resolved=false
+          for attempt in {1..10}
+          do
+            if getent ahosts ivsjsc.com >/dev/null 2>&1; then
+              resolved=true
+              break
+            fi
+            echo "Waiting for ivsjsc.com DNS (attempt $attempt/10)..."
+            sleep 6
+          done
+
+          if [ "$resolved" != "true" ]; then
+            echo "::error::ivsjsc.com is associated with Pages but does not resolve publicly. Verify the ivsjsc.com Cloudflare zone/nameservers."
+            exit 1
+          fi
+
       - name: Production smoke test
         shell: bash
         run: |
