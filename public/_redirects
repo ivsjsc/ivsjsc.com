@@ -1,0 +1,12 @@
+# Canonical apex domain
+https://www.ivsjsc.com/*  https://ivsjsc.com/:splat  301!
+
+# Legacy route aliases
+/about-us                 /about                     301
+/our-businesses           /businesses                301
+/academy                  /businesses/ivs-academy    301
+/tech                     /businesses/ivs-tech       301
+/case-studies             /impact                    301
+/articles                 /news                      301
+/jobs                     /careers                   301
+/corporate-information    /company-information       301

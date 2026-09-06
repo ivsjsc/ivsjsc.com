@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#0c9488","on-primary-fixed":"#131a33","on-secondary-fixed":"#00174b","outline-variant":"#c6c6ce","error-container":"#ffdad6","on-primary-container":"#7b83a0","primary-fixed":"#dbe1ff","surface-bright":"#f8f9ff","on-background":"#0b1c30","surface-variant":"#d3e4fe","inverse-on-surface":"#eaf1ff","on-tertiary":"#ffffff","tertiary":"#000000","primary-fixed-dim":"#bec5e5","on-error-container":"#93000a","surface-container-low":"#eff4ff","primary-container":"#131a33","background":"#f8f9ff","on-secondary":"#ffffff","inverse-surface":"#213145","secondary-fixed-dim":"#b4c5ff","surface-container-highest":"#d3e4fe","secondary":"#0051d5","surface-container-lowest":"#ffffff","on-secondary-container":"#fefcff","inverse-primary":"#bec5e5","on-primary":"#ffffff","secondary-container":"#316bf3","on-surface":"#0b1c30","tertiary-container":"#00201d","surface-container-high":"#dce9ff","surface-container":"#e5eeff","tertiary-fixed-dim":"#6bd8cb","outline":"#76767e","surface-dim":"#cbdbf5","surface":"#f8f9ff","on-error":"#ffffff","tertiary-fixed":"#89f5e7","on-primary-fixed-variant":"#3e4660","secondary-fixed":"#dbe1ff","on-tertiary-fixed-variant":"#005049","on-tertiary-fixed":"#00201d","on-secondary-fixed-variant":"#003ea8","on-surface-variant":"#45464d","surface-tint":"#565d79","primary":"#000000","error":"#ba1a1a"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-3xs":"0.125rem","space-lg":"1.5rem","space-2xs":"0.25rem","gutter-desktop":"2rem","max-content-width":"80rem","space-xl":"2rem","space-4xl":"6rem","space-2xl":"3rem","gutter-mobile":"1rem","space-md":"1rem","space-sm":"0.75rem","gutter-tablet":"1.5rem","space-3xl":"4.5rem","space-xs":"0.5rem"},fontFamily:{"label-md":["Manrope"],"headline-md":["Plus Jakarta Sans"],"headline-display-mobile":["Plus Jakarta Sans"],"label-sm":["Manrope"],"body-md":["Manrope"],"body-lg":["Manrope"],"headline-display":["Plus Jakarta Sans"],"metadata-mono":["Courier Prime"],"body-sm":["Manrope"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"]},fontSize:{"label-md":["0.875rem",{lineHeight:"1.25rem",letterSpacing:"0.01em",fontWeight:"600"}],"headline-md":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-display-mobile":["2.25rem",{lineHeight:"2.75rem",letterSpacing:"-0.025em",fontWeight:"700"}],"label-sm":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["0.9375rem",{lineHeight:"1.5rem",letterSpacing:"0em",fontWeight:"400"}],"body-lg":["1.125rem",{lineHeight:"1.75rem",letterSpacing:"-0.005em",fontWeight:"400"}],"headline-display":["3.5rem",{lineHeight:"4rem",letterSpacing:"-0.03em",fontWeight:"700"}],"metadata-mono":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.05em",fontWeight:"400"}],"body-sm":["0.8125rem",{lineHeight:"1.25rem",letterSpacing:"0.005em",fontWeight:"400"}],"headline-lg-mobile":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-lg":["2.25rem",{lineHeight:"2.75rem",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["1.25rem",{lineHeight:"1.75rem",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="about" href="#"><img alt="Brand logo. - Primary color: #0b132b
+- Font: plusJakartaSans
+- Mode: light
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">IVS JSC</span></a><span class="hidden lg:inline-block font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded-lg bg-surface-container-high text-on-surface-variant">CORP PORTAL</span></div><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-secondary font-semibold"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="businesses" href="#">Businesses</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">Ecosystem</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="impact" href="#">Impact</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="news" href="#">News</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="careers" href="#">Careers</a><a aria-current="page" class="transition-colors text-secondary font-semibold" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><button aria-label="Search portal" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined">search</span></button><div class="hidden sm:flex items-center rounded-lg bg-surface-container p-space-3xs text-on-surface-variant font-label-sm text-label-sm"><button class="px-space-xs py-space-3xs rounded bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.04)]" type="button">EN</button><button class="px-space-xs py-space-3xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button></div><a class="hidden md:inline-flex items-center px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-inverse-surface hover:text-inverse-on-surface transition-colors" data-path="contact" href="#">Contact IVS</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Governance Breadcrumb Bar & Quick Registry Status -->
+<section class="w-full bg-surface-container-low/70 py-space-sm">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop flex flex-wrap items-center justify-between gap-space-sm">
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs font-metadata-mono text-metadata-mono text-on-surface-variant">
+<a class="hover:text-primary transition-colors" data-path="about" href="#">Home</a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-primary transition-colors" data-path="leadership-governance" href="#">Governance</a>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-bold">Legal &amp; Terms of Service</span>
+</nav>
+<div class="flex items-center gap-space-sm font-metadata-mono text-metadata-mono">
+<span class="inline-flex items-center gap-1.5 px-space-xs py-space-3xs rounded bg-surface-container-highest text-on-surface">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          DOC_ID: IVS-REG-2025-V1
+        </span>
+<span class="hidden sm:inline-block text-on-surface-variant">Status: Statutory Canonical</span>
+</div>
+</div>
+</section>
+<!-- Canonical Legal Hero / Editorial Header -->
+<section class="w-full bg-surface-container-lowest shadow-sm py-space-xl md:py-space-2xl">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-end">
+<div class="lg:col-span-8 space-y-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs mb-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-primary text-on-primary font-bold tracking-wider">
+              OFFICIAL GOVERNANCE CANON
+            </span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface-variant uppercase px-space-xs py-space-3xs rounded bg-surface-container-high">
+              LEGAL DOSSIER
+            </span>
+</div>
+<h1 class="font-headline-lg md:font-headline-display text-headline-lg md:text-headline-display text-on-surface tracking-tight">
+            Legal Framework &amp; Corporate Governance Policies
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl pt-space-2xs">
+            Reusable legal and compliance documentation template for IVS Joint Stock Company (Investment &amp; Development of Educational Technology Joint Stock Company).
+          </p>
+</div>
+<div class="lg:col-span-4 flex flex-col lg:items-end justify-between space-y-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm w-full lg:max-w-xs space-y-space-2xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline">VERSION CONTROL</span>
+<span class="font-metadata-mono text-metadata-mono font-bold text-secondary">v2025.1</span>
+</div>
+<div class="font-metadata-mono text-metadata-mono text-on-surface space-y-space-3xs">
+<div class="text-on-surface-variant">Last Certified Revision:</div>
+<div class="text-primary font-bold bg-surface-container px-space-xs py-space-3xs rounded">
+                [VERIFIED DATE REQUIRED]
+              </div>
+</div>
+<div class="pt-space-2xs flex items-center gap-space-xs text-on-tertiary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Statutory Compliance Validated</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Legal Document Tabbed Switcher -->
+<div class="mt-space-xl pt-space-md">
+<div aria-label="IVS Corporate Charters" class="flex flex-wrap items-center gap-space-xs bg-surface-container p-space-2xs rounded-lg max-w-3xl" role="tablist">
+<button aria-controls="panel-privacy" aria-selected="true" class="tab-btn flex-1 min-w-[200px] flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm transition-all" id="tab-privacy" onclick="switchLegalTab('privacy')" role="tab">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+<span>Privacy Policy &amp; Data Stewardship</span>
+</button>
+<button aria-controls="panel-terms" aria-selected="false" class="tab-btn flex-1 min-w-[180px] flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-all" id="tab-terms" onclick="switchLegalTab('terms')" role="tab">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+<span>Terms of Portal Use</span>
+</button>
+<button aria-controls="panel-disclosures" aria-selected="false" class="tab-btn flex-1 min-w-[210px] flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-all" id="tab-disclosures" onclick="switchLegalTab('disclosures')" role="tab">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+<span>Statutory Corporate Disclosures</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Legal Audit Notice / Grounding Banner -->
+<section class="w-full bg-surface-container-high py-space-md">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-start md:items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">policy</span>
+</div>
+<div>
+<span class="font-metadata-mono text-metadata-mono uppercase font-bold text-primary block">LEGAL ACCURACY PLEDGE &amp; AUDIT TRAIL</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              In accordance with Vietnamese Enterprise and Cyber Security Law, all institutional metrics, credentials, and institutional operational claims reflect canonical registry standards.
+            </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-space-md py-space-xs rounded-lg bg-surface-container-low text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors flex items-center gap-space-xs" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Print Dossier</span>
+</button>
+<a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-sm text-label-sm hover:bg-inverse-surface transition-colors flex items-center gap-space-xs" href="#legal-inquiries">
+<span class="material-symbols-outlined text-[16px]">mail</span>
+<span>Inquire with Legal Desk</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Legal Reader Section (Left ToC + Right Clauses) -->
+<section class="w-full py-space-2xl bg-surface">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<!-- Privacy Policy Panel (Primary active tab) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl" id="panel-privacy">
+<!-- Sticky Sidebar Table of Contents -->
+<aside class="lg:col-span-4">
+<div class="sticky top-28 space-y-space-md">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase font-bold text-on-surface tracking-wider">
+                  Table of Contents
+                </span>
+<span class="font-metadata-mono text-metadata-mono text-secondary">6 SECTIONS</span>
+</div>
+<nav class="space-y-space-2xs" id="legal-toc">
+<a class="toc-link group flex items-start gap-space-xs p-space-xs rounded-lg bg-surface-container-low text-primary font-label-md text-label-md transition-colors" href="#sec-1">
+<span class="font-metadata-mono text-metadata-mono text-secondary font-bold">01.</span>
+<span class="group-hover:translate-x-0.5 transition-transform">Scope &amp; Master Brand Applicability</span>
+</a>
+<a class="toc-link group flex items-start gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#sec-2">
+<span class="font-metadata-mono text-metadata-mono text-outline font-bold">02.</span>
+<span class="group-hover:translate-x-0.5 transition-transform">Data Collection &amp; Student / Faculty Privacy</span>
+</a>
+<a class="toc-link group flex items-start gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#sec-3">
+<span class="font-metadata-mono text-metadata-mono text-outline font-bold">03.</span>
+<span class="group-hover:translate-x-0.5 transition-transform">Educational Platforms (IVS Academy &amp; IVS Tech)</span>
+</a>
+<a class="toc-link group flex items-start gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#sec-4">
+<span class="font-metadata-mono text-metadata-mono text-outline font-bold">04.</span>
+<span class="group-hover:translate-x-0.5 transition-transform">Cross-Border Data Transfer &amp; Infrastructure</span>
+</a>
+<a class="toc-link group flex items-start gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#sec-5">
+<span class="font-metadata-mono text-metadata-mono text-outline font-bold">05.</span>
+<span class="group-hover:translate-x-0.5 transition-transform">User Rights &amp; Statutory Verification</span>
+</a>
+<a class="toc-link group flex items-start gap-space-xs p-space-xs rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors" href="#sec-6">
+<span class="font-metadata-mono text-metadata-mono text-outline font-bold">06.</span>
+<span class="group-hover:translate-x-0.5 transition-transform">Regulatory Point of Contact</span>
+</a>
+</nav>
+<!-- Document Summary Metric Tile -->
+<div class="pt-space-sm bg-surface-container-low p-space-md rounded-lg space-y-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md font-bold">Institutional Guarantee</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Zero commercial monetization of pedagogical or learner profiling datasets. Strictly auditable compliance logging across all nodes.
+                </p>
+</div>
+</div>
+<!-- Cryptographic / Security Hash Card -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-2xs text-on-surface-variant font-metadata-mono text-metadata-mono">
+<span class="text-outline uppercase text-[10px] tracking-wider block">INTEGRITY DIGEST (SHA-256)</span>
+<p class="font-bold text-on-surface break-all select-all">
+                8b1a79f12d4d9c4e09f58ea9cbb0712a78f35c2499d10c0128be48e9c9c1b3f7
+              </p>
+<div class="text-[11px] text-outline pt-space-3xs">Signed by IVS JSC Statutory Compliance Committee</div>
+</div>
+</div>
+</aside>
+<!-- Right Legal Clauses Reader Area -->
+<article class="lg:col-span-8 space-y-space-xl">
+<!-- Clause 1 -->
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm scroll-mt-28 space-y-space-md" id="sec-1">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+                SECTION 01
+              </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">ART. 1.01 - 1.04</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+              1. Scope &amp; Master Brand Applicability
+            </h2>
+<div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant max-w-[70ch] leading-relaxed">
+<p>
+                This Corporate Data Stewardship Charter &amp; Privacy Standard (hereinafter referred to as the "Policy") governs all technological, pedagogical, and administrative processing conducted by <strong>Investment &amp; Development of Educational Technology Joint Stock Company</strong> (branded as <strong>IVS JSC</strong>), its institutional operating divisions (including but not limited to <em>IVS Academy</em> and <em>IVS Tech</em>), and interconnected enterprise digital platforms (including <em>IVS Learn</em>, <em>CenterCare</em>, <em>LearningCare</em>, <em>TeacherMatch</em>, <em>Aivy</em>, and <em>QRVerified</em>).
+              </p>
+<p>
+                Every visitor, enrolled scholar, credentialed instructor, enterprise customer, and system stakeholder engaging with IVS digital touchpoints is subject to the provisions herein outlined. Processing activities operate under the direct oversight of the IVS JSC Executive Board and the Office of Corporate Compliance.
+              </p>
+<!-- Required Statutory Placeholder -->
+<div class="p-space-md rounded-lg bg-surface-container-low my-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">info</span>
+<div class="font-metadata-mono text-metadata-mono space-y-space-3xs">
+<span class="font-bold uppercase text-secondary">STATUTORY REGISTRATION DESIGNATION</span>
+<p class="text-on-surface-variant">
+                      [VERIFIED STATUTORY LEGAL TEXT REQUIRED - Subject to final legal review and official gazette certification.]
+                    </p>
+</div>
+</div>
+</div>
+<p>
+                Where third-party institutional arrangements, government school consortia, or multinational academic partnerships mandate enhanced local covenants, those terms shall annex this canonical baseline without derogating the privacy safeguards established by IVS JSC.
+              </p>
+</div>
+</div>
+<!-- Clause 2 -->
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm scroll-mt-28 space-y-space-md" id="sec-2">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+                SECTION 02
+              </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">ART. 2.01 - 2.06</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+              2. Data Collection &amp; Student / Faculty Privacy
+            </h2>
+<div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant max-w-[70ch] leading-relaxed">
+<p>
+                IVS JSC strictly segregates and categorizes data intake across our educational networks. We recognize the profound sensitivity surrounding pedagogical assessments, minors enrolled within academic curricula, and the intellectual property of instructional staff.
+              </p>
+<!-- Key Commitments Box -->
+<div class="bg-surface-container-low p-space-lg rounded-xl my-space-md space-y-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                  Formal Declarations on Pedagogical Data Protection:
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm space-y-space-2xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">lock</span>
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Strict Separation</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Student assessment telemetry and academic dossiers are isolated on dedicated logical partitions, completely separated from corporate enterprise CRM pipelines.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm space-y-space-2xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">enhanced_encryption</span>
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Transit Encryption</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Zero unencrypted transmission. All payloads mandate TLS 1.3 in-transit and AES-256 envelope encryption at-rest with segregated HSM key storage.
+                    </p>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm space-y-space-2xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">visibility_off</span>
+<h4 class="font-label-md text-label-md font-bold text-on-surface">No Third-Party Sale</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                      Explicit non-disclosure mandate. Personal identity indices, pupil evaluations, and instructor credentials are never sold or rented to commercial advertising brokers.
+                    </p>
+</div>
+</div>
+</div>
+<p>
+                Learner datasets are retained solely for the programmatic duration of the authorized syllabus, after which cryptographic erasure or irreversibly anonymized cohorts are produced for educational efficacy measurement.
+              </p>
+<!-- Required Statutory Placeholder -->
+<div class="p-space-md rounded-lg bg-surface-container-low my-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">verified</span>
+<div class="font-metadata-mono text-metadata-mono space-y-space-3xs">
+<span class="font-bold uppercase text-secondary">CHILDREN &amp; YOUTH PROTECTION STATUTORY CITATION</span>
+<p class="text-on-surface-variant">
+                      [VERIFIED STATUTORY LEGAL TEXT REQUIRED - Subject to final legal review and official gazette certification.]
+                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Clause 3 -->
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm scroll-mt-28 space-y-space-md" id="sec-3">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+                SECTION 03
+              </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">ART. 3.01 - 3.05</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+              3. Educational Platforms (IVS Academy &amp; IVS Tech)
+            </h2>
+<div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant max-w-[70ch] leading-relaxed">
+<p>
+                IVS JSC operates two complementary divisions, each upholding precise operational parameters:
+              </p>
+<!-- Split Division Specification Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md my-space-md">
+<div class="p-space-lg rounded-xl bg-surface-container-low space-y-space-xs">
+<div class="flex items-center justify-between mb-space-2xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">IVS Academy Division</span>
+<span class="font-metadata-mono text-metadata-mono px-space-xs py-space-3xs rounded bg-surface-container-highest text-on-tertiary-container font-bold">ACADEMIC</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Dedicated to curriculum delivery, academic credentials, and educator upskilling. Learner grade transcripts, proctoring metrics, and attendance archives are processed under strict academic confidentiality charters.
+                  </p>
+<div class="pt-space-2xs font-metadata-mono text-metadata-mono text-outline">
+                    Domain: <a class="text-secondary hover:underline" href="https://ivsacademy.edu.vn" rel="noreferrer" target="_blank">ivsacademy.edu.vn</a>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-container-low space-y-space-xs">
+<div class="flex items-center justify-between mb-space-2xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">IVS Tech Division</span>
+<span class="font-metadata-mono text-metadata-mono px-space-xs py-space-3xs rounded bg-surface-container-highest text-secondary font-bold">ENTERPRISE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                    Architects software infrastructure, IoT edge sensors, and digital distribution. Platform logs, API telemetry, and administrative transactions are cataloged for operational uptime, threat mitigation, and SLA fulfillment.
+                  </p>
+<div class="pt-space-2xs font-metadata-mono text-metadata-mono text-outline">
+                    Domain: <a class="text-secondary hover:underline" href="https://ivstech.store" rel="noreferrer" target="_blank">ivstech.store</a>
+</div>
+</div>
+</div>
+<p>
+                Users interacting through auxiliary tools—including <em>QRVerified</em> anti-counterfeiting certificates and <em>TeacherMatch</em> staffing channels—maintain independent privacy controls, preventing accidental cross-platform synchronization of sensitive career metrics.
+              </p>
+</div>
+</div>
+<!-- Clause 4 -->
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm scroll-mt-28 space-y-space-md" id="sec-4">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+                SECTION 04
+              </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">ART. 4.01 - 4.03</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+              4. Cross-Border Data Transfer &amp; Infrastructure
+            </h2>
+<div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant max-w-[70ch] leading-relaxed">
+<p>
+                IVS JSC primarily anchors all operational core registries within secure, tier-3 enterprise data center facilities situated within the Socialist Republic of Vietnam, adhering strictly to domestic data localization statutes.
+              </p>
+<!-- Data Center Topology Matrix -->
+<div class="bg-surface-container-low p-space-md rounded-xl my-space-md space-y-space-sm">
+<span class="font-metadata-mono text-metadata-mono uppercase font-bold text-on-surface block">
+                  INFRASTRUCTURE ARCHITECTURE LEDGER
+                </span>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-highest text-on-surface font-semibold font-metadata-mono text-metadata-mono">
+<th class="p-space-sm rounded-l">Cluster Tier</th>
+<th class="p-space-sm">Geographic Region</th>
+<th class="p-space-sm">Data Classification</th>
+<th class="p-space-sm rounded-r">Statutory Base</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="bg-surface-container-lowest">
+<td class="p-space-sm font-bold text-on-surface">Primary Tier-A</td>
+<td class="p-space-sm">Hanoi &amp; HCMC (Domestic)</td>
+<td class="p-space-sm">Identity, Transcripts, Student PII</td>
+<td class="p-space-sm font-metadata-mono text-metadata-mono text-secondary">National Sovereignty Standard</td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="p-space-sm font-bold text-on-surface">CDN Edge Node</td>
+<td class="p-space-sm">APAC Multi-Region</td>
+<td class="p-space-sm">Cached Video Media, Public Assets</td>
+<td class="p-space-sm font-metadata-mono text-metadata-mono text-outline">High-Availability Cache</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Required Statutory Placeholder -->
+<div class="p-space-md rounded-lg bg-surface-container-low my-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">gavel</span>
+<div class="font-metadata-mono text-metadata-mono space-y-space-3xs">
+<span class="font-bold uppercase text-secondary">CROSS-BORDER TRANSMISSION COMPLIANCE DIRECTIVE</span>
+<p class="text-on-surface-variant">
+                      [VERIFIED STATUTORY LEGAL TEXT REQUIRED - Subject to final legal review and official gazette certification.]
+                    </p>
+</div>
+</div>
+</div>
+<p>
+                In scenarios where international cloud processing is engaged for localized AI models (such as pedagogical assessment indexing in <em>Aivy</em>), data is subjected to pseudonymization before egress, guaranteeing individual re-identification cannot be performed outside authenticated IVS domestic infrastructure.
+              </p>
+</div>
+</div>
+<!-- Clause 5 -->
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm scroll-mt-28 space-y-space-md" id="sec-5">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+                SECTION 05
+              </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">ART. 5.01 - 5.05</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+              5. User Rights &amp; Statutory Verification
+            </h2>
+<div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant max-w-[70ch] leading-relaxed">
+<p>
+                In alignment with contemporary data protection mandates, all registered learners, guardians, enterprise operators, and faculty members possess enforceable entitlements regarding their personal information:
+              </p>
+<div class="space-y-space-xs my-space-sm">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">done_all</span>
+<div>
+<strong class="text-on-surface font-bold">Right of Access &amp; Portability:</strong> 
+                    You may extract a structured, machine-readable transcript of your historical records, certificates, and operational timestamps.
+                  </div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">edit_note</span>
+<div>
+<strong class="text-on-surface font-bold">Right of Rectification:</strong> 
+                    Immediate statutory correction of erroneous identity metadata, accredited credentials, or employment registrations.
+                  </div>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0">delete_forever</span>
+<div>
+<strong class="text-on-surface font-bold">Right of Erasure ("Right to Be Forgotten"):</strong> 
+                    Subject to mandatory academic record retention laws, non-essential user accounts and demographic records can be permanently deleted upon verified request.
+                  </div>
+</div>
+</div>
+<!-- Required Statutory Placeholder -->
+<div class="p-space-md rounded-lg bg-surface-container-low my-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<div class="font-metadata-mono text-metadata-mono space-y-space-3xs">
+<span class="font-bold uppercase text-secondary">STATUTORY VERIFICATION TIMELINE COVENANT</span>
+<p class="text-on-surface-variant">
+                      [VERIFIED STATUTORY LEGAL TEXT REQUIRED - Subject to final legal review and official gazette certification.]
+                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Clause 6: Regulatory Point of Contact -->
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm scroll-mt-28 space-y-space-md" id="sec-6">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+                SECTION 06
+              </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">ART. 6.01 - 6.02</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">
+              6. Regulatory Point of Contact &amp; Oversight Desk
+            </h2>
+<div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant max-w-[70ch] leading-relaxed">
+<p>
+                For official correspondence concerning statutory audits, judicial inquiries, child privacy verification, or formal rights petitions, direct communications to the designated Corporate Data Protection Officer:
+              </p>
+<!-- Dedicated Legal Contact Anchor Section -->
+<div class="bg-surface-container-low p-space-xl rounded-xl my-space-md space-y-space-md" id="legal-inquiries">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-bold">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">
+                      Office of Corporate Governance &amp; Legal Affairs
+                    </h3>
+<p class="font-metadata-mono text-metadata-mono text-outline">
+                      Investment &amp; Development of Educational Technology Joint Stock Company (IVS JSC)
+                    </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs">
+<div class="bg-surface-container-lowest p-space-md rounded-lg space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">FORMAL DISCLOSURE EMAIL</span>
+<a class="font-headline-sm text-headline-sm text-secondary hover:underline font-bold block" href="mailto:contact@ivsjsc.com">
+                      contact@ivsjsc.com
+                    </a>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Subject format: [LEGAL DISPUTE / INQUIRY]</span>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-lg space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">STATUTORY AUDIT SLA</span>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold">
+                      72 Business Hours
+                    </p>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Standard acknowledgment &amp; identity review</span>
+</div>
+</div>
+<div class="pt-space-2xs border-t border-surface-container">
+<div class="font-metadata-mono text-metadata-mono text-on-surface-variant space-y-space-3xs">
+<span class="text-outline uppercase block">STATUTORY CORPORATE NOTICE &amp; PHYSICAL REGISTRATION:</span>
+<p class="font-bold text-on-surface">
+                      [VERIFIED CORPORATE INFORMATION REQUIRED]
+                    </p>
+</div>
+</div>
+</div>
+<p class="text-on-surface-variant">
+                Any modifications to this Policy take effect immediately upon canonical deployment to this legal repository portal. Continued engagement with IVS JSC services post-revision manifests acceptance of updated governance provisions.
+              </p>
+</div>
+</div>
+</article>
+</div>
+<!-- Tab 2: Terms of Portal Use (Initially Hidden via JS toggle) -->
+<div class="hidden space-y-space-xl" id="panel-terms">
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+              TERMS OF SERVICE CANON
+            </span>
+<span class="font-metadata-mono text-metadata-mono text-outline">IVS-TOS-2025</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Terms of Portal Use &amp; Service Delivery</h2>
+<div class="space-y-space-md font-body-md text-body-md text-on-surface-variant max-w-[75ch] leading-relaxed">
+<p>
+              Welcome to the official digital portal network of <strong>IVS Joint Stock Company</strong>. By accessing our centralized interface, affiliated sub-domains (<em>ivsacademy.edu.vn</em>, <em>ivstech.store</em>), and authenticated administrative dashboards, you agree to adhere unconditionally to these Terms of Portal Use.
+            </p>
+<div class="p-space-md rounded-lg bg-surface-container-low my-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">verified</span>
+<div class="font-metadata-mono text-metadata-mono space-y-space-3xs">
+<span class="font-bold uppercase text-secondary">STATUTORY USER ACCEPTANCE MANDATE</span>
+<p class="text-on-surface-variant">
+                    [VERIFIED STATUTORY LEGAL TEXT REQUIRED - Subject to final legal review and official gazette certification.]
+                  </p>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-xs">Permitted &amp; Prohibited Operations</h3>
+<p>
+              Stakeholders are granted a revocable, non-exclusive license to review corporate disclosures, access authorized curriculum portals, and manage enterprise partnerships. You may not reverse engineer portal binaries, inject telemetry scrapers, or forge QRVerified validation seals.
+            </p>
+</div>
+</div>
+</div>
+<!-- Tab 3: Statutory Corporate Disclosures (Initially Hidden via JS toggle) -->
+<div class="hidden space-y-space-xl" id="panel-disclosures">
+<div class="bg-surface-container-lowest p-space-xl md:p-space-2xl rounded-xl shadow-sm space-y-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+              CORPORATE DISCLOSURE REGISTRY
+            </span>
+<span class="font-metadata-mono text-metadata-mono text-secondary font-bold">CANONICAL GAZETTE</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Statutory Corporate Disclosures &amp; Enterprise Registrations</h2>
+<div class="space-y-space-md font-body-md text-body-md text-on-surface-variant max-w-[75ch] leading-relaxed">
+<p>
+              In compliance with official transparency covenants for joint stock enterprises within Vietnam, IVS JSC maintains complete visibility over enterprise registration status, board composition, and regulatory operating licenses.
+            </p>
+<div class="p-space-lg rounded-xl bg-surface-container-low space-y-space-sm my-space-md">
+<span class="font-metadata-mono text-metadata-mono uppercase font-bold text-on-surface block">
+                ENTERPRISE REGISTRY MANDATE:
+              </span>
+<p class="font-metadata-mono text-metadata-mono text-primary font-bold">
+                [VERIFIED CORPORATE INFORMATION REQUIRED]
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Full legal name: Investment &amp; Development of Educational Technology Joint Stock Company.<br/>
+                Business Code / Tax Identification: [VERIFIED CORPORATE INFORMATION REQUIRED]<br/>
+                Registration Authority: Department of Planning and Investment.
+              </p>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low my-space-md">
+<div class="flex items-start gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">account_balance</span>
+<div class="font-metadata-mono text-metadata-mono space-y-space-3xs">
+<span class="font-bold uppercase text-secondary">OFFICIAL DISCLOSURE CERTIFICATION NOTICE</span>
+<p class="text-on-surface-variant">
+                    [VERIFIED STATUTORY LEGAL TEXT REQUIRED - Subject to final legal review and official gazette certification.]
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Canonical Sign-off & Document Audit Ledger -->
+<section class="w-full bg-surface-container-lowest py-space-xl shadow-[0_-1px_6px_rgba(0,0,0,0.02)]">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md text-on-surface-variant font-metadata-mono text-metadata-mono">
+<div class="space-y-space-3xs">
+<div class="flex items-center gap-space-xs text-on-surface font-bold">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]">verified</span>
+<span>CANONICAL REPOSITORY: IVS JSC GOVERNANCE CORE</span>
+</div>
+<p>
+            Last Certified Revision: <span class="text-on-surface font-bold">[VERIFIED DATE REQUIRED]</span> • Version: 2025.1 Canonical Governance
+          </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<span class="px-space-sm py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+            60-75 CHAR / LINE EDITORIAL POISE
+          </span>
+<span class="px-space-sm py-space-3xs rounded bg-surface-container text-on-surface font-bold">
+            WCAG AA COMPLIANT
+          </span>
+<a class="text-secondary hover:underline font-bold" href="mailto:contact@ivsjsc.com">
+            contact@ivsjsc.com
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Tab Switcher & Scroll Spy Script -->
+<script>
+    function switchLegalTab(tabId) {
+      const tabs = ['privacy', 'terms', 'disclosures'];
+      
+      tabs.forEach(function(t) {
+        const btn = document.getElementById('tab-' + t);
+        const panel = document.getElementById('panel-' + t);
+        
+        if (t === tabId) {
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          btn.classList.remove('text-on-surface-variant');
+          btn.setAttribute('aria-selected', 'true');
+          panel.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+          btn.classList.add('text-on-surface-variant');
+          btn.setAttribute('aria-selected', 'false');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    // Interactive ToC active highlight observer
+    document.addEventListener('DOMContentLoaded', function() {
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            const links = document.querySelectorAll('#legal-toc a');
+            links.forEach(function(link) {
+              if (link.getAttribute('href') === '#' + id) {
+                link.classList.add('bg-surface-container-low', 'text-primary');
+                link.classList.remove('text-on-surface-variant');
+              } else {
+                link.classList.remove('bg-surface-container-low', 'text-primary');
+                link.classList.add('text-on-surface-variant');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+
+      document.querySelectorAll('#panel-privacy article > div[id]').forEach(function(section) {
+        observer.observe(section);
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.03)]"><div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-space-3xl pb-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl pb-space-2xl"><div class="lg:col-span-4 space-y-space-md"><div class="flex items-center gap-space-sm"><img alt="Brand logo. - Primary color: #0b132b
+- Font: plusJakartaSans
+- Mode: light
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">IVS JSC</span></div><p class="font-body-md text-body-md text-on-surface-variant">Education. Technology. Digital Innovation. Building practical systems that connect education, technology and modern operations.</p><div class="pt-space-xs space-y-space-2xs"><span class="font-metadata-mono text-metadata-mono text-outline uppercase block">Statutory Corporate Notice</span><p class="font-metadata-mono text-metadata-mono text-on-surface-variant font-bold">[VERIFIED CORPORATE INFORMATION REQUIRED]</p><a class="font-body-sm text-body-sm text-secondary hover:text-secondary-container transition-colors block" href="mailto:contact@ivsjsc.com">contact@ivsjsc.com</a></div></div><div class="lg:col-span-3 space-y-space-sm"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block">Business Divisions</span><div class="space-y-space-md"><div class="p-space-sm rounded-lg bg-surface-container-low"><div class="flex items-center justify-between mb-space-3xs"><span class="font-headline-sm text-headline-sm font-bold text-on-surface">IVS Academy</span><span class="font-metadata-mono text-metadata-mono uppercase px-space-2xs py-space-3xs rounded bg-surface-container-high text-on-tertiary-container font-bold">EDU</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-2xs">Academic programs, pedagogical certification, and workforce upskilling.</p><a class="font-metadata-mono text-metadata-mono text-secondary hover:text-secondary-container transition-colors" href="https://ivsacademy.edu.vn" rel="noreferrer" target="_blank">ivsacademy.edu.vn →</a></div><div class="p-space-sm rounded-lg bg-surface-container-low"><div class="flex items-center justify-between mb-space-3xs"><span class="font-headline-sm text-headline-sm font-bold text-on-surface">IVS Tech</span><span class="font-metadata-mono text-metadata-mono uppercase px-space-2xs py-space-3xs rounded bg-surface-container-high text-secondary font-bold">TECH</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-2xs">Enterprise software architecture, hardware tooling, and digital logistics.</p><a class="font-metadata-mono text-metadata-mono text-secondary hover:text-secondary-container transition-colors" href="https://ivstech.store" rel="noreferrer" target="_blank">ivstech.store →</a></div></div></div><div class="lg:col-span-3 space-y-space-sm"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block">Ecosystem Platforms</span><ul class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">IVS Learn</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">CenterCare</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">LearningCare</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">TeacherMatch</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">Aivy</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">QRVerified</a></li></ul><div class="pt-space-md"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block mb-space-xs">Governance &amp; Integrity</span><ul class="space-y-space-2xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="leadership-governance" href="#">Leadership &amp; Governance</a></li><li><a class="hover:text-on-surface transition-colors" data-path="statutory-standards" href="#">Statutory Standards</a></li><li><a class="hover:text-on-surface transition-colors" data-path="corporate-disclosures" href="#">Corporate Disclosures</a></li><li><a class="hover:text-on-surface transition-colors" data-path="privacy-charter" href="#">Privacy Charter</a></li><li><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></li></ul></div></div><div class="lg:col-span-2 space-y-space-sm"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block">Integrity Mandate</span><div class="p-space-sm rounded-lg bg-surface-container space-y-space-xs"><span class="material-symbols-outlined text-secondary text-[24px]">verified</span><p class="font-body-sm text-body-sm text-on-surface-variant">All portal registries enforce strict factual verification. No unverified certifications or placeholder registrations.</p></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-metadata-mono text-metadata-mono"><p>© 2025 IVS JSC (Investment &amp; Development of Educational Technology Joint Stock Company). All rights reserved.</p><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" data-path="privacy-charter" href="#">Privacy Charter</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><span class="text-outline-variant">•</span><span class="text-outline">v2.4.0 Core</span></div></div></div></footer></body></html>

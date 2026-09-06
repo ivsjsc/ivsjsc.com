@@ -1,0 +1,6 @@
+name = "ivs-website"
+compatibility_date = "2026-09-01"
+pages_build_output_dir = "dist"
+
+[vars]
+PUBLIC_SITE_URL = "https://ivsjsc.com"

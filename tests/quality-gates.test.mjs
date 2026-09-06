@@ -614,4 +614,3 @@ test('GALLERY MEDIA INTEGRATION GATE - Zero remote hotlinking and responsive pic
   scanForRemoteHotlinks(distDir);
 });
 
-

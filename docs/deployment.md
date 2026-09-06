@@ -1,6 +1,6 @@
 # Deployment & Hosting Specification — Cloudflare Pages
 
-> **Document Status:** Complete (Phase 0 Deployment Architecture)  
+> **Document Status:** Production deployment configuration active  
 > **Project:** Official IVS JSC Corporate Website (`ivsjsc.com`)  
 > **Hosting Platform:** Cloudflare Pages (Static Edge Network)  
 > **Primary Domain:** `https://ivsjsc.com`  
@@ -17,19 +17,18 @@ Cloudflare Pages is selected as the production hosting platform for `ivsjsc.com`
 - **Integrated Edge Functions:** Built-in Cloudflare Pages Functions (`/functions/api/*`) for serverless form ingestion without separate cloud provider overhead.
 
 > [!IMPORTANT]
-> **Phase 0 Infrastructure Status:**  
-> Phase 0 is documentation only. All deployment files (`wrangler.toml`, `_headers`, `_redirects`, Pages Functions) are **PLANNED** and will be generated during Phase 1 (scaffolding), Phase 3 (API), and Phase 4 (hardening).
+> **Production Infrastructure Status:**  
+> Cloudflare Pages deployment is active for project `ivs-website`. The repository now contains `wrangler.toml`, `public/_headers`, `public/_redirects`, and `.github/workflows/deploy-cloudflare-pages.yml`. Every production deployment must pass `npm run validate` before Wrangler publishes `dist`.
 
 ---
 
-## 2. Cloudflare Pages Build Configuration (PLANNED — Phase 1/4)
+## 2. Cloudflare Pages Build Configuration
 
 ### Dashboard Settings / `wrangler.toml`
 
 ```toml
-name = "ivsjsc-corporate"
+name = "ivs-website"
 compatibility_date = "2026-09-01"
-compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "dist"
 
 [vars]
@@ -41,7 +40,8 @@ PUBLIC_SITE_URL = "https://ivsjsc.com"
 | Parameter | Configuration Setting | Architectural Note |
 |---|---|---|
 | **Framework Preset** | `Astro` | Native detection in Cloudflare Pages |
-| **Build Command** | `npm run build` | Executes `astro check && astro build` |
+| **Validation Command** | `npm run validate` | Typecheck + Astro check + lint + static build + quality tests |
+| **Build Command** | `npm run build` | Executes `astro build` after validation gates |
 | **Build Output Directory** | `dist` | Standard Astro static distribution folder |
 | **Node.js Version** | `20.18.0` / `22.x` | Set via environment variable `NODE_VERSION=20` |
 | **Package Manager** | `npm` | Uses `package-lock.json` for deterministic dependency trees |
@@ -112,20 +112,11 @@ Cloudflare Pages automatically serves `dist/404.html` with an HTTP `404 Not Foun
 Before triggering a production deployment, the automated build pipeline enforces the following sequence:
 
 ```bash
-# 1. Typecheck the entire codebase
-npm run typecheck      # runs "astro check"
+# Full hard-gate pipeline
+npm run validate
 
-# 2. Linting and formatting
-npm run lint           # verifies code quality
-
-# 3. Clean production static build
-npm run build          # runs "astro build"
-
-# 4. Factual integrity automated scan
-node ./scripts/verify-content-integrity.mjs
-
-# 5. Broken link & anchor check
-npx link-checker ./dist
+# Production deployment (local/manual equivalent)
+npm run deploy:cloudflare
 ```
 
 If any step fails, the deployment is aborted immediately, preserving the stable production state.

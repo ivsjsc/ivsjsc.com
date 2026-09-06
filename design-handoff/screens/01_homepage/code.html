@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-container":"#0c9488","on-primary-fixed":"#131a33","on-secondary-fixed":"#00174b","outline-variant":"#c6c6ce","error-container":"#ffdad6","on-primary-container":"#7b83a0","primary-fixed":"#dbe1ff","surface-bright":"#f8f9ff","on-background":"#0b1c30","surface-variant":"#d3e4fe","inverse-on-surface":"#eaf1ff","on-tertiary":"#ffffff","tertiary":"#000000","primary-fixed-dim":"#bec5e5","on-error-container":"#93000a","surface-container-low":"#eff4ff","primary-container":"#131a33","background":"#f8f9ff","on-secondary":"#ffffff","inverse-surface":"#213145","secondary-fixed-dim":"#b4c5ff","surface-container-highest":"#d3e4fe","secondary":"#0051d5","surface-container-lowest":"#ffffff","on-secondary-container":"#fefcff","inverse-primary":"#bec5e5","on-primary":"#ffffff","secondary-container":"#316bf3","on-surface":"#0b1c30","tertiary-container":"#00201d","surface-container-high":"#dce9ff","surface-container":"#e5eeff","tertiary-fixed-dim":"#6bd8cb","outline":"#76767e","surface-dim":"#cbdbf5","surface":"#f8f9ff","on-error":"#ffffff","tertiary-fixed":"#89f5e7","on-primary-fixed-variant":"#3e4660","secondary-fixed":"#dbe1ff","on-tertiary-fixed-variant":"#005049","on-tertiary-fixed":"#00201d","on-secondary-fixed-variant":"#003ea8","on-surface-variant":"#45464d","surface-tint":"#565d79","primary":"#000000","error":"#ba1a1a"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"space-3xs":"0.125rem","space-lg":"1.5rem","space-2xs":"0.25rem","gutter-desktop":"2rem","max-content-width":"80rem","space-xl":"2rem","space-4xl":"6rem","space-2xl":"3rem","gutter-mobile":"1rem","space-md":"1rem","space-sm":"0.75rem","gutter-tablet":"1.5rem","space-3xl":"4.5rem","space-xs":"0.5rem"},fontFamily:{"label-md":["Manrope"],"headline-md":["Plus Jakarta Sans"],"headline-display-mobile":["Plus Jakarta Sans"],"label-sm":["Manrope"],"body-md":["Manrope"],"body-lg":["Manrope"],"headline-display":["Plus Jakarta Sans"],"metadata-mono":["Courier Prime"],"body-sm":["Manrope"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"]},fontSize:{"label-md":["0.875rem",{lineHeight:"1.25rem",letterSpacing:"0.01em",fontWeight:"600"}],"headline-md":["1.5rem",{lineHeight:"2rem",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-display-mobile":["2.25rem",{lineHeight:"2.75rem",letterSpacing:"-0.025em",fontWeight:"700"}],"label-sm":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.02em",fontWeight:"600"}],"body-md":["0.9375rem",{lineHeight:"1.5rem",letterSpacing:"0em",fontWeight:"400"}],"body-lg":["1.125rem",{lineHeight:"1.75rem",letterSpacing:"-0.005em",fontWeight:"400"}],"headline-display":["3.5rem",{lineHeight:"4rem",letterSpacing:"-0.03em",fontWeight:"700"}],"metadata-mono":["0.75rem",{lineHeight:"1rem",letterSpacing:"0.05em",fontWeight:"400"}],"body-sm":["0.8125rem",{lineHeight:"1.25rem",letterSpacing:"0.005em",fontWeight:"400"}],"headline-lg-mobile":["1.75rem",{lineHeight:"2.25rem",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-lg":["2.25rem",{lineHeight:"2.75rem",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-sm":["1.25rem",{lineHeight:"1.75rem",letterSpacing:"-0.01em",fontWeight:"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="about" href="#"><img alt="Brand logo. - Primary color: #0b132b
+- Font: plusJakartaSans
+- Mode: light
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">IVS JSC</span></a><span class="hidden lg:inline-block font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded-lg bg-surface-container-high text-on-surface-variant">CORP PORTAL</span></div><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-secondary font-semibold"><a aria-current="page" class="transition-colors text-secondary font-semibold" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="businesses" href="#">Businesses</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="ecosystem" href="#">Ecosystem</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="impact" href="#">Impact</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="news" href="#">News</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="careers" href="#">Careers</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a></nav><div class="flex items-center gap-space-md"><button aria-label="Search portal" class="w-10 h-10 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined">search</span></button><div class="hidden sm:flex items-center rounded-lg bg-surface-container p-space-3xs text-on-surface-variant font-label-sm text-label-sm"><button class="px-space-xs py-space-3xs rounded bg-surface-container-lowest text-on-surface shadow-[0_1px_4px_rgba(0,0,0,0.04)]" type="button">EN</button><button class="px-space-xs py-space-3xs rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">VI</button></div><a class="hidden md:inline-flex items-center px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-inverse-surface hover:text-inverse-on-surface transition-colors" data-path="contact" href="#">Contact IVS</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- SECTION 1: CORPORATE HERO -->
+<section class="relative w-full bg-surface-container-lowest overflow-hidden">
+<!-- Subtle architectural lattice overlay -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#0b1c30 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-space-2xl md:pt-space-3xl pb-space-3xl relative z-10">
+<!-- Institutional Ledger Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-lg mb-space-2xl">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface-variant font-bold tracking-wider">ENTERPRISE DIRECTORY SPECIFICATION</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-surface-variant">DUAL-CORE ARCHITECTURE</span>
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline">SEC-REF: IVS-CORP-2025</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<div class="lg:col-span-8 space-y-space-md">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-space-3xs rounded-full bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[16px]">corporate_fare</span>
+<span class="font-metadata-mono text-metadata-mono uppercase font-bold tracking-wider">Holding Joint Stock Company</span>
+</div>
+<h1 class="font-headline-display text-headline-display-mobile md:text-headline-display text-on-surface font-extrabold tracking-tight">
+            IVS JSC
+          </h1>
+<p class="font-headline-md text-headline-sm md:text-headline-md text-secondary font-semibold">
+            Education. Technology. Digital Innovation.
+          </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl pt-space-2xs">
+            Building practical systems that connect education, technology and modern operations across institutions, enterprises, and regional learning ecosystems.
+          </p>
+<div class="pt-space-lg flex flex-wrap items-center gap-space-md">
+<a class="px-space-xl py-space-sm rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-inverse-surface hover:text-inverse-on-surface transition-all flex items-center gap-space-xs shadow-sm" href="#about">
+<span>Explore IVS</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="px-space-xl py-space-sm rounded bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container hover:text-secondary transition-all flex items-center gap-space-xs shadow-sm" href="#businesses">
+<span>Our Businesses</span>
+<span class="material-symbols-outlined text-[18px]">domain</span>
+</a>
+</div>
+</div>
+<div class="lg:col-span-4 mt-space-lg lg:mt-0">
+<div class="bg-surface-container p-space-lg rounded-xl shadow-sm space-y-space-md relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold">Operational Matrix</span>
+<span class="font-metadata-mono text-metadata-mono px-space-xs py-space-3xs rounded bg-surface-container-lowest text-secondary">ACTIVE</span>
+</div>
+<div class="space-y-space-sm">
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-3xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">IVS Academy</span>
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-tertiary-container font-bold">Pedagogy</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standardized academic programs, educator networks, and institutional qualification frameworks.</p>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-3xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold">IVS Tech</span>
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">Systems</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enterprise software design, distributed architectures, high-concurrency engines, and AI automation.</p>
+</div>
+</div>
+<!-- Inline Structural Topology Visual -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm space-y-space-2xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline">System Topology</span>
+<span class="font-metadata-mono text-metadata-mono text-on-surface">Integrated Stack</span>
+</div>
+<svg class="w-full h-12 text-secondary" fill="none" viewbox="0 0 320 60" xmlns="http://www.w3.org/2000/svg">
+<rect class="fill-surface-container stroke-current" height="30" rx="4" stroke-width="1.5" width="80" x="5" y="15"></rect>
+<text class="fill-on-surface font-metadata-mono text-[9px]" text-anchor="middle" x="45" y="34">ACADEMY</text>
+<path d="M85 30 H140" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<circle class="fill-secondary" cx="145" cy="30" r="4"></circle>
+<path d="M150 30 H235" stroke="currentColor" stroke-width="1.5"></path>
+<polygon fill="currentColor" points="235,27 240,30 235,33"></polygon>
+<rect class="fill-primary-container" height="30" rx="4" width="75" x="240" y="15"></rect>
+<text class="fill-on-secondary text-[9px] font-metadata-mono font-bold" text-anchor="middle" x="277" y="34">TECH ENG</text>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: WHO WE ARE (FACTUAL CORPORATE NARRATIVE) -->
+<section class="w-full bg-surface-container-low py-space-3xl" id="about">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<div class="lg:col-span-5 space-y-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">01 // CORPORATE PROFILE</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight">
+            Connecting Academic Integrity with Computational Precision
+          </h2>
+<div class="h-1 w-16 bg-secondary rounded-full"></div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            IVS JSC operates as an integrated holding and technology development organization. We bridge the structural divide between modern pedagogical administration and enterprise-scale software engineering.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            By avoiding proprietary silos and unproven abstractions, our multi-division organization focuses on concrete platforms that sustain large-scale educational operations, verified educator credentialing, and dependable computational infrastructure.
+          </p>
+<div class="pt-space-xs grid grid-cols-2 gap-space-md">
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">Division Model</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-3xs block">Bifurcated Core</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Education &amp; Systems</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-lowest shadow-sm">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">Mandate</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold mt-space-3xs block">Institutional Grade</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Verified Outcomes</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="space-y-space-md">
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container">
+<img class="w-full h-56 object-cover" data-alt="High-angle view of structured corporate architectural engineering office with professionals collaborating on software architecture blueprints and pedagogical models on large monitors, natural crisp morning light, minimalist blue-slate surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMMNqKEwwEN68DG8t4U3p3f2wVmqHa-1U7JAM0EQRA_kaxingpsWZgEg2s5yYmocLePgqU18qFAn__RUj5T-3kDVDHtdZ87EWQ0RJhDwpLGSHVoRuGmLWRxqTiwAe-S5YyHcTUArbN9Dz33EqpYp4l9VHt_9b0uk224frNQGAhAxGVR8cITcnKr-rjB13dWgga2lv40V_HfNkyGuzQaziF34bQTSbiJXwFK-gsWtqJcEpD6elCgrC6IQ"/>
+<div class="p-space-md space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">Core Competency 01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Practical Infrastructure</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deploying reliable platforms with verifiable stability for campus operations and enterprise workloads.</p>
+</div>
+</div>
+</div>
+<div class="space-y-space-md md:pt-space-xl">
+<div class="rounded-xl overflow-hidden shadow-sm bg-surface-container">
+<img class="w-full h-56 object-cover" data-alt="Modern educational training laboratory with certified instructors and academic specialists working on curriculum digitization frameworks and instructional analytics, clean organized setting with ambient sapphire lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQmGlxSx0DD2gyvtnLU7ocoa4YO6G4KTmKvOMyQZcJ-dyiOduGY5qahMriWEEH0CC7QEXgVIhyi5Hh668ugZgopnVLLQJjWG6h1vs8q2P2syqEKn40YfhJux6gjrCaQo5cyKYojhJIX8o-HllqLuDTSKWKsSTQ2Klg4PzQ7rywEKiDXRS1JR9-WsjcSmTK5vw58Fx16c2lTXRTo1YIgPpLlssGqpUb8a8LkTH-XH8WZY8GotGD3Jay3A"/>
+<div class="p-space-md space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-tertiary-container font-bold">Core Competency 02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Pedagogical Frameworks</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Empowering educators and institutions with systematic course delivery, evaluation tools, and verified certifications.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: OUR BUSINESSES (EQUAL HIERARCHY DUAL PANELS) -->
+<section class="w-full bg-surface-container-lowest py-space-3xl" id="businesses">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="text-center max-w-3xl mx-auto mb-space-2xl space-y-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">02 // DUAL-DIVISION OPERATING MODEL</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight">
+          Two Unified Business Pillars
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Equal strategic weight governing academic program delivery and enterprise technological innovation.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+<!-- LEFT PANEL: IVS ACADEMY (EMERALD / TEAL ACCENT) -->
+<div class="rounded-xl bg-surface-container-low p-space-xl flex flex-col justify-between shadow-sm relative overflow-hidden transition-transform duration-200 hover:-translate-y-1">
+<div class="absolute top-0 left-0 w-full h-1.5 bg-on-tertiary-container"></div>
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-on-tertiary-container font-bold">
+                DIVISION: EDUCATION
+              </span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[28px]">school</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">IVS Academy</h3>
+<p class="font-headline-sm text-headline-sm text-on-tertiary-container font-semibold mt-space-3xs">
+                ivsacademy.edu.vn
+              </p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Education programs, teachers and institutional solutions. Delivering accredited instructional curricula, continuous faculty upskilling, and certified academic program development across regional school networks and higher education facilities.
+            </p>
+<div class="space-y-space-xs pt-space-xs">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Institutional curriculum design and academic audit standards</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Pedagogical accreditation pathways &amp; educator recruitment matching</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Campus management systems and certified blended learning programs</span>
+</div>
+</div>
+</div>
+<div class="pt-space-xl">
+<a class="inline-flex items-center justify-between w-full px-space-md py-space-sm rounded bg-surface-container text-on-surface font-label-md text-label-md hover:bg-on-tertiary-container hover:text-on-secondary transition-all" href="https://ivsacademy.edu.vn" rel="noreferrer" target="_blank">
+<span>Visit IVS Academy Portal</span>
+<span class="material-symbols-outlined text-[18px]">launch</span>
+</a>
+</div>
+</div>
+<!-- RIGHT PANEL: IVS TECH (SAPPHIRE / SECONDARY ACCENT) -->
+<div class="rounded-xl bg-surface-container-low p-space-xl flex flex-col justify-between shadow-sm relative overflow-hidden transition-transform duration-200 hover:-translate-y-1">
+<div class="absolute top-0 left-0 w-full h-1.5 bg-secondary"></div>
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container text-secondary font-bold">
+                DIVISION: TECHNOLOGY
+              </span>
+<span class="material-symbols-outlined text-secondary text-[28px]">terminal</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">IVS Tech</h3>
+<p class="font-headline-sm text-headline-sm text-secondary font-semibold mt-space-3xs">
+                ivstech.store
+              </p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Software, AI, digital infrastructure and automation. Engineering secure cloud topologies, mission-critical educational software, automated operations pipelines, and distributed ledger systems for modern commercial operations.
+            </p>
+<div class="space-y-space-xs pt-space-xs">
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Cloud-native infrastructure and automated serverless backends</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Enterprise AI workflow automation, LLM orchestration, and agents</span>
+</div>
+<div class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface">Distributed data validation engines and high-volume ledger tools</span>
+</div>
+</div>
+</div>
+<div class="pt-space-xl">
+<a class="inline-flex items-center justify-between w-full px-space-md py-space-sm rounded bg-surface-container text-on-surface font-label-md text-label-md hover:bg-secondary hover:text-on-secondary transition-all" href="https://ivstech.store" rel="noreferrer" target="_blank">
+<span>Visit IVS Tech Platform</span>
+<span class="material-symbols-outlined text-[18px]">launch</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 4: CAPABILITIES (6 CORPORATE PILLARS) -->
+<section class="w-full bg-surface-container py-space-3xl">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-space-md">
+<div>
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">03 // CORE COMPETENCIES</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight">
+            Institutional Capabilities
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Structured engineering practices and pedagogical methodologies deployed across six corporate capability pillars.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Pillar 1 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">menu_book</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Education Solutions</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Comprehensive institutional syllabus engineering, educator training tracks, standardized testing modalities, and operational campus administration models.
+            </p>
+</div>
+<div class="pt-space-xs font-metadata-mono text-metadata-mono uppercase text-outline">
+            REF: CAP-EDU-01
+          </div>
+</div>
+<!-- Pillar 2 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-[24px]">devices</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">EdTech Platforms</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Interactive LMS engines, learner analytics telemetry, student information architectures, and continuous assessment systems built for concurrent multi-tenant loads.
+            </p>
+</div>
+<div class="pt-space-xs font-metadata-mono text-metadata-mono uppercase text-outline">
+            REF: CAP-EDT-02
+          </div>
+</div>
+<!-- Pillar 3 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">code</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Software Engineering</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              High-throughput backend architectures, API-first transactional backbones, robust microservice implementations, and stringent code compliance protocols.
+            </p>
+</div>
+<div class="pt-space-xs font-metadata-mono text-metadata-mono uppercase text-outline">
+            REF: CAP-SWE-03
+          </div>
+</div>
+<!-- Pillar 4 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">smart_toy</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">AI &amp; Automation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Context-aware conversational agents, adaptive curriculum recommendation matrices, document parsing engines, and autonomous operational workflow triggers.
+            </p>
+</div>
+<div class="pt-space-xs font-metadata-mono text-metadata-mono uppercase text-outline">
+            REF: CAP-AUT-04
+          </div>
+</div>
+<!-- Pillar 5 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">cloud_sync</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Cloud &amp; Infrastructure</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Zero-trust network architecture, containerized clusters, automated continuous deployment pipelines, and verifiable multi-region disaster recovery systems.
+            </p>
+</div>
+<div class="pt-space-xs font-metadata-mono text-metadata-mono uppercase text-outline">
+            REF: CAP-INF-05
+          </div>
+</div>
+<!-- Pillar 6 -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-[24px]">autorenew</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Digital Transformation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              End-to-end legacy migration, institutional process modernization, paperless ledger integration, and organizational data governance compliance.
+            </p>
+</div>
+<div class="pt-space-xs font-metadata-mono text-metadata-mono uppercase text-outline">
+            REF: CAP-DTX-06
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 5: IVS ECOSYSTEM PREVIEW -->
+<section class="w-full bg-surface-container-lowest py-space-3xl">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-space-md">
+<div>
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">04 // ECOSYSTEM PLATFORMS</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight">
+            Verified Operational Deployments
+          </h2>
+</div>
+<a class="inline-flex items-center gap-space-2xs text-secondary font-label-md text-label-md hover:underline" data-path="ecosystem" href="#">
+<span>View Complete Ecosystem Directory</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Entity 1: CenterCare -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container-high text-secondary font-bold">PLATFORM</span>
+<span class="material-symbols-outlined text-outline text-[20px]">hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-2xs">CenterCare</h3>
+<p class="font-label-sm text-label-sm text-secondary">Campus Operations &amp; Facility Logistics</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Centralized facility coordination, staff duty schedules, attendance monitoring, and automated operational ledgers for learning centers.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-metadata-mono text-metadata-mono">
+<span class="text-outline">REGISTRY: PROD-CC-01</span>
+<span class="text-on-surface font-bold">Deployed</span>
+</div>
+</div>
+<!-- Entity 2: LearningCare -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container-high text-on-tertiary-container font-bold">PRODUCT</span>
+<span class="material-symbols-outlined text-outline text-[20px]">psychology</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-2xs">LearningCare</h3>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">Adaptive Learning &amp; Diagnostic Tracking</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Diagnostic progress evaluation tracking learner retention markers, competency thresholds, and customized intervention pathways.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-metadata-mono text-metadata-mono">
+<span class="text-outline">REGISTRY: PROD-LC-02</span>
+<span class="text-on-surface font-bold">Deployed</span>
+</div>
+</div>
+<!-- Entity 3: TeacherMatch -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container-high text-secondary font-bold">PLATFORM</span>
+<span class="material-symbols-outlined text-outline text-[20px]">group</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-2xs">TeacherMatch</h3>
+<p class="font-label-sm text-label-sm text-secondary">Verified Educator Placement Network</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Rigorous credential verification and placement matching connecting certified pedagogical staff with institutions requiring specialized instruction.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-metadata-mono text-metadata-mono">
+<span class="text-outline">REGISTRY: PROD-TM-03</span>
+<span class="text-on-surface font-bold">Active</span>
+</div>
+</div>
+<!-- Entity 4: IVS Learn -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container-high text-on-tertiary-container font-bold">PRODUCT</span>
+<span class="material-symbols-outlined text-outline text-[20px]">auto_stories</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-2xs">IVS Learn</h3>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">LMS Enterprise Suite</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Standardized courseware delivery system featuring SCORM compliance, offline sync resilience, and fine-grained grading rubrics.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-metadata-mono text-metadata-mono">
+<span class="text-outline">REGISTRY: PROD-IL-04</span>
+<span class="text-on-surface font-bold">Core Stack</span>
+</div>
+</div>
+<!-- Entity 5: Aivy -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container-high text-secondary font-bold">RESEARCH</span>
+<span class="material-symbols-outlined text-outline text-[20px]">cognition</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-2xs">Aivy</h3>
+<p class="font-label-sm text-label-sm text-secondary">Autonomous Educational AI Agent</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Specialized conversational tutor utilizing verified curriculum embeddings to deliver structured practice, feedback, and student queries.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-metadata-mono text-metadata-mono">
+<span class="text-outline">REGISTRY: RND-AV-05</span>
+<span class="text-on-surface font-bold">Pilot</span>
+</div>
+</div>
+<!-- Entity 6: QRVerified -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col justify-between space-y-space-md">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase px-space-xs py-space-3xs rounded bg-surface-container-high text-secondary font-bold">PRODUCT</span>
+<span class="material-symbols-outlined text-outline text-[20px]">qr_code_scanner</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold pt-space-2xs">QRVerified</h3>
+<p class="font-label-sm text-label-sm text-secondary">Digital Credential Integrity</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Cryptographically signed certificate validation framework preventing credential forgery for academic transcripts and licenses.
+            </p>
+</div>
+<div class="pt-space-xs flex items-center justify-between font-metadata-mono text-metadata-mono">
+<span class="text-outline">REGISTRY: PROD-QV-06</span>
+<span class="text-on-surface font-bold">Production</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: SELECTED IMPACT / CASE STUDIES (QUALITATIVE ONLY) -->
+<section class="w-full bg-surface-container py-space-3xl" id="impact">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="max-w-3xl mb-space-2xl space-y-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">05 // TECHNICAL &amp; OPERATIONAL IMPACT</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight">
+          Selected Engineering &amp; Delivery Outcomes
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Documented case analysis examining institutional challenges, architecture, and qualitative outcomes.
+        </p>
+</div>
+<div class="space-y-space-lg">
+<!-- Case 1 -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">CASE STUDY // EDTECH SCALABILITY</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">High-Concurrency Assessment Architecture</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Distributed examination delivery engine for multi-campus concurrent testing sessions.</p>
+</div>
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">Context &amp; Challenge</span>
+<p class="font-body-sm text-body-sm text-on-surface">Institutional examination spikes caused system latency, exam state corruption, and database lockouts during simultaneous logins.</p>
+</div>
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary block">IVS Approach</span>
+<p class="font-body-sm text-body-sm text-on-surface">Engineered stateless session caches with asynchronous ingestion queues and client-side failover state persistence.</p>
+</div>
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold block">Qualitative Outcome</span>
+<p class="font-body-sm text-body-sm text-on-surface">Zero data loss events during testing windows, elimination of system bottlenecks, and stable multi-campus concurrency.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Case 2 -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-tertiary-container font-bold">CASE STUDY // EDUCATION DELIVERY</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Institutional Curriculum &amp; Educator Deployment</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standardized pedagogical rollout and instructor allocation model across learning centers.</p>
+</div>
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">Context &amp; Challenge</span>
+<p class="font-body-sm text-body-sm text-on-surface">Inconsistent teaching execution and disparate lesson quality between urban hubs and suburban training branches.</p>
+</div>
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-tertiary-container block">IVS Approach</span>
+<p class="font-body-sm text-body-sm text-on-surface">Standardized instructional milestones backed by continuous teacher mentoring cohorts and TeacherMatch deployment auditing.</p>
+</div>
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold block">Qualitative Outcome</span>
+<p class="font-body-sm text-body-sm text-on-surface">Uniform teaching quality achieved across all participating centers, marked improvement in learner completion, and lowered educator turnover.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Case 3 -->
+<div class="p-space-xl rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<div class="lg:col-span-4 space-y-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">CASE STUDY // CRYPTOGRAPHIC INTEGRITY</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Distributed Credential Verification Framework</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tamper-evident certificate registry for institutional academic transcripts.</p>
+</div>
+<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-space-md bg-surface-container-low p-space-md rounded-lg">
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline block">Context &amp; Challenge</span>
+<p class="font-body-sm text-body-sm text-on-surface">Manual transcript verification backlogs, vulnerability to physical paper forgery, and prolonged employment verification timelines.</p>
+</div>
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary block">IVS Approach</span>
+<p class="font-body-sm text-body-sm text-on-surface">Integrated QRVerified engine generating cryptographically signed digital certificates tied to immutable metadata registries.</p>
+</div>
+<div class="space-y-space-2xs">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold block">Qualitative Outcome</span>
+<p class="font-body-sm text-body-sm text-on-surface">Instantaneous third-party authentication, zero forgery disputes, and fully streamlined record dispatch.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: NEWS & INSIGHTS -->
+<section class="w-full bg-surface-container-lowest py-space-3xl" id="news">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-space-md">
+<div>
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">06 // CORPORATE DISPATCH</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface font-bold tracking-tight">
+            News &amp; Operational Updates
+          </h2>
+</div>
+<div class="flex items-center gap-space-xs font-metadata-mono text-metadata-mono">
+<span class="px-space-xs py-space-3xs rounded bg-surface-container text-on-surface font-bold">ALL</span>
+<span class="px-space-xs py-space-3xs rounded text-outline hover:text-on-surface transition-colors cursor-pointer">CORP</span>
+<span class="px-space-xs py-space-3xs rounded text-outline hover:text-on-surface transition-colors cursor-pointer">EDU</span>
+<span class="px-space-xs py-space-3xs rounded text-outline hover:text-on-surface transition-colors cursor-pointer">TECH</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- News Card 1 -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm flex flex-col justify-between space-y-space-md hover:bg-surface-container transition-colors">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">Corporate</span>
+<span class="font-metadata-mono text-metadata-mono text-outline">Q2 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Consolidated Infrastructure Framework Released</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Publication of unified architectural guidelines synchronizing IVS Academy and IVS Tech development cycles.
+            </p>
+</div>
+<div class="pt-space-xs">
+<span class="font-metadata-mono text-metadata-mono text-secondary hover:underline cursor-pointer">Read Notice →</span>
+</div>
+</div>
+<!-- News Card 2 -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm flex flex-col justify-between space-y-space-md hover:bg-surface-container transition-colors">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase text-on-tertiary-container font-bold">Education</span>
+<span class="font-metadata-mono text-metadata-mono text-outline">Q1 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Pedagogical Standard Audit Expansion</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              IVS Academy rolls out revised teacher qualification standards across institutional affiliate centers.
+            </p>
+</div>
+<div class="pt-space-xs">
+<span class="font-metadata-mono text-metadata-mono text-on-tertiary-container hover:underline cursor-pointer">Read Notice →</span>
+</div>
+</div>
+<!-- News Card 3 -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm flex flex-col justify-between space-y-space-md hover:bg-surface-container transition-colors">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase text-secondary font-bold">Technology</span>
+<span class="font-metadata-mono text-metadata-mono text-outline">Q1 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Distributed Engine Benchmark Standards</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Engineering evaluation testing concurrent packet processing speeds for cloud examination environments.
+            </p>
+</div>
+<div class="pt-space-xs">
+<span class="font-metadata-mono text-metadata-mono text-secondary hover:underline cursor-pointer">Read Notice →</span>
+</div>
+</div>
+<!-- News Card 4 -->
+<div class="rounded-xl bg-surface-container-low p-space-md shadow-sm flex flex-col justify-between space-y-space-md hover:bg-surface-container transition-colors">
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-metadata-mono text-metadata-mono uppercase text-outline font-bold">Research</span>
+<span class="font-metadata-mono text-metadata-mono text-outline">Q4 2024</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Adaptive Tutoring Model Specifications</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Technical paper delineating safety guardrails and algorithmic deterministic bounds for the Aivy agent system.
+            </p>
+</div>
+<div class="pt-space-xs">
+<span class="font-metadata-mono text-metadata-mono text-secondary hover:underline cursor-pointer">Read Notice →</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 8: PARTNER WITH IVS (CORPORATE INQUIRY PATHWAYS) -->
+<section class="w-full bg-surface-container-high py-space-3xl relative overflow-hidden" id="contact">
+<div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop">
+<div class="bg-primary-container text-on-secondary rounded-xl p-space-xl md:p-space-2xl shadow-xl relative overflow-hidden">
+<!-- Architectural grid background accent -->
+<div class="absolute inset-0 opacity-[0.05] pointer-events-none" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 32px 32px;"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl relative z-10">
+<div class="lg:col-span-6 space-y-space-md">
+<div class="inline-flex items-center gap-space-2xs px-space-xs py-space-3xs rounded bg-surface-container-high/10 text-on-primary font-metadata-mono text-metadata-mono uppercase">
+<span class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+<span>Direct Corporate Desk</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-secondary font-bold tracking-tight">
+              Partner With IVS JSC
+            </h2>
+<p class="font-body-md text-body-md text-on-primary-container">
+              We engage with accredited academic institutions, technological enterprises, and public entities seeking verified software solutions and standard-compliant educational frameworks.
+            </p>
+<div class="pt-space-sm space-y-space-xs text-on-primary font-metadata-mono text-metadata-mono">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">mail</span>
+<span>Official Registry: <a class="text-secondary hover:underline" href="mailto:contact@ivsjsc.com">contact@ivsjsc.com</a></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified_user</span>
+<span>Entity: Investment &amp; Development of Educational Technology Joint Stock Company</span>
+</div>
+</div>
+</div>
+<!-- Structured Inquiry Selection Routing -->
+<div class="lg:col-span-6 flex flex-col justify-center">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl text-on-surface space-y-space-md shadow-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-metadata-mono text-metadata-mono uppercase font-bold text-on-surface">Institutional Pathway Selection</span>
+<span class="font-metadata-mono text-metadata-mono text-outline">SEC-INQ-v2</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col justify-between" href="mailto:contact@ivsjsc.com?subject=Business%20Enquiry">
+<div class="flex items-center justify-between mb-space-3xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Enterprise Inquiries</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">business</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Commercial platforms, digital infrastructure licensing.</span>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col justify-between" href="mailto:contact@ivsjsc.com?subject=Academic%20Partnership">
+<div class="flex items-center justify-between mb-space-3xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Academic Cohorts</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]">school</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Curriculum accreditation, teaching staff placement.</span>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col justify-between" href="mailto:contact@ivsjsc.com?subject=Technology%20Collaboration">
+<div class="flex items-center justify-between mb-space-3xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Tech Collaboration</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">terminal</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">API connectivity, AI agent research integration.</span>
+</a>
+<a class="p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors flex flex-col justify-between" href="mailto:contact@ivsjsc.com?subject=Corporate%20Governance">
+<div class="flex items-center justify-between mb-space-3xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Statutory Secretariat</span>
+<span class="material-symbols-outlined text-outline text-[18px]">policy</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Statutory records, disclosures &amp; compliance desk.</span>
+</a>
+</div>
+<div class="pt-space-xs">
+<a class="w-full py-space-sm rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-inverse-surface hover:text-inverse-on-surface flex items-center justify-center gap-space-xs transition-all" href="mailto:contact@ivsjsc.com">
+<span>Initiate Verified Formal Request</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.03)]"><div class="max-w-[80rem] mx-auto px-gutter-mobile md:px-gutter-tablet lg:px-gutter-desktop pt-space-3xl pb-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl pb-space-2xl"><div class="lg:col-span-4 space-y-space-md"><div class="flex items-center gap-space-sm"><img alt="Brand logo. - Primary color: #0b132b
+- Font: plusJakartaSans
+- Mode: light
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1VhLmLYxgFKeK56gjvUUchHSEHQPwdBA8kkKcVxqN_Ym1H2CYg_pUOa06pAZO6UReQQEpi3TVjjwcJDHRY6ZqdtQXZAfHJZLF3_lIIH09oxRfEOkaOOYQZpLYelHGA_lVwD9bSUlPfpN7tDETfU9LslTrCEVNHc9xUoAz1dV6qe6kg4D5HoCQyi7nA8oZeJOgYBdXVG0nefcQ0NG0j-KNWMMyKpwnnB0a0Zl2qmKNGyKLwx5lcHKPm8DMGy"/><span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">IVS JSC</span></div><p class="font-body-md text-body-md text-on-surface-variant">Education. Technology. Digital Innovation. Building practical systems that connect education, technology and modern operations.</p><div class="pt-space-xs space-y-space-2xs"><span class="font-metadata-mono text-metadata-mono text-outline uppercase block">Statutory Corporate Notice</span><p class="font-metadata-mono text-metadata-mono text-on-surface-variant font-bold">[VERIFIED CORPORATE INFORMATION REQUIRED]</p><a class="font-body-sm text-body-sm text-secondary hover:text-secondary-container transition-colors block" href="mailto:contact@ivsjsc.com">contact@ivsjsc.com</a></div></div><div class="lg:col-span-3 space-y-space-sm"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block">Business Divisions</span><div class="space-y-space-md"><div class="p-space-sm rounded-lg bg-surface-container-low"><div class="flex items-center justify-between mb-space-3xs"><span class="font-headline-sm text-headline-sm font-bold text-on-surface">IVS Academy</span><span class="font-metadata-mono text-metadata-mono uppercase px-space-2xs py-space-3xs rounded bg-surface-container-high text-on-tertiary-container font-bold">EDU</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-2xs">Academic programs, pedagogical certification, and workforce upskilling.</p><a class="font-metadata-mono text-metadata-mono text-secondary hover:text-secondary-container transition-colors" href="https://ivsacademy.edu.vn" rel="noreferrer" target="_blank">ivsacademy.edu.vn →</a></div><div class="p-space-sm rounded-lg bg-surface-container-low"><div class="flex items-center justify-between mb-space-3xs"><span class="font-headline-sm text-headline-sm font-bold text-on-surface">IVS Tech</span><span class="font-metadata-mono text-metadata-mono uppercase px-space-2xs py-space-3xs rounded bg-surface-container-high text-secondary font-bold">TECH</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mb-space-2xs">Enterprise software architecture, hardware tooling, and digital logistics.</p><a class="font-metadata-mono text-metadata-mono text-secondary hover:text-secondary-container transition-colors" href="https://ivstech.store" rel="noreferrer" target="_blank">ivstech.store →</a></div></div></div><div class="lg:col-span-3 space-y-space-sm"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block">Ecosystem Platforms</span><ul class="grid grid-cols-1 sm:grid-cols-2 gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">IVS Learn</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">CenterCare</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">LearningCare</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">TeacherMatch</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">Aivy</a></li><li><a class="hover:text-on-surface transition-colors" data-path="ecosystem" href="#">QRVerified</a></li></ul><div class="pt-space-md"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block mb-space-xs">Governance &amp; Integrity</span><ul class="space-y-space-2xs font-body-sm text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface transition-colors" data-path="leadership-governance" href="#">Leadership &amp; Governance</a></li><li><a class="hover:text-on-surface transition-colors" data-path="statutory-standards" href="#">Statutory Standards</a></li><li><a class="hover:text-on-surface transition-colors" data-path="corporate-disclosures" href="#">Corporate Disclosures</a></li><li><a class="hover:text-on-surface transition-colors" data-path="privacy-charter" href="#">Privacy Charter</a></li><li><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a></li></ul></div></div><div class="lg:col-span-2 space-y-space-sm"><span class="font-metadata-mono text-metadata-mono uppercase text-on-surface font-bold tracking-wider block">Integrity Mandate</span><div class="p-space-sm rounded-lg bg-surface-container space-y-space-xs"><span class="material-symbols-outlined text-secondary text-[24px]">verified</span><p class="font-body-sm text-body-sm text-on-surface-variant">All portal registries enforce strict factual verification. No unverified certifications or placeholder registrations.</p></div></div></div><div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant font-metadata-mono text-metadata-mono"><p>© 2025 IVS JSC (Investment &amp; Development of Educational Technology Joint Stock Company). All rights reserved.</p><div class="flex items-center gap-space-md"><a class="hover:text-on-surface transition-colors" data-path="privacy-charter" href="#">Privacy Charter</a><span class="text-outline-variant">•</span><a class="hover:text-on-surface transition-colors" data-path="terms-of-service" href="#">Terms of Service</a><span class="text-outline-variant">•</span><span class="text-outline">v2.4.0 Core</span></div></div></div></footer></body></html>
