@@ -65,3 +65,34 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=ivs-website --branch=main
+
+      - name: Production smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for url in             "https://ivs-website.pages.dev/"             "https://ivsjsc.com/"             "https://ivsjsc.com/en/"             "https://ivsjsc.com/news"             "https://ivsjsc.com/impact"
+          do
+            echo "Checking $url"
+            curl --fail --silent --show-error --location               --retry 5 --retry-delay 3 --retry-all-errors               "$url" >/dev/null
+          done
+
+          headers="$(curl --fail --silent --show-error --head             --retry 5 --retry-delay 3 --retry-all-errors             "https://ivsjsc.com/")"
+          grep -qi '^content-security-policy:' <<<"$headers"
+          grep -qi '^strict-transport-security:' <<<"$headers"
+          grep -qi '^x-content-type-options: nosniff' <<<"$headers"
+
+          robots="$(curl --fail --silent --show-error             --retry 5 --retry-delay 3 --retry-all-errors             "https://ivsjsc.com/robots.txt")"
+          grep -Fq 'Sitemap: https://ivsjsc.com/sitemap-index.xml' <<<"$robots"
+
+          sitemap_index="$(curl --fail --silent --show-error             --retry 5 --retry-delay 3 --retry-all-errors             "https://ivsjsc.com/sitemap-index.xml")"
+          grep -Fq 'https://ivsjsc.com/sitemap-pages.xml' <<<"$sitemap_index"
+
+          sitemap_pages="$(curl --fail --silent --show-error             --retry 5 --retry-delay 3 --retry-all-errors             "https://ivsjsc.com/sitemap-pages.xml")"
+          grep -Fq 'hreflang="vi"' <<<"$sitemap_pages"
+          grep -Fq 'hreflang="en"' <<<"$sitemap_pages"
+          if grep -Eqi 'pages\.dev|jsc\.ivstech\.store' <<<"$sitemap_pages"; then
+            echo "::error::Preview host leaked into production sitemap."
+            exit 1
+          fi
+
